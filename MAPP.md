@@ -40,13 +40,11 @@ The Mapview method will decorate the params argument as a Mapview control which 
 
 # utils
 
-## paramString
+## render
 
-## promiseAll
+## html
 
-## dataURLtoBlob
-
-## copyToClipboard
+## svg
 
 ## turf
 
@@ -60,33 +58,31 @@ The Mapview method will decorate the params argument as a Mapview control which 
 
 ### cloneDeep
 
-## xhr
+## copyToClipboard
 
-## style
-
-## svg_symbols
-
-## verticeGeoms
-
-## polygonKinks
-
-## loadPlugins
-
-## getCircularReplacer
+## dataURLtoBlob
 
 ## here
 
-## mapboxGeometryFunction
-
 ## hexa
 
-## nanoid
+## loadPlugins
 
-## render
+## mapboxGeometryFunction
 
-## html
+## paramString
 
-## svg
+## polygonKinks
+
+## promiseAll
+
+## style
+
+## svgSymbols
+
+## verticeGeoms
+
+## xhr
 
 # hooks
 
