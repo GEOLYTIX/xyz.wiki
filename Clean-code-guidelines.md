@@ -88,3 +88,12 @@ if (response instanceof Error) {
 // DON'T
 console.log(error)
 ```
+
+Prevent double negation checks.
+```
+// DO
+if (check)
+
+// DON'T
+if (!no_check)
+```
