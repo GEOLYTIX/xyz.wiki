@@ -1,6 +1,6 @@
 Please leave a blank line before a comment.
 
-A function should never end with an if statement.
+A function must not end with an if statement.
 
 ```JS
 function foo(arg) {
