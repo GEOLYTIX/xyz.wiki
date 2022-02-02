@@ -20,6 +20,7 @@ function foo(arg) {
 Array.map() methods return an array.
 They should never be used if the return is not used.
 There should not be a push into an array inside a map() method.
+Array.forEach() should not be used instead of an Array.map() method.
 
 ```JS
 // DO
@@ -28,6 +29,10 @@ const _arr = arr.map(entry => entry.value)
 // DON'T
 const _arr = []
 arr.map(entry => _arr.push(antry.value))
+
+// DON'T
+const _arr = []
+arr.forEach(entry => _arr.push(antry.value))
 ```
 
 Functions should be ordered according to their execution.
