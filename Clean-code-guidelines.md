@@ -15,6 +15,7 @@ function foo(arg) {
     return 'bar';
   }
 }
+```
 
 Array.map() methods return an array.
 They should never be used if the return is not used.
