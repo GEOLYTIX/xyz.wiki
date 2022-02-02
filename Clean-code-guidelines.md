@@ -70,3 +70,21 @@ function foo(arg)
   }
 }
 ```
+
+Errors should be returned, checked for, and 'logged' as such.
+
+```JS
+// DO
+return new Error('Ruh rah')
+
+// DON'T
+return 'Guru Meditation'
+
+// DO
+if (response instanceof Error) {
+  console.error(response)
+}
+
+// DON'T
+console.log(error)
+```
