@@ -17,7 +17,7 @@ The layers argument is either a single or an array of json layer as returned fro
 The json layer will be cloned before the mapview is assigned. Cloning allows for the same layer json to be added to multiple mapviews.
 The json layer is passed as argument to [mapp.layer.decorate()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#decoratelayer). 
 The layer will assigned to the _mapview.layers_ object for reference.
-The _layer.display_ flag will be set according to the current mapp hooks if hooks are enabled for the mapview. The **layer.show()** method will be called if _layer.display_ is truthy.
+The _layer.display_ flag will be set according to the current mapp hooks if hooks are enabled for the mapview. The [layer.show()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#show) method will be called if _layer.display_ is truthy.
 
 ## fitView(extent, opt_options)
 Fit the viewport of the mapview map control to the provided extent. The options argument is passed on to the OL [view.fit()](https://openlayers.org/en/latest/apidoc/module-ol_View-View.html#fit) method as opt_options. The options argument allows overriding defaults for the duration of the transition animation and viewport padding.
@@ -62,7 +62,19 @@ A layer style theme will be set from the style.themes if not already set.
 
 The layer object is returned from the decorator.
 
-### show
+### [show()](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/show.mjs)
+
+If layer's display property will be set to true.
+
+The OL layer _layer.L_ will be added to the mapview OL map control.
+
+A `displayTrue` event will be dispatched to the layer's view.
+
+The layer.reload() method will be called.
+
+The mapview.attribution is checked.
+
+A hook is pushed to the current layers array if enabled for the layer's mapview.
 
 ### hide
 
