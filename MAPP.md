@@ -4,13 +4,13 @@ MAPP is a library for web mapping applications based on Openlayers map component
 
 The Mapview method will decorate the params argument as a Mapview control which is returned.
 
-    host: params.host || '',
-    node: params.target,
-    hooks: params.hooks,
-    locale: params.locale,
-    srid: locale.srid || '3857',
-    layers: {},
-    locations: {},
+* host:string
+* node:instanceOf HTMLElement
+* hooks:boolean
+* locale:{}
+* srid:string
+* layers:{}
+* locations:{}
 
 ## addLayer(layers)
 The layers argument is either a single or an array of json layer as returned from the **/api/workspace/get/layer?** endpoint.
@@ -49,8 +49,8 @@ Return the zoom level from the mapview's OL map control.
 
 A mapp layer is an interface for a single data layer which can be added to a mapview for display in the OL map control. Layer properties are referenced by various mapp methods.
 
-_display_; If truthy the layer will be displayed when passed as an argument to mapview.add().
-_srid_; The projection of the layer geometries.
+* display:boolean; Whether a layer will be displayed when passed as an argument to mapview.add().
+* srid:string; The projection of a layer's geometries.
 
 ## decorate(layer)
 
