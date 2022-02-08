@@ -45,14 +45,39 @@ Return the zoom level from the mapview's OL map control.
 
 ## popup
 
-# layers
+# layer
 
-## Layer
+A mapp layer is an interface for a single data layer which can be added to a mapview for display in the OL map control. Layer properties are referenced by various mapp methods.
 
-## add
+_display_; If truthy the layer will be displayed when passed as an argument to mapview.add().
+_srid_; The projection of the layer geometries.
 
-## get
+## decorate(layer)
 
+Methods will be assigned to the json layer argument.
+
+A blank _layer.filter_ object will be assigned to the layer if not already set.
+
+A layer style theme will be set from the style.themes if not already set.
+
+The layer object is returned from the decorator.
+
+### show
+
+### hide
+
+### count
+
+### hover
+
+### tableCurrent
+
+### tableMax
+
+### tableMin
+
+### zoomToExtent
+    
 ## style
 
 ## format
@@ -69,13 +94,11 @@ Return the zoom level from the mapview's OL map control.
 
 ### grid
 
-# locations
+# location
 
-## Location
+## decorate
 
 ## get
-
-## select
 
 ## nnearest
 
