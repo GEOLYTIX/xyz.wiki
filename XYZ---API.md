@@ -63,14 +63,13 @@ An array of layer keys accessible through the locale are returned.
 ### locales
 Returns an array (key, name) of accessible locales in the workspace.
 
-## layer
-Returns a JSON layer from a locale. The locale and layer key are required eg. `?locale=UK&layer=OSM`
-
-## roles
+### roles
 An array of roles found in the locale is returned.
 
-## templates
+### templates
 Returns an array of template keys from the workspace.
+
+## layer
 
 ### cluster
 
