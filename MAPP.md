@@ -2,22 +2,41 @@ MAPP is a library for web mapping applications based on Openlayers map component
 
 # Mapview(mapview:{})
 
-The Mapview method will decorate the mapview object which is passed as argument.
+```js
+mapp.Mapview({
+ host: '/mapp', // REQUIRED; Can be relative
+ target: 'Map', // REQUIRED; Can be string or instanceOf HTMLElement
+ hooks: true,
+ locale: {
+  extent: {
+   north: 62, //lat
+   east: 11, //lng
+   south: 48, //lat
+   west: -19, //lng
+   mask: true,
+  },
+  view: {
+   lat: 54.3,
+   lng: -4,
+   z: 4,
+  },
+  minZoom: 4,
+  maxZoom: 18,
+ },
+ scrollWheelZoom: true,
+ scalebar: 'metric', //'imperial'
+ controls: [new ol.control.Zoom()],
+ attribution: {
+  target: document.querySelector("#Attribution > .attribution"),
+  links: {
+   [`XYZ v${mapp.version}`]: "https://geolytix.github.io/xyz",
+   Openlayers: "https://openlayers.org",
+  }
+ }
+})
+```
 
-* _host_:string
-* _target_:string or instanceOf HTMLElement
-* _attribution_:{}
-* _hooks_:bool
-* _extent_:{}
-* _scalebar_:string (metric, imperial)
-* _scrollWheelZoom_:bool
-* _controls_:[]
-* _locale_:{}  
-  * _view_:{_lat_:float, _lng_:float, _z_:float}
-  * _extent_:{_north_:float, _east_:float, _south_:float, _west_:float, _mask_:bool}
-  * _minZoom_:int
-  * _maxZoom_:int
-* _layers_:{}
+* _layers_:{} 
 * _locations_:{}
 
 ## Map
