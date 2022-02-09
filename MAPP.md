@@ -25,7 +25,7 @@ mapp.Mapview({
  },
  scrollWheelZoom: true,
  scalebar: 'metric', //'imperial'
- controls: [new ol.control.Zoom()],
+ controls: [new ol.control.Zoom()], // Adds OL zoom control
  attribution: {
   target: document.querySelector("#Attribution > .attribution"),
   links: {
