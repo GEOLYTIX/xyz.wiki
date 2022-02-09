@@ -1,16 +1,33 @@
 MAPP is a library for web mapping applications based on Openlayers map component.
 
-# Mapview
+# Mapview(mapview:{})
 
-The Mapview method will decorate the params argument as a Mapview control which is returned.
+The Mapview method will decorate the mapview object which is passed as argument.
 
 * _host_:string
-* _node_:instanceOf HTMLElement
-* _hooks_:boolean
-* _locale_:{}
-* _srid_:string
+* _target_:string or instanceOf HTMLElement
+* _attribution_:{}
+* _hooks_:bool
+* _extent_:{}
+* _scalebar_:string (metric, imperial)
+* _scrollWheelZoom_:bool
+* _controls_:[]
+* _locale_:{}  
+  * _view_:{_lat_:float, _lng_:float, _z_:float}
+  * _extent_:{_north_:float, _east_:float, _south_:float, _west_:float, _mask_:bool}
+  * _minZoom_:int
+  * _maxZoom_:int
 * _layers_:{}
 * _locations_:{}
+
+## Map
+The mapview.Map control is an [OL Map interface](https://openlayers.org/en/latest/apidoc/module-ol_Map-Map.html) assigned during the mapview decoration.
+
+Events:
+* pointermove
+* mouseout
+* changeEnd
+* moveend
 
 ## addLayer(layers)
 The layers argument is either a single or an array of json layer as returned from the **/api/workspace/get/layer?** endpoint.
