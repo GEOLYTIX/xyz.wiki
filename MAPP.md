@@ -43,9 +43,6 @@ Fit the viewport of the mapview map control to the provided extent. The options 
 
 ## getBounds
 
-## getZoom()
-Return the zoom level from the mapview's OL map control.
-
 ## infotip
 
 ## interactions
