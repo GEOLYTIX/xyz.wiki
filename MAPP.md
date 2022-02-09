@@ -1,6 +1,6 @@
 MAPP is a library for web mapping applications based on Openlayers map component.
 
-# Mapview(mapview:{})
+# [Mapview(mapview:{})](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/_mapview.mjs)
 
 ```js
 mapp.Mapview({
