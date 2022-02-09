@@ -53,9 +53,10 @@ A key is required to get a response from the workspace endpoint.
 The default key returns the defaults assigned to workspace objects.
 
 ### layer
+If accessible the requested layer JSON is returned. URL params must include the locale and layer key eg. `?locale=UK&layer=OSM`
 
 ### locale
-If accessible the JSON of a requested locale is returned. A URL parameter locale with the locale's key must be provided eg. `?locale=UK`
+If accessible the requested locale JSON is returned. URL params must inlcude the locale key eg. `?locale=UK`
 
 An array of layer keys accessible through the locale are returned.
 
