@@ -62,3 +62,16 @@ If configured in the layer configuration a panel will be added to the layer view
 ```js
 "cluster_panel": true
 ```
+
+## [draw_circle_element](https://github.com/GEOLYTIX/xyz/blob/snowpack/public/js/plugins/draw_circle_element.js)
+
+The draw_circle_element plugin adds the _circle_from_center_ method to _mapp.ui.elements.drawing_. If defined in the layers edit object, a draw circle from center control will be added to the draw panel of a location view. It is possible to define the default unit and value.
+
+```js
+"edit": {
+ "circle_from_center": {
+  "units": "km",
+  "radius": 500
+ }
+}
+```
