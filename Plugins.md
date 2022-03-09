@@ -75,3 +75,14 @@ The draw_circle_element plugin adds the _circle_from_center_ method to _mapp.ui.
  }
 }
 ```
+
+## [measure_distance](https://github.com/GEOLYTIX/xyz/blob/snowpack/public/js/plugins/measure_distance.js)
+
+The measure_distance plugin adds a button to the btn column in the default view. The tooltip and units can be configured with the `measure_distance` key in the locale.
+
+```js
+"measure_distance": {
+ "tooltip": "length",
+ "units": "metric"
+},
+```
