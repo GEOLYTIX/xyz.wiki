@@ -94,3 +94,7 @@ The measure_distance plugin adds a button to the btn column in the default view.
  "units": "metric"
 }
 ```
+
+## [reset_view](https://github.com/GEOLYTIX/xyz/blob/snowpack/public/js/plugins/reset_view.js)
+
+The reset_view plugin adds a button to the btn column in the default view. Button click will prompt for a reset of the view. Confirmation will strip all hooks from the URL and reload the browser location.
