@@ -109,23 +109,37 @@ mapview.geoJSON({
 })
 ```
 
-## getBounds
+## [getBounds](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/getBounds.mjs)
+_mapview.getBounds_ returns the calculated extent from the _mapview.Map_ view[port]. The extent is returned as a object with north, east, west, and south keys for the individual edge values. The values are transformed to a target projection if an srid argument is provided as EPSG/SRID code.
 
-## infotip
+## [infotip](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/infotip.mjs)
+The infotip method will create an `.infotip` element with the _content_ provided as HTML element. The infotip element position will update when a mapview pointermove event is triggered. Only one infotip element per mapview is valid. The current infotip will be cleared before a new element is created. A falsy argument (eg. null) will simply clear the infotip without creating a new element. The pointermove event will be unset when the current infotip element is cleared.
+
+## [locate](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/locate.mjs)
+_mapview.locate_ will draw an icon on the browser navigator position retrieved from _mapp.utils.getCurrentPosition_. The icon will be removed from the _mapview.Map_ if _mapview.locate_ is called again.
+
+## [popup](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/popup.mjs)
+The infotip method will create a `.popup` element with _params.content_ provided as HTML element. Unlike the infotip element, the popup element has a static position. The position can be provided as _params.coords_. If not provided the popup will positioned on the current _mapview.position_. Only one popup element per mapview is valid. The current popup will be cleared before a new element is created. A falsy argument (eg. null) will simply clear the popup without creating a new element.
 
 ## interactions
 
-### draw
+Interactions must be bound to the mapview object. The current interaction is assigned to _mapview.interaction_. The _finish_ method of the current interaction is called when a different interaction is activated.
 
-### highlight
+### [draw](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/interactions/draw.mjs)
 
-### modify
+The draw interaction provides an interface to OL drawing tools. A newly drawn simple geometry will be returned from a valid drawing input.
 
-### zoom
+### [highlight](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/interactions/highlight.mjs)
 
-## locate
+The highlight interaction returns a candidate feature from each feature at pixel found in a filtered list of layers.
 
-## popup
+### [modify](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/interactions/modify.mjs)
+
+The modify interaction provides access to OL modify tools to modify a provided input geometry. 
+
+### [zoom](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/interactions/zoom.mjs)
+
+The zoom interaction will draw a temporary rectangular polygon. The mapview.Map view[port] will be set to fit the extent of the drawn zoombox.
 
 # layer
 
