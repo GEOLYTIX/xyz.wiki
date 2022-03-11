@@ -86,12 +86,13 @@ The hide_layers plugin adds a button to the btn column in the default view. The 
 
 ## [measure_distance](https://github.com/GEOLYTIX/xyz/blob/snowpack/public/js/plugins/measure_distance.js)
 
-The measure_distance plugin adds a button to the btn column in the default view. If activated, a custom interaction allows to draw a line segment, and shows the length of the geometry as a tooltip. The tooltip and units can be configured with the `measure_distance` key in the locale.
+The measure_distance plugin adds a button to the btn column in the default view. If activated, a custom interaction allows to draw a line segment, and shows the length of the geometry as a tooltip. The tooltip and units can be configured with the `measure_distance` key in the locale. The `hereRoute` key can be set with a value to draw an associated route along the waypoints of the linestring geometry from the drawing interaction.
 
 ```js
 "measure_distance": {
  "tooltip": "length",
- "units": "metric"
+ "units": "metric",
+ "hereRoute": "pedestrian" // or "car"
 }
 ```
 
