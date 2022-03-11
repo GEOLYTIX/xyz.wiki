@@ -2,6 +2,33 @@ MAPP is a library for web mapping applications based on Openlayers map component
 
 # [Mapview(mapview:{})](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/_mapview.mjs)
 
+Mapview is a decorator method. Methods and properties are assigned to the mapview object provided as argument. The decorated mapview object is returned.
+
+```js
+export default (mapview) => {
+
+  Object.assign(mapview, {
+    srid: mapview.locale.srid || '3857',
+    addLayer,
+    fitView,
+    geoJSON,
+    getBounds,
+    infotip,
+    locate,
+    popup,
+    layers: {},
+    locations: {},
+    interactions: {
+      highlight: _highlight.bind(mapview),
+      draw: _draw.bind(mapview),
+      modify: _modify.bind(mapview),
+      zoom: _zoom.bind(mapview),
+    }
+  })
+```
+
+Valid mapview keys and values are:
+
 ```js
 mapp.Mapview({
  host: '/mapp', // REQUIRED; Can be relative
@@ -27,7 +54,7 @@ mapp.Mapview({
  scalebar: 'metric', //'imperial'
  controls: [new ol.control.Zoom()], // Adds OL zoom control
  attribution: {
-  target: document.querySelector("#Attribution > .attribution"),
+  target: document.getElementById('Attribution'),
   links: {
    [`XYZ v${mapp.version}`]: "https://geolytix.github.io/xyz",
    Openlayers: "https://openlayers.org",
@@ -36,29 +63,51 @@ mapp.Mapview({
 })
 ```
 
-* _layers_:{} 
-* _locations_:{}
-
 ## Map
-The mapview.Map control is an [OL Map interface](https://openlayers.org/en/latest/apidoc/module-ol_Map-Map.html) assigned during the mapview decoration.
+The _mapview.Map_ control is an [OL Map interface](https://openlayers.org/en/latest/apidoc/module-ol_Map-Map.html) assigned by the Mapview decorator.
 
-Events:
-* pointermove
-* mouseout
-* changeEnd
-* moveend
+### pointermove[event]
+The _mapview.Map_ pointermove event updates the _mapview.position_ and _mapview.pointerLocation_ properties when triggered.
 
-## addLayer(layers)
-The layers argument is either a single or an array of json layer as returned from the **/api/workspace/get/layer?** endpoint.
-The json layer will be cloned before the mapview is assigned. Cloning allows for the same layer json to be added to multiple mapviews.
-The json layer is passed as argument to [mapp.layer.decorate()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#decoratelayer). 
-The layer will assigned to the _mapview.layers_ object for reference.
-The _layer.display_ flag will be set according to the current mapp hooks if hooks are enabled for the mapview. The [layer.show()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#show) method will be called if _layer.display_ is truthy.
+### mouseout[event]
+The _mapview.Map_ mouseout event sets the _mapview.position_ and _mapview.pointerLocation_ properties to null when triggered.
 
-## fitView(extent, opt_options)
-Fit the viewport of the mapview map control to the provided extent. The options argument is passed on to the OL [view.fit()](https://openlayers.org/en/latest/apidoc/module-ol_View-View.html#fit) method as opt_options. The options argument allows overriding defaults for the duration of the transition animation and viewport padding.
+### changeEnd[event]
+The _mapview.Map_ changeEnd event updates the lat, lng, and z URL view hooks when triggered.
 
-## geoJSON
+### moveend[event]
+The _mapview.Map_ moveend event debounces the changeEnd evnt.
+
+## layers:{}
+_mapview.layers_ is a key/value list of layers which have been added to a mapview with the _mapview.addLayer_ method. The layer key can be used to lookup a layer in the list.
+
+## locations:{}
+_mapview.locations_ is a key/value list of selected locations. A location key is composed of the location's layer key and id (eg. `stores|23`). The _mapp.location.get_ method will add a location to the locations list.
+
+## [addLayer(layers)](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/addLayer.mjs)
+A single layer, or an array of layers provided as argument to the _mapview.addLayer_ method will be cloned and assigned to the _mapview.layers_ list. The _layer.display_ flag will be set according to the current mapp hooks if hooks are enabled for the mapview. The [layer.show()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#show) method will be called if _layer.display_ is truthy.
+
+## [fitView(extent, opt_options)](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/fitView.mjs)
+Fits view[port] of the _mapview.Map_ control to the provided extent. The options argument is passed on to the OL [view.fit()](https://openlayers.org/en/latest/apidoc/module-ol_View-View.html#fit) method as opt_options. The options argument allows to override defaults for the duration of the transition animation and viewport padding.
+
+## [geoJSON(params)](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/geoJSON.mjs)
+The _mapview.geoJSON_ method reads a single geoJSON geometry provided as _params.geometry_. The geometry will be transformed to the _mapview.srid_ projection if an SRID/EPSG code is provided as _params.dataProjection_. The zIndex for the layer can provided as param. A new OL vector source and layer will be created. The layer will be added to the _mapview.Map_ and returned. The style for the vector layer must be provided as _params.Style_.
+
+```js
+mapview.geoJSON({
+ zIndex: infinity,
+ geometry: {
+  type: 'Point',
+  coordinates: entry.value,
+ },
+ dataProjection: '4326' // EPSG|SRID
+ // The Style param must be provided as OL Style object.
+ Style: mapp.utils.style({
+  strokeColor: "#F00",
+  strokeWidth: 2,
+ })
+})
+```
 
 ## getBounds
 
