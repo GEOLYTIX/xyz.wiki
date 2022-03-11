@@ -84,13 +84,13 @@ _mapview.layers_ is a key/value list of layers which have been added to a mapvie
 ## locations:{}
 _mapview.locations_ is a key/value list of selected locations. A location key is composed of the location's layer key and id (eg. `stores|23`). The _mapp.location.get_ method will add a location to the locations list.
 
-## [addLayer(layers)](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/addLayer.mjs)
+## [addLayer(layers:[])](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/addLayer.mjs)
 A single layer, or an array of layers provided as argument to the _mapview.addLayer_ method will be cloned and assigned to the _mapview.layers_ list. The _layer.display_ flag will be set according to the current mapp hooks if hooks are enabled for the mapview. The [layer.show()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#show) method will be called if _layer.display_ is truthy.
 
-## [fitView(extent, opt_options)](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/fitView.mjs)
+## [fitView(extent:{}, opt_options:{})](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/fitView.mjs)
 Fits view[port] of the _mapview.Map_ control to the provided extent. The options argument is passed on to the OL [view.fit()](https://openlayers.org/en/latest/apidoc/module-ol_View-View.html#fit) method as opt_options. The options argument allows to override defaults for the duration of the transition animation and viewport padding.
 
-## [geoJSON(params)](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/geoJSON.mjs)
+## [geoJSON(params:{})](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/geoJSON.mjs)
 The _mapview.geoJSON_ method reads a single geoJSON geometry provided as _params.geometry_. The geometry will be transformed to the _mapview.srid_ projection if an SRID/EPSG code is provided as _params.dataProjection_. The zIndex for the layer can provided as param. A new OL vector source and layer will be created. The layer will be added to the _mapview.Map_ and returned. The style for the vector layer must be provided as _params.Style_.
 
 ```js
@@ -109,16 +109,16 @@ mapview.geoJSON({
 })
 ```
 
-## [getBounds](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/getBounds.mjs)
+## [getBounds()](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/getBounds.mjs)
 _mapview.getBounds_ returns the calculated extent from the _mapview.Map_ view[port]. The extent is returned as a object with north, east, west, and south keys for the individual edge values. The values are transformed to a target projection if an srid argument is provided as EPSG/SRID code.
 
-## [infotip](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/infotip.mjs)
+## [infotip(content)](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/infotip.mjs)
 The infotip method will create an `.infotip` element with the _content_ provided as HTML element. The infotip element position will update when a mapview pointermove event is triggered. Only one infotip element per mapview is valid. The current infotip will be cleared before a new element is created. A falsy argument (eg. null) will simply clear the infotip without creating a new element. The pointermove event will be unset when the current infotip element is cleared.
 
 ## [locate](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/locate.mjs)
 _mapview.locate_ will draw an icon on the browser navigator position retrieved from _mapp.utils.getCurrentPosition_. The icon will be removed from the _mapview.Map_ if _mapview.locate_ is called again.
 
-## [popup](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/popup.mjs)
+## [popup(params:{})](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/popup.mjs)
 The infotip method will create a `.popup` element with _params.content_ provided as HTML element. Unlike the infotip element, the popup element has a static position. The position can be provided as _params.coords_. If not provided the popup will positioned on the current _mapview.position_. Only one popup element per mapview is valid. The current popup will be cleared before a new element is created. A falsy argument (eg. null) will simply clear the popup without creating a new element.
 
 ## interactions
