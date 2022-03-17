@@ -1,10 +1,12 @@
 # public
 
+All ressources to be hosted with the process should be stored in the public folder and its subdirectories. With express as web framework the public folder is served as [static files](https://expressjs.com/en/starter/static-files.html). The public directory itself must not be referenced in the URL path.
+
 ## workspaces
 
-## [view/:template?](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/view.js)
+## [views](https://github.com/GEOLYTIX/xyz/tree/snowpack/public/views)
 
-The view endpoint requires a template key. If not provided, the default MAPP view will be returned. Parameter in double braces will be substituted if matched or removed before the HTML response is sent.
+The default view, user admin, login, and registration views, along with some custom views are stored in the public views folder and it's subdirectories.
 
 ## css
 
@@ -89,4 +91,6 @@ Returns an array of template keys from the workspace.
 
 ### file
 
-# view
+# [view/:template?](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/view.js)
+
+The view endpoint requires a template key. If not provided, the default MAPP view will be returned. Parameter in double braces will be substituted if matched or removed before the HTML response is sent.
