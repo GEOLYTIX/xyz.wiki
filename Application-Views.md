@@ -9,7 +9,6 @@ The XYZ API uses minimalist markup templating. Parameter in double braces will b
 ```html
 <!DOCTYPE html>
 <html lang="{{language}}">
-</html>
 ```
 
 ### Head
@@ -71,4 +70,56 @@ Most elements can and will be generated with [µhtml](https://github.com/WebRefl
   </div>
 
 </body>
+```
+
+## Script
+
+MAPP script may be referenced as a script file in the document head or in a script block after the document body. The script should be executed once the document window has loaded. The MAPP library requires an ES6+ Javascript environment and makes use of promises throughout. Personal preferance is for an async/await script structure as it improves the readability of the code.
+
+We recommend to assign the application host path as a data attribute to the document head if indeed a an URL path is used to extent the application domain. It is also valid to hardcode the host domain and path. The host is relative and only the `dir` value is required if the view is accessed through the View API.
+
+### URL Hooks
+
+Any URL parameter are stored as key/values in the _mapp.hooks.current_ object once the Mapp library is assigned to the document window. This allows us to define the map viewport, which layers to load from which locale, and which locations to select in the application view script.
+
+```html
+<script>
+
+  window.onload = async () => {
+
+    const host = document.head.dataset.dir || new String("");
+
+    let locales
+
+    // An array locales can be queried if the current locale is not known.
+    if (!mapp.hooks.current.locale) {
+      locales = await mapp.utils.xhr(`${host}/api/workspace/locales`);
+    }
+
+    // Load the current locale or the first locale from the array of available locales.
+    const locale = await mapp.utils.xhr(`${host}/api/workspace/locale?locale=${mapp.hooks.current.locale || locales[0].key}`);
+```
+
+### Mapview
+
+tbc
+
+```js
+const mapview = mapp.Mapview({
+ host: host,
+ target: 'Map',
+ locale: locale,
+ scrollWheelZoom: true,
+ scalebar: 'metric',//'imperial'
+ controls: [new ol.control.Zoom()],
+ hooks: true,
+ attribution: {
+  target: document.querySelector('#Map > .attribution-links'),
+  links: {
+   [`XYZ v${mapp.version}`]: "https://geolytix.github.io/xyz",
+   ["SHA"]: `https://github.com/GEOLYTIX/xyz/commit/${mapp.hash}`,
+   Openlayers: "https://openlayers.org",
+  },
+ }
+});
 ```
