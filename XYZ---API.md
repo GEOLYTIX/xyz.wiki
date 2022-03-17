@@ -50,7 +50,7 @@ The default view, user admin, login, and registration views, along with some cus
 
 ### cookie
 
-## workspace/?key
+## [workspace/?key](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/workspace/_workspace.js)
 A key is required to get a response from the workspace endpoint.
 
 ### defaults
