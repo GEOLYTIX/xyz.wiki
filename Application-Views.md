@@ -1,0 +1,1 @@
+MAPP application views are web pages consisting of markup, script, the Openlayers, and MAPP libraries.
