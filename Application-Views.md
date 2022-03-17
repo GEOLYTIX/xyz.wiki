@@ -57,6 +57,7 @@ Additional styles can defined in a style block in the document head. Because [DR
 
   </style>
 </head>
+```
 
 ### Body
 
@@ -70,3 +71,4 @@ Most elements can and will be generated with [µhtml](https://github.com/WebRefl
   </div>
 
 </body>
+```
