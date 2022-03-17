@@ -146,6 +146,16 @@ const layers = await mapp
 await mapview.addLayer(layers)
 ```
 
+A dom element of a layer legend can be created with the _layer.style_ UI utility.
+
+```js
+// Get layer object from mapview.layers by key.
+let layer = mapview.layers['layer_key']
+
+// Create legend from layer.
+let legend = mapp.ui.layers.styles[layer.style.theme.type](layer)
+```
+
 ### Locations
 
 The _mapp.location.get_ requires a decorated layer object and a location id to retrieve the associated data from the Location API and decorate the location object. The decorated location is assigned to the _mapview.locations_ object of the location layer's mapview.
@@ -170,6 +180,18 @@ mapp.hooks.current.locations.forEach((_hook) => {
 })
 ```
 
+A grid view of a location's infoj entries may be created with the _locations.info_ UI utility.
+
+```js
+let locationview = mapp.ui.locations.infoj(location)
+```
+
+### Dataviews
+tbc
+
+### Tabviews
+tbc
+
 ### Plugins
 
 The loadPlugins utility tool may be used to load plugins from an array of ressource links. The default script will load all plugins which are defined in the current locale.
@@ -177,3 +199,6 @@ The loadPlugins utility tool may be used to load plugins from an array of ressou
 ```js
 await mapp.utils.loadPlugins(locale.plugins);
 ```
+
+## _default
+tbc
