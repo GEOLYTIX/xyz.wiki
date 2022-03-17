@@ -26,7 +26,7 @@ Both the MAPP and MAPP.UI libraries have their own stylesheets which must be ref
 
 Additional styles can defined in a style block in the document head. Because [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself); These should only be styles which are used in a specific application view context and are not required by other HTML templates.
 
-```
+```html
 <head
   data-dir="{{dir}}" 
   data-user="{{user}}" 
