@@ -2,7 +2,9 @@
 
 ## workspaces
 
-## views
+## [view/:template?](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/view.js)
+
+The view endpoint requires a template key. If not provided, the default MAPP view will be returned. Parameter in double braces will be substituted if matched or removed before the HTML response is sent.
 
 ## css
 
