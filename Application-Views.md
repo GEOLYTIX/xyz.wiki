@@ -87,39 +87,80 @@ Any URL parameter are stored as key/values in the _mapp.hooks.current_ object on
 
   window.onload = async () => {
 
-    const host = document.head.dataset.dir || new String("");
+    const host = document.head.dataset.dir || new String("")
 
     let locales
 
     // An array locales can be queried if the current locale is not known.
     if (!mapp.hooks.current.locale) {
-      locales = await mapp.utils.xhr(`${host}/api/workspace/locales`);
+      locales = await mapp.utils.xhr(`${host}/api/workspace/locales`)
     }
 
     // Load the current locale or the first locale from the array of available locales.
-    const locale = await mapp.utils.xhr(`${host}/api/workspace/locale?locale=${mapp.hooks.current.locale || locales[0].key}`);
+    const locale = await mapp.utils.xhr(`${host}/api/workspace/locale?locale=${mapp.hooks.current.locale || locales[0].key}`)
 ```
 
 ### Mapview
 
-tbc
+The [mapp.Mapview](https://github.com/GEOLYTIX/xyz/wiki/MAPP#mapviewmapview) decorator will create an Openlayers Map object in the defined target element.
 
 ```js
 const mapview = mapp.Mapview({
  host: host,
  target: 'Map',
  locale: locale,
- scrollWheelZoom: true,
- scalebar: 'metric',//'imperial'
- controls: [new ol.control.Zoom()],
- hooks: true,
  attribution: {
   target: document.querySelector('#Map > .attribution-links'),
   links: {
    [`XYZ v${mapp.version}`]: "https://geolytix.github.io/xyz",
-   ["SHA"]: `https://github.com/GEOLYTIX/xyz/commit/${mapp.hash}`,
    Openlayers: "https://openlayers.org",
   },
  }
-});
+})
+```
+
+### Layers
+
+The JSON locale retrieved from the [Workspace API](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#workspacekey) contains an array of layer keys. An array of _xhr_ promises for the JSON layer from the Workspace API maybe mapped from the array of layer keys and passed to the promiseAll util.
+
+A single (or an array of) JSON layer maybe passed to the _mapview.addLayer_ method which will decorate the layer objects and assign the layer to the _mapview.layers_ object.
+
+```js
+const layers = await mapp
+ .utils.promiseAll(locale.layers.map(layer => mapp
+  .utils.xhr(`${host}/api/workspace/layer?locale=${locale.key}&layer=${layer}`)))
+
+await mapview.addLayer(layers)
+```
+
+### Locations
+
+The _mapp.location.get_ requires a decorated layer object and a location id to retrieve the associated data from the Location API and decorate the location object. The decorated location is assigned to the _mapview.locations_ object of the location layer's mapview.
+
+```js
+const location = await mapp.location.get({
+ layer: locationMap.layers['sites'],
+ id: mapp.hooks.current.id
+})
+```
+
+It is possible to get a location for each hook in current.locations. A location hook is constructed from the layer key and the location id seperated by an exclamation mark.
+
+```js
+mapp.hooks.current.locations.forEach((_hook) => {
+ const hook = _hook.split("!")
+
+ mapp.location.get({
+  layer: mapview.layers[decodeURIComponent(hook[0])],
+  id: hook[1],
+ })
+})
+```
+
+### Plugins
+
+The loadPlugins utility tool may be used to load plugins from an array of ressource links. The default script will load all plugins which are defined in the current locale.
+
+```js
+await mapp.utils.loadPlugins(locale.plugins);
 ```
