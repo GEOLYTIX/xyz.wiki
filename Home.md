@@ -2,11 +2,11 @@ Welcome to the XYZ/MAPP wiki!
 
 The aim of this wiki is to provide overview of the project and functional reference for developers.
 
-**XYZ** is a node.js process which can be deployed to any node runtime. The [XYZ Wiki page](https://github.com/GEOLYTIX/xyz/wiki/XYZ) outlines the structure of the node application, modules, node package dependencies, and environment variables used to configure process instances.
+[**XYZ**](https://github.com/GEOLYTIX/xyz/wiki/XYZ) is a node.js process which can be deployed to any node runtime.  This wiki outlines the structure of the node application, modules, node package dependencies, and environment variables used for the process configuration.
 
-The [**XYZ API** page](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API) details the API endpoints to securely access spatial data sources and user accounts.
+[**XYZ API**](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API) provides details for API endpoints to securely access spatial data sources and user accounts.
 
-The **MAPP** library extends Openlayers with Location, Layer, and Mapview interfaces. The [MAPP Wiki page](https://github.com/GEOLYTIX/xyz/wiki/MAPP) outlines the structure of the MAPP API and serves as primary reference for all interface properties and methods.
+[**MAPP**](https://github.com/GEOLYTIX/xyz/wiki/MAPP) is a Javascript library which extends [Openlayers](https://github.com/openlayers/openlayers) with Location, Layer, and Mapview interfaces. This wiki outlines the structure of the MAPP API and serves as primary reference for all interface properties and methods.
 
 [**Workspaces**](https://github.com/GEOLYTIX/xyz/wiki/Workspaces) define which templates and locales are accessible. Shared between the XYZ/MAPP, workspaces are used to configure Layers and Locations, grouped into Locales.
 
