@@ -57,3 +57,16 @@ Additional styles can defined in a style block in the document head. Because [DR
 
   </style>
 </head>
+
+### Body
+
+Most elements can and will be generated with [µhtml](https://github.com/WebReflection/uhtml) methods which are bundled as MAPP.utils. The `.map-container` element is the target for a [Mapview](https://github.com/GEOLYTIX/xyz/wiki/MAPP#mapviewmapview) with an Openlayers Map. We believe in giving proper attribution to all data and code and put an `.attribution-links` div inside the mapview to display attribution for code libraries used, and data sources displayed.
+
+```html
+<body>
+
+  <div id="Map" class="map-container">
+    <div class="attribution-links"></div>
+  </div>
+
+</body>
