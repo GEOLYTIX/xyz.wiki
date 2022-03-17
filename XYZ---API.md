@@ -93,4 +93,4 @@ Returns an array of template keys from the workspace.
 
 # [view/:template?](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/view.js)
 
-The view endpoint requires a template key. If not provided, the default MAPP view will be returned. Parameter in double braces will be substituted if matched or removed before the HTML response is sent.
+The view endpoint requires a template key. If not provided, the default MAPP view will be returned. Parameter in double braces will be substituted if matched or removed before the HTML response is sent. The root endpoint will redirect to the view API to server the default MAPP view.
