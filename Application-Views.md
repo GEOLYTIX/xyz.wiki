@@ -1,4 +1,4 @@
-MAPP application views are web pages consisting of markup, script, the Openlayers, and MAPP libraries.
+MAPP application views are web pages consisting of markup, script, the Openlayers, and MAPP libraries. Application view may be designed as reports or dashboards.
 
 Application views may be stored as templates allowing access through the [View API](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#viewtemplate).
 
@@ -117,6 +117,19 @@ const mapview = mapp.Mapview({
   },
  }
 })
+```
+
+The view of a mapview.Map may already be set in the locale used to decorate the mapview object. After initialisation it is possible to set the view directly by either defining the view's zoom or centre. The centre must be defined as coordinates in the mapview's projection which is 3857 by default. It may be necessary to transform geographic coordinates to cartographic with [_ol.proj.transform_](https://openlayers.org/en/latest/apidoc/module-ol_proj.html#.transform). A mapview.map view can also be fitted to an extent from a vector source.
+
+```js
+// Set zoom...
+mapview.Map.getView().setZoom(12)
+
+// and centre.
+mapview.Map.getView().setCenter(ol.proj.transform([51.5263,-0.1802],'EPSG:4326','EPSG:3857'))
+
+// Set view from extent.
+mapview.fitView(vectorSource.getExtent())
 ```
 
 ### Layers
