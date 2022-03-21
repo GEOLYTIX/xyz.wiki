@@ -69,10 +69,33 @@ Layers defined in a locale are available to be requested as JSON object from the
 
 The Workspace API will assign the layer object to a matching layer template if defined within the layer and loaded with the workspace.
 
+```js
 "retail_places": {
  "group": "Retail",
  "template": "uk_retail_places"
 }
-
+```
 
 ## Locations
+
+Locations are defined as an infoj array in the layer object.
+
+```js
+"infoj": [
+ {
+  "type": "geometry",
+  "display": true,
+  "field": "geom_3857",
+  "fieldfx": "ST_asGeoJSON(geom_3857)"
+ },{
+  "type": "pin",
+  "field": "pin",
+  "fieldfx": "ARRAY[ST_X(ST_PointOnSurface(geom_3857)),ST_Y(ST_PointOnSurface(geom_3857))]",
+  "class": "display-none"
+ },{
+  "title": "ID",
+  "field": "id",
+  "inline": true
+ }
+]
+```
