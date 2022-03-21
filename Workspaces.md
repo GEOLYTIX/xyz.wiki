@@ -53,4 +53,26 @@ Locales define the functional and geographical extent of a mapview. A locale JSO
 
 ## Layers
 
+Layers defined in a locale are available to be requested as JSON object from the Workspace API. The JSON layer objects can passed to the _mapp.layer.decorate_ method and be added to a mapview thereafter.
+
+```js
+"layers": {
+ "OSM": {
+  "format": "tiles",
+  "URI": "https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "attribution": {
+   "© OpenStreetMap": "http://www.openstreetmap.org/copyright"
+  },
+  "group": "Base"
+ },
+```
+
+The Workspace API will assign the layer object to a matching layer template if defined within the layer and loaded with the workspace.
+
+"retail_places": {
+ "group": "Retail",
+ "template": "uk_retail_places"
+}
+
+
 ## Locations
