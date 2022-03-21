@@ -1,3 +1,56 @@
 Workspaces define which templates and locales are accessible. Shared between the XYZ/MAPP, workspaces are used to configure Layers and Locations, grouped into Locales.
 
+# Templates
+
 Templates are required for queries and custom views to be accessible through the XYZ API. Locale layer configurations may be composed from shared layer templates.
+
+Templates may be defined as a template value or loaded from a file src. The XYZ Workspace module will load all template values and methods from their defined sources and cache the values with the workspace object.
+
+```js
+"table_parameter_query": {
+ "template": "SELECT * from ${table}",
+ "dbs": "MAPP"
+},
+"embedded": {
+ "src": "file:public/views/embedded.html"
+},
+```
+
+# Locales
+
+Locales define the functional and geographical extent of a mapview. A locale JSON object can be retrieved from the Workspace API and must be passed to the _mapp.Mapview_ decorator with the params argument. The default script will check whether any of the locale keys match mapp.plugins and provide the mapview as well as the key argument to the plugin method.
+
+```js
+"locales": {
+ "UK": {
+  "extent": {
+   "north": 62,
+   "east": 5,
+   "south": 49,
+   "west": -13,
+   "mask": true
+  },
+  "idle": 0,
+  "minZoom": 2,
+  "maxZoom": 17,
+  "gazetteer": {
+   "provider": "GOOGLE",
+   "country": "GB",
+   "placeholder": "eg. London"
+  },
+  "plugins": [
+   "${PLUGINS}/js/plugins/cluster_panel.js",
+   "${PLUGINS}/js/plugins/styled_layer.js",
+   "${PLUGINS}/js/plugins/measure_distance.js",
+  ],
+  "measure_distance": {
+   "tooltip": "length",
+   "units": "metric"
+  },
+  "locator": true,
+  "layers": {}
+```
+
+## Layers
+
+## Locations
