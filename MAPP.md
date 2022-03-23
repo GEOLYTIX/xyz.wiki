@@ -196,7 +196,9 @@ A hook is pushed to the current layers array if enabled for the layer's mapview.
 
 ### mvt
 
-### cluster
+### [cluster](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/format/cluster.mjs)
+
+The _layer.format.cluster_ assigns an OL vector layer and source in the mapp.layer.decorate method. The cluster loader method is triggered from the mapview.Map changeEnd event. The loader method sends an XHR to the mapview.host with parameters inferred from the current viewport and style configuration. The loader method will create OL features from projected coordinates in the cluster response. A new OL vector source with the features will be assigned to the vector layer, effectively removing the existing source and features. The current max value will be calculated from the cluster response and assigned to the layer in order to calculate the cluster icon scale. Setting the vector source on the existing vector layer will automatically trigger the assigned [layer.style](https://github.com/GEOLYTIX/xyz/wiki/MAPP#style) method.
 
 ### geojson
 
