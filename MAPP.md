@@ -186,7 +186,40 @@ A hook is pushed to the current layers array if enabled for the layer's mapview.
 
 ### zoomToExtent
     
-## style
+## [style](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/style.mjs)
+
+The layer.style method has access to the layer object and receives an OL feature as only argument.
+
+An array of features can be assigned to a layer as **featureLookup**. A feature will not be styled if the featureLookup is set but the feature is not found in the array. The lookup feature properties will be assigned to the current feature for subsequent styling.
+
+The **style.cluster** is assigned to the style.default for features with a count of more than 1, indicating a cluster of multiple locations.
+
+The **style.label** object is assign to the style object.
+
+For point geometry features, the **style.icon** object is assigned from a clone of the style object if an icon style is not defined in the style object. The scale and clusterScale will be removed from the root of the style object.
+
+The **theme** style associated with a cat property value is assigned to the feature style.
+
+The **clusterScale** is applied to the style.icon. The clusterScale is the icon scale for the cluster with the largest size. The size is either the count of locations in a cluster or the aggregate sum of field.values for all locations grouped in a cluster. Scaling is either linear or logarithmic (`logScale`) between the smallest (or single location) and largest cluster.
+
+```js
+// The clusterScale will be added to the icon scale.
+style.icon.clusterScale = layer.style.logScale ?
+
+ // A natural log will be applied to the cluster scaling.
+ Math.log(style.icon.clusterScale) / Math.log(layer.max_size) * Math.log(properties.size || properties.count) :
+
+ // A fraction of the icon clusterScale will be added to the items scale for all but the biggest cluster location.
+ 1 + (style.icon.clusterScale / layer.max_size * (properties.size || properties.count))
+```
+
+**zoomInScale** and **zoomOutScale** are applied to icon styles based on the current zoom level.
+
+The **highlightStyle** is applied for a feature whose ID is set as the layer.highlight value.
+
+The **style.label** text value is assigned for feature labels.
+
+An OL style is returned to the layer render method. The OL style is returned from [utils.style](https://github.com/GEOLYTIX/xyz/wiki/MAPP#style-1) which receives the JSON style and feature as arguments.
 
 ## format
 
