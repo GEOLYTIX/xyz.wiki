@@ -75,7 +75,37 @@ Returns an array of template keys from the workspace.
 
 ## layer
 
-### cluster
+### [cluster](https://github.com/GEOLYTIX/xyz/wiki/XYZ#cluster)
+
+The cluster endpoint returns an array of cluster locations from a parameterised request. The **layer** key, **table** name, and geometry field name (**geom**) are required parameters. The **dbs** connection, the location id field (**qID**) and projection(**srid**) are inferred from the layer object as retrieved from the workspace.
+
+The **kmeans** algorithm will be applied if a kmeans parameter is provided.
+
+The **dbscan** algorithm will be applied if a dbscan parameter is provided.
+
+The kmeans algorithm will be nested within the dbscan algorithm if both parameters are provided.
+
+A grid algorithm will be applied if neither the kmeans or dbscan parameter are available. A **resolution** (default 0.1) parameter can be provided to define the grid resolution. The zoom level parameter **z** is required for the grid aggregation algorithm. The **hexgrid** flag can be set to use a hex grid within the grid algorithm.
+
+Aggregation of **cat** field values is dependent on the **theme** type (`graduated` or `categorised`). The **aggregate** parameter can be overwritten to provide an array of cat values in the cluster response.
+
+The **size** parameter can be used to calculate the cluster size from the sum of numeric field values instead of the cluster location count property.
+
+The **label** property is a field name to be assigned as label property to a cluster location. The first value from an aggregated array will be assigned to cluster with multiple locations.
+
+- layer(required): layer key
+- table(required): datasource table
+- geom(required): geometry field name in table
+- kmeans: float
+- dbscan: float
+- resolution: float, defaults to 0.1
+- z: required for grid aggregation
+- hexgrid: boolean
+- cat: field name for categories
+- theme: `graduated` or `categorised`
+- aggregate: PostgreSQL aggregation to be applied (eg. `sum`, `avg`, `array_agg`)
+- size: field name to calculate size
+- label: field name for label
 
 ### mvt
 
