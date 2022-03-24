@@ -88,11 +88,11 @@ The user.auth method returns the user object once a token signature has been ver
 
 ## log
 
-## login
+## [login](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/login.js)
 
-## register
+## [register](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/register.js)
 
-## saml
+## [saml](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/saml.js)
 
 ## token
 
