@@ -6,11 +6,13 @@ HTTP trigger must be routed to the XYZ API script.
 
 # [api](https://github.com/GEOLYTIX/xyz/blob/snowpack/api/api.js)
 
-The API script requires all endpoint modules. All routed [http.ClientRequest](https://nodejs.org/api/http.html#class-httpclientrequest) (and [http.ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse)) must pass as arguments through the async method exported from the API module.
+The API script requires all endpoint modules. All routed [http.ClientRequest](https://nodejs.org/api/http.html#class-httpclientrequest) (and [http.ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse)) must pass as arguments through the async method exported from this module.
 
 Requests for login, logout, and user registration are short circuited.
 
 All other requests _await_ for the auth module to decode a user object from a token provided with the request.
+
+
 
 # [layer](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/layer/_layer.js)
 
@@ -58,7 +60,17 @@ The layer.cluster module serves the cluster endpoint. The module will check for 
 
 ## admin
 
-## auth
+## [auth](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/auth.js)
+
+The user.auth method checks for a token provided either as URL parameter or in a cookie. The async module method will attempt to verify the token signature with using the [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken) library. 
+
+The session ID is checked against the user record in the access control list (ACL) if the process is configured to use sessions.
+
+Administrative rights are stripped from token provided as URL parameter. A check against the API key stored with the user record in the ACL is undertaken if the decoded URL parameter token has an API flag.
+
+A cookie with a signed token is set on the response header once an URL parameter token has been verified.
+
+The user.auth method returns the user object once a token signature has been verified.
 
 ## cookie
 
