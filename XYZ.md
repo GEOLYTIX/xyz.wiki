@@ -10,7 +10,13 @@ The API script requires all endpoint modules. All routed [http.ClientRequest](ht
 
 Requests for login, logout, and user registration are short circuited.
 
-All other requests _await_ for the auth module to decode a user object from a token provided with the request.
+Requests with the login parameter will passed to the user.login module.
+
+Requests with the register parameter will be passed to the user.register module.
+
+The cookie will be set to null and the response will redirect to the same location if a request with the logout parameter is received.
+
+All other requests _await_ for the [auth](https://github.com/GEOLYTIX/xyz/wiki/XYZ#auth) module to decode a user object from a token provided with the request.
 
 
 
