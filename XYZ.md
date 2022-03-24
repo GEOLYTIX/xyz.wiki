@@ -40,13 +40,13 @@ The layer.cluster module serves the cluster endpoint. The module will check for 
 
 # [location](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/location/_location.js)
 
-## delete
+## [delete](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/location/delete.js)
 
-## get
+## [get](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/location/get.js)
 
-## new
+## [new](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/location/new.js)
 
-## update
+## [update](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/location/update.js)
 
 # [provider](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/provider/_provider.js)
 
@@ -56,7 +56,7 @@ The layer.cluster module serves the cluster endpoint. The module will check for 
 
 ## file
 
-# [templates](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/templates/_templates.js)
+# templates
 
 ## custom
 
@@ -68,9 +68,9 @@ The layer.cluster module serves the cluster endpoint. The module will check for 
 
 # [user](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/_user.js)
 
-## acl
+## [acl](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/acl.js)
 
-## admin
+## [admin](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/admin.js)
 
 ## [auth](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/auth.js)
 
@@ -84,15 +84,15 @@ A cookie with a signed token is set on the response header once an URL parameter
 
 The user.auth method returns the user object once a token signature has been verified.
 
-## cookie
+## [cookie](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/cookie.js)
 
-## delete
+## [delete](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/delete.js)
 
-## key
+## [key](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/key.js)
 
-## list
+## [list](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/list.js)
 
-## log
+## [log](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/log.js)
 
 ## [login](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/login.js)
 
@@ -100,46 +100,46 @@ The user.auth method returns the user object once a token signature has been ver
 
 ## [saml](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/saml.js)
 
-## token
+## [token](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/token.js)
 
-## update
+## [update](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/update.js)
 
-## verify
+## [verify](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/user/verify.js)
 
 # [workspace](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/workspace/_workspace.js)
 
-## assignDefaults
+## [assignDefaults](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/workspace/assignDefaults.js)
 
-## assignTemplates
+## [assignTemplates](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/workspace/assignTemplates.js)
 
-## cache
+## [cache](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/workspace/cache.js)
 
-## defaults
+## [defaults](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/workspace/defaults.js)
 
-## httpsAgent
+## [httpsAgent](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/workspace/httpsAgent.js)
 
-# dbs
+# [gazetteer](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/gazetteer.js)
 
-# gazetteer
+# [proxy](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/proxy.js)
 
-# proxy
+# [query](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/query.js)
 
-# query
-
-# view
+# [view](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/view.js)
 
 # utils
 
-## clone
+## [clone](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/clone.js)
 
-## logger
+## [dbs](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/dbs.js)
 
-## mailer
+## [logger](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/logger.js)
 
-## merge
+## [mailer](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/mailer.js)
 
-## roles
+## [merge](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/merge.js)
 
-## sqlFilter
+## [roles](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/roles.js)
 
-## validateRequestParams
+## [sqlFilter}(https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/sqlFilter.js)
+
+## [validateRequestParams}(https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/validateRequestParams.js)
