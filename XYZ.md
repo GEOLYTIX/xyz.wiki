@@ -8,17 +8,23 @@ HTTP trigger must be routed to the XYZ API script.
 
 The API script requires all endpoint modules. All routed [http.ClientRequest](https://nodejs.org/api/http.html#class-httpclientrequest) (and [http.ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse)) must pass as arguments through the async method exported from this module.
 
-Requests for login, logout, and user registration are short circuited.
+Requests for login, logout, user registration, and saml are short circuited.
 
-Requests with the login parameter will passed to the user.login module.
+Requests which match saml in the URL path are passed to the [user.saml](https://github.com/GEOLYTIX/xyz/wiki/XYZ#saml) module.
 
-Requests with the register parameter will be passed to the user.register module.
+Requests with the login parameter will passed to the [user.login](https://github.com/GEOLYTIX/xyz/wiki/XYZ#login) module.
+
+Requests with the register parameter will be passed to the [user.register](https://github.com/GEOLYTIX/xyz/wiki/XYZ#register) module.
 
 The cookie will be set to null and the response will redirect to the same location if a request with the logout parameter is received.
 
 All other requests _await_ for the [auth](https://github.com/GEOLYTIX/xyz/wiki/XYZ#auth) module to decode a user object from a token provided with the request.
 
+Requests for the [User](https://github.com/GEOLYTIX/xyz/wiki/XYZ#user), [Proxy](https://github.com/GEOLYTIX/xyz/wiki/XYZ#proxy), and [Provider](https://github.com/GEOLYTIX/xyz/wiki/XYZ#provider) APIs do not require the workspace and will be short circuited to the associated modules.
 
+All other modules require access to the workspace. The [workspace.cache](https://github.com/GEOLYTIX/xyz/wiki/XYZ#cache) module makes the workspace available on subsequent calls to the same [serverless] function.
+
+A request which does not match any XYZ API is passed with the default view template to the [View API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#view).
 
 # [layer](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/layer/_layer.js)
 
@@ -134,6 +140,6 @@ The user.auth method returns the user object once a token signature has been ver
 
 ## roles
 
-## sql_filter
+## sqlFilter
 
 ## validateRequestParams
