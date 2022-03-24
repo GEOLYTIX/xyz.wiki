@@ -140,6 +140,6 @@ The user.auth method returns the user object once a token signature has been ver
 
 ## [roles](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/roles.js)
 
-## [sqlFilter}(https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/sqlFilter.js)
+## [sqlFilter](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/sqlFilter.js)
 
-## [validateRequestParams}(https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/validateRequestParams.js)
+## [validateRequestParams](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/utils/validateRequestParams.js)
