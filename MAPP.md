@@ -191,7 +191,7 @@ The layer's attribition will be added to the mapview.
 
 An URL parameter hook is added if enabled for the mapview.
 
-### [hide](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/hide.mjs)
+### [hide()](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/hide.mjs)
 
 The layer's display property will be set to false.
 
@@ -203,15 +203,19 @@ The layer's attribition will be removed from the mapview.
 
 An URL parameter hook is removed if enabled for the mapview.
 
-### count
-
 ### hover
 
-### tableCurrent
+### [tableCurrent](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/tableCurrent.mjs)
 
-### tableMax
+Return layer table value for the current zoom level. Will return the first or last table (maybe null) if the current zoom level exceeds the range defined in layer.tables.
 
-### tableMin
+### [tableMax](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/tableMax.mjs)
+
+Return the last table value from the layer.tables object which is not null.
+
+### [tableMin](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/tableMin.mjs)
+
+Return the first table value from the layer.tables object which is not null.
 
 ### zoomToExtent
     
