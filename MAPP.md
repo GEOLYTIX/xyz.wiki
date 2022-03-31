@@ -159,38 +159,49 @@ The modify interaction provides access to OL modify tools to modify a provided i
 
 The zoom interaction will draw a temporary rectangular polygon. The mapview.Map view[port] will be set to fit the extent of the drawn zoombox.
 
-# layer
+# [layer](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/_layer.mjs)
 
-A mapp layer is an interface for a single data layer which can be added to a mapview for display in the OL map control. Layer properties are referenced by various mapp methods.
+A Mapp Layer is an interface for spatial data. Layer are defined as JSON objects in the layers array of a Workspace Locale. A valid layer must have a format and a data source connection (dbs) defined. The XYZ host will assign defaults to a layer object.
 
-* _display_:boolean; Whether a layer will be displayed when passed as an argument to [mapview.addLayers()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#addlayerlayers).
-* _srid_:string; The projection of a layer's geometries.
+## [decorate(layer)](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/decorate.mjs)
 
-## decorate(layer)
+A mapview must be assigned to the layer object in order to decorate a layer.
 
-Methods will be assigned to the json layer argument.
+The layer decorator passes the layer to a defined format method which assigns the Openlayers layer object (L).
 
-A blank _layer.filter_ object will be assigned to the layer if not already set.
+Common interface methods such as layer.show, and hide are assigned to the layer object.
 
-A layer style theme will be set from the style.themes if not already set.
+A blank _layer.filter_ object will be set if the filter has not been defined in the JSON layer.
+
+The first theme from the layer.style.themes array will be assigned as layer.style.theme if not already set.
+
+Any plugins matching layer keys will be executed with the layer being passed as argument to the plugin method.
 
 The layer object is returned from the decorator.
 
 ### [show()](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/show.mjs)
 
-If layer's display property will be set to true.
+The layer's display property will be set to true.
 
-The OL layer _layer.L_ will be added to the mapview OL map control.
+The OL layer _layer.L_ will be removed first and then add to the mapview.map control. This is to prevent that the layer.L is added more than once to the map control.
 
 A `displayTrue` event will be dispatched to the layer's view.
 
-The layer.reload() method will be called.
+The layer's attribition will be added to the mapview.
 
-The mapview.attribution is checked.
+An URL parameter hook is added if enabled for the mapview.
 
-A hook is pushed to the current layers array if enabled for the layer's mapview.
+### [hide](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/hide.mjs)
 
-### hide
+The layer's display property will be set to false.
+
+The OL layer _layer.L_ will be removed from the mapview.map control.
+
+A `displayFalse` event will be dispatched to the layer's view.
+
+The layer's attribition will be removed from the mapview.
+
+An URL parameter hook is removed if enabled for the mapview.
 
 ### count
 
