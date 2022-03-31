@@ -1,5 +1,23 @@
 MAPP is a library for web mapping applications based on Openlayers map component.
 
+# dictionary
+
+The mapp.dictionary is an object proxy. The get handler will use the mapp.language (default: `en`) value to lookup the requested key in the mapp.dictionaries. The English value will be returned if mapp.language entry has not been specified.
+
+```js
+new Proxy({}, {
+ get: function(target, key, receiver){
+  
+ if (mapp.dictionaries[mapp.language][key]) {
+  return mapp.dictionaries[mapp.language][key]
+ }
+  
+ return mapp.dictionaries.en[key]
+}})
+```
+
+The mapp.dictionaries object can be extended in any of the javascript modules imported into the mapp library. 
+
 # [Mapview(mapview:{})](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/_mapview.mjs)
 
 Mapview is a decorator method. Methods and properties are assigned to the mapview object provided as argument. The decorated mapview object is returned.
