@@ -32,6 +32,8 @@ MAPP.UI is a library to build interfaces which extend the map component.
 
 # locations
 
+## entries
+
 # elements
 
 ## card
