@@ -63,6 +63,10 @@ The layer view does not exist when a layer is decorated. Layer views are created
 
 Location plugins should be assigned to mapp.ui.locations.entries. The entry which has a location and associated layer as argument will be passed with any custom configuration to the entries plugin method.
 
+# Core plugins
+
+Core plugins are selection of common plugins provided with the XYZ repository in the public directory.
+
 ## [cluster_panel](https://github.com/GEOLYTIX/xyz/blob/snowpack/public/js/plugins/cluster_panel.js)
 
 The cluster_panel plugin adds the _cluster_panel_ to _mapp.ui.layers.panels_.
