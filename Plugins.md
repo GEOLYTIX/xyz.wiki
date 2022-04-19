@@ -49,7 +49,7 @@ Object.keys(locale).forEach((key) => {
 
 ## Layer plugins
 
-The [mapp.layer.decorate](https://github.com/GEOLYTIX/xyz/wiki/MAPP#decoratelayer) method will check whether any keys on the layer match a mapp.plugins method and call that method with layer as only argument. Configuration for these plugins should be as an object assigned to the key. For example a plugin to measure distances may have a configuration object with information in regards to the units of measurement. However, the JSON layer is provided as only argument to the plugin method and hence any layer configuration is available to the plugin.
+The [mapp.layer.decorate](https://github.com/GEOLYTIX/xyz/wiki/MAPP#decoratelayer) method will check whether any keys on the layer matches a mapp.plugins method and will call that method with the JSON layer as only argument. Configuration for these plugins should be as an object assigned to the key. For example a plugin to measure distances may have a configuration object with information in regards to the units of measurement. However, the JSON layer is provided as only argument to the plugin method and hence any layer configuration is available to the plugin.
 
 ```js
 "measure_distance": {
@@ -59,7 +59,7 @@ The [mapp.layer.decorate](https://github.com/GEOLYTIX/xyz/wiki/MAPP#decoratelaye
 }
 ```
 
-The layer view does not exist when a layer is decorated. Layer views are created by the mapp.ui library. A layer view plugin should be assigned to mapp.ui.layers.panels. The plugin method will be called with layer as argument from the layer view creation method.
+The layer view does not exist when a layer is decorated. Layer views are created by the mapp.ui library. A layer view plugin should be assigned to mapp.ui.layers.panels. The layer view creation method will call the panels method with the JSON layer as only argument.
 
 ## Location plugins
 
