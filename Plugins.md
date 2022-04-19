@@ -1,36 +1,8 @@
 Plugins can be used to extend the functionality of the mapp and mapp.ui libraries.
 
-Plugins can be defined in the locale object of a workspace.
+Plugins are modules which export as default an IIFE (Immediately Invoked Function Expression).
 
-```js
-"plugins": [
- "${PLUGINS}/js/plugins/cluster_panel.js",
- "${PLUGINS}/js/plugins/measure_distance.js",
- "${PLUGINS}/js/plugins/draw_circle_element.js"
-]
-```
-
-The [loadPlugins](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/utils/loadPlugins.mjs) util requires an array of plugin locations to be loaded. The script for the default view will load all plugins from the current locale.
-
-The default view script will then check whether any locale keys match plugins methods assigned to _mapp.plugins_ object. Matching plugin methods are executed with the value of the plugin key and the mapview provided as arguments.
-
-```js
-await mapp.utils.loadPlugins(locale.plugins);
-
-Object.keys(locale).forEach((key) => {
- mapp.plugins[key] && mapp.plugins[key](locale[key], mapview);
-});
-```
-
-If a layer object is decorated a check will also be run to check whether custom layer keys match loaded plugins. The layer is provided as argument to the plugin method.
-
-```js
-Object.keys(layer).forEach((key) => {
- mapp.plugins[key] && mapp.plugins[key](layer);
-});
-```
-
-Plugins are modules which export as default an IIFE (Immediately Invoked Function Expression). Plugins maybe methods to be called when a locale is loaded, or a layer is decorated. Plugins may also add custom methods to the mapp.ui library or compose mapp methods from existing methods.
+Within the IIFE a plugin can be assigned to the mapp.plugins object extend or replace methods in lookup objects such as [mapp.ui.locations.entries](https://github.com/GEOLYTIX/xyz/wiki/MAPP.UI#entries).
 
 ```js
 export default (function(){
@@ -52,6 +24,44 @@ export default (function(){
 
 })()
 ```
+
+# Loading plugins
+
+Plugins are loaded as dynamic imports. The [loadPlugins](https://github.com/GEOLYTIX/xyz/wiki/MAPP#loadplugins) util will attempt to import modules from an array of resource locators.
+
+```js
+"plugins": [
+ "${PLUGINS}/js/plugins/cluster_panel.js",
+ "${PLUGINS}/js/plugins/measure_distance.js",
+ "${PLUGINS}/js/plugins/draw_circle_element.js"
+]
+```
+
+The default view script will load all modules from the locale plugins array.
+
+```js
+await mapp.utils.loadPlugins(locale.plugins);
+
+Object.keys(locale).forEach((key) => {
+ mapp.plugins[key] && mapp.plugins[key](locale[key], mapview);
+});
+```
+
+## Layer plugins
+
+The [mapp.layer.decorate](https://github.com/GEOLYTIX/xyz/wiki/MAPP#decoratelayer) method will check whether any keys on the layer match a mapp.plugins method and call that method with layer as only argument. Configuration for these plugins should be as an object assigned to the key. However, the plugin has access to any layer configuration.
+
+```js
+Object.keys(layer).forEach((key) => {
+ mapp.plugins[key] && mapp.plugins[key](layer);
+});
+```
+
+The layer view does not exist when a layer is decorated. Layer views are created by the mapp.ui library. A layer view plugin should be assigned to mapp.ui.layers.panels. The plugin method will be called with layer as argument from the layer view creation method.
+
+## Location plugins
+
+Location plugins should be assigned to mapp.ui.locations.entries. The entry which has a location and associated layer as argument will be passed with any custom configuration to the entries plugin method.
 
 ## [cluster_panel](https://github.com/GEOLYTIX/xyz/blob/snowpack/public/js/plugins/cluster_panel.js)
 
