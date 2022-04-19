@@ -49,13 +49,11 @@ Object.keys(locale).forEach((key) => {
 
 ## Layer plugins
 
-The [mapp.layer.decorate](https://github.com/GEOLYTIX/xyz/wiki/MAPP#decoratelayer) method will check whether any keys on the layer matches a mapp.plugins method and will call that method with the JSON layer as only argument. Configuration for these plugins should be as an object assigned to the key. For example a plugin to measure distances may have a configuration object with information in regards to the units of measurement. However, the JSON layer is provided as only argument to the plugin method and hence any layer configuration is available to the plugin.
+The [mapp.layer.decorate](https://github.com/GEOLYTIX/xyz/wiki/MAPP#decoratelayer) method will check whether any keys on the layer matches a mapp.plugins method and will call that method with the JSON layer as only argument. Configuration for these plugins should be as an object assigned to the key. For example a plugin which assigns a custom style method to a layer could have a resource locator for a svg as configuration.
 
 ```js
-"measure_distance": {
- "tooltip": "length",
- "units": "metric",
- "hereRoute": "pedestrian" // or "car"
+"custom_style": {
+ svg: "https://geolytix.github.io/MapIcons/pins/red.svg"
 }
 ```
 
