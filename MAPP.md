@@ -294,7 +294,9 @@ The _layer.format.cluster_ assigns an OL vector layer and source in the mapp.lay
 
 ## hexa
 
-## loadPlugins
+## [loadPlugins](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/utils/loadPlugins.mjs)
+
+The loadPlugins util take a single or an array of resource locator and attempt to load each as a [dynamic module import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#dynamic_imports). The utility will await for all dynamic imports to resolve.
 
 ## mapboxGeometryFunction
 
