@@ -4,7 +4,7 @@ All ressources to be hosted with the process should be stored in the public fold
 
 ## workspaces
 
-## [views](https://github.com/GEOLYTIX/xyz/tree/snowpack/public/views)
+## [views](https://github.com/GEOLYTIX/xyz/tree/v4/public/views)
 
 The default view, user admin, login, and registration views, along with some custom views are stored in the public views folder and it's subdirectories.
 
@@ -50,7 +50,7 @@ The default view, user admin, login, and registration views, along with some cus
 
 ### cookie
 
-## [workspace/?key](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/workspace/_workspace.js)
+## [workspace/?key](https://github.com/GEOLYTIX/xyz/blob/v4/mod/workspace/_workspace.js)
 A key is required to get a response from the workspace endpoint.
 
 ### defaults
@@ -121,6 +121,6 @@ The **label** property is a field name to be assigned as label property to a clu
 
 ### file
 
-# [view/:template?](https://github.com/GEOLYTIX/xyz/blob/snowpack/mod/view.js)
+# [view/:template?](https://github.com/GEOLYTIX/xyz/blob/v4/mod/view.js)
 
 The view endpoint requires a template key. If not provided, the default MAPP view will be returned. Parameter in double braces will be substituted if matched or removed before the HTML response is sent. The root endpoint will redirect to the view API to server the default MAPP view.
