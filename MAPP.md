@@ -298,6 +298,10 @@ The _layer.format.cluster_ assigns an OL vector layer and source in the mapp.lay
 
 The loadPlugins util take a single or an array of resource locator and attempt to load each as a [dynamic module import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#dynamic_imports). The utility will await for all dynamic imports to resolve.
 
+## [merge](https://github.com/GEOLYTIX/xyz/blob/v4/lib/utils/merge.mjs)
+
+The merge util assigns values from source objects to the target object. Matching target key values will be overwritten. A deep merge is performed by recursive iteration through the object.
+
 ## mapboxGeometryFunction
 
 ## paramString
