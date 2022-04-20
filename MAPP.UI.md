@@ -12,6 +12,28 @@ With the **mapChange** flag set on the dataview an event listener will be added 
 
 ## [chart](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/dataviews/chart.mjs)
 
+The dataview module will create ...
+
+```js
+mapp.ui.Dataview({
+ target: 'myChart', // string or instanceof HTMLElement
+ query: "chartdata", // query template must be available in locale.
+ host: "https://geolytix.dev/latest", // must be defined for queries if not provided as layer.mapview.host
+ chart: {
+  data: {
+   type: "pie" // default is bar
+   labels: ["Owner Occupied", "Renting", "Social", "Rent Free"],
+   datasets: [
+    { 
+     data: [0.4168, 0.2782, 0.2912, 0.0137]
+     backgroundColor: ["#cddc39", "#00bcd4", "#ffc107", "#33691e"]
+    }
+   ]
+  }
+ }
+})
+```
+
 ## [table](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/dataviews/table.mjs)
 
 ## [toolbar](https://github.com/GEOLYTIX/xyz/tree/v4/lib/ui/dataviews)
