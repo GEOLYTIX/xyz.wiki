@@ -1,6 +1,6 @@
 MAPP.UI is a library to build interfaces which extend the map component.
 
-# [Dataview](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/ui/dataviews/_dataview.mjs)
+# [Dataview](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/dataviews/_dataview.mjs)
 
 mapp.ui.Dataview() is a decorator method. The dataview provided as only argument (__this_) will be decorated and returned to the caller.
 
@@ -10,13 +10,13 @@ The **dataview.update** method will execute a parametrised query assigned to the
 
 With the **mapChange** flag set on the dataview an event listener will be added to the mapview Map element. The dataview.update method will be called on the changeEnd mapview event if the mapChange flag is set.
 
-## [chart](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/ui/dataviews/chart.mjs)
+## [chart](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/dataviews/chart.mjs)
 
-## [table](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/ui/dataviews/table.mjs)
+## [table](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/dataviews/table.mjs)
 
-## [toolbar](https://github.com/GEOLYTIX/xyz/tree/snowpack/lib/ui/dataviews)
+## [toolbar](https://github.com/GEOLYTIX/xyz/tree/v4/lib/ui/dataviews)
 
-# [elements](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/ui/elements/_elements.mjs)
+# [elements](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/elements/_elements.mjs)
 
 ## card
 
