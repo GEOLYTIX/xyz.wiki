@@ -18,7 +18,7 @@ new Proxy({}, {
 
 The mapp.dictionaries object can be extended in any of the javascript modules imported into the mapp library. 
 
-# [Mapview(mapview:{})](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/_mapview.mjs)
+# [Mapview(mapview:{})](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/_mapview.mjs)
 
 Mapview is a decorator method. Methods and properties are assigned to the mapview object provided as argument. The decorated mapview object is returned.
 
@@ -102,13 +102,13 @@ _mapview.layers_ is a key/value list of layers which have been added to a mapvie
 ## locations:{}
 _mapview.locations_ is a key/value list of selected locations. A location key is composed of the location's layer key and id (eg. `stores|23`). The _mapp.location.get_ method will add a location to the locations list.
 
-## [addLayer(layers:[])](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/addLayer.mjs)
+## [addLayer(layers:[])](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/addLayer.mjs)
 A single layer, or an array of layers provided as argument to the _mapview.addLayer_ method will be cloned and assigned to the _mapview.layers_ list. The _layer.display_ flag will be set according to the current mapp hooks if hooks are enabled for the mapview. The [layer.show()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#show) method will be called if _layer.display_ is truthy.
 
-## [fitView(extent:{}, opt_options:{})](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/fitView.mjs)
+## [fitView(extent:{}, opt_options:{})](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/fitView.mjs)
 Fits view[port] of the _mapview.Map_ control to the provided extent. The options argument is passed on to the OL [view.fit()](https://openlayers.org/en/latest/apidoc/module-ol_View-View.html#fit) method as opt_options. The options argument allows to override defaults for the duration of the transition animation and viewport padding.
 
-## [geoJSON(params:{})](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/geoJSON.mjs)
+## [geoJSON(params:{})](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/geoJSON.mjs)
 The _mapview.geoJSON_ method reads a single geoJSON geometry provided as _params.geometry_. The geometry will be transformed to the _mapview.srid_ projection if an SRID/EPSG code is provided as _params.dataProjection_. The zIndex for the layer can provided as param. A new OL vector source and layer will be created. The layer will be added to the _mapview.Map_ and returned. The style for the vector layer must be provided as _params.Style_.
 
 ```js
@@ -127,43 +127,43 @@ mapview.geoJSON({
 })
 ```
 
-## [getBounds()](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/getBounds.mjs)
+## [getBounds()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/getBounds.mjs)
 _mapview.getBounds_ returns the calculated extent from the _mapview.Map_ view[port]. The extent is returned as a object with north, east, west, and south keys for the individual edge values. The values are transformed to a target projection if an srid argument is provided as EPSG/SRID code.
 
-## [infotip(content)](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/infotip.mjs)
+## [infotip(content)](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/infotip.mjs)
 The infotip method will create an `.infotip` element with the _content_ provided as HTML element. The infotip element position will update when a mapview pointermove event is triggered. Only one infotip element per mapview is valid. The current infotip will be cleared before a new element is created. A falsy argument (eg. null) will simply clear the infotip without creating a new element. The pointermove event will be unset when the current infotip element is cleared.
 
-## [locate](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/locate.mjs)
+## [locate](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/locate.mjs)
 _mapview.locate_ will draw an icon on the browser navigator position retrieved from _mapp.utils.getCurrentPosition_. The icon will be removed from the _mapview.Map_ if _mapview.locate_ is called again.
 
-## [popup(params:{})](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/popup.mjs)
+## [popup(params:{})](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/popup.mjs)
 The infotip method will create a `.popup` element with _params.content_ provided as HTML element. Unlike the infotip element, the popup element has a static position. The position can be provided as _params.coords_. If not provided the popup will positioned on the current _mapview.position_. Only one popup element per mapview is valid. The current popup will be cleared before a new element is created. A falsy argument (eg. null) will simply clear the popup without creating a new element.
 
 ## interactions
 
 Interactions must be bound to the mapview object. The current interaction is assigned to _mapview.interaction_. The _finish_ method of the current interaction is called when a different interaction is activated.
 
-### [draw](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/interactions/draw.mjs)
+### [draw](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/draw.mjs)
 
 The draw interaction provides an interface to OL drawing tools. A newly drawn simple geometry will be returned from a valid drawing input.
 
-### [highlight](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/interactions/highlight.mjs)
+### [highlight](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/highlight.mjs)
 
 The highlight interaction returns a candidate feature from each feature at pixel found in a filtered list of layers.
 
-### [modify](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/interactions/modify.mjs)
+### [modify](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/modify.mjs)
 
 The modify interaction provides access to OL modify tools to modify a provided input geometry. 
 
-### [zoom](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/mapview/interactions/zoom.mjs)
+### [zoom](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/zoom.mjs)
 
 The zoom interaction will draw a temporary rectangular polygon. The mapview.Map view[port] will be set to fit the extent of the drawn zoombox.
 
-# [layer](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/_layer.mjs)
+# [layer](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/_layer.mjs)
 
 A Mapp Layer is an interface for spatial data. Layer are defined as JSON objects in the layers array of a Workspace Locale. A valid layer must have a format and a data source connection (dbs) defined. The XYZ host will assign defaults to a layer object.
 
-## [decorate(layer)](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/decorate.mjs)
+## [decorate(layer)](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/decorate.mjs)
 
 A mapview must be assigned to the layer object in order to decorate a layer.
 
@@ -179,7 +179,7 @@ Any plugins matching layer keys will be executed with the layer being passed as 
 
 The layer object is returned from the decorator.
 
-### [show()](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/show.mjs)
+### [show()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/show.mjs)
 
 The layer's display property will be set to true.
 
@@ -191,7 +191,7 @@ The layer's attribition will be added to the mapview.
 
 An URL parameter hook is added if enabled for the mapview.
 
-### [hide()](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/hide.mjs)
+### [hide()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/hide.mjs)
 
 The layer's display property will be set to false.
 
@@ -205,21 +205,21 @@ An URL parameter hook is removed if enabled for the mapview.
 
 ### hover
 
-### [tableCurrent](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/tableCurrent.mjs)
+### [tableCurrent](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/tableCurrent.mjs)
 
 Return layer table value for the current zoom level. Will return the first or last table (maybe null) if the current zoom level exceeds the range defined in layer.tables.
 
-### [tableMax](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/tableMax.mjs)
+### [tableMax](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/tableMax.mjs)
 
 Return the last table value from the layer.tables object which is not null.
 
-### [tableMin](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/tableMin.mjs)
+### [tableMin](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/tableMin.mjs)
 
 Return the first table value from the layer.tables object which is not null.
 
 ### zoomToExtent
     
-## [style](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/style.mjs)
+## [style](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/style.mjs)
 
 The layer.style method has access to the layer object and receives an OL feature as only argument.
 
@@ -262,7 +262,7 @@ An OL style is returned to the layer render method. The OL style is returned fro
 
 ### mvt
 
-### [cluster](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/layer/format/cluster.mjs)
+### [cluster](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/format/cluster.mjs)
 
 The _layer.format.cluster_ assigns an OL vector layer and source in the mapp.layer.decorate method. The cluster loader method is triggered from the mapview.Map changeEnd event. The loader method sends an XHR to the mapview.host with parameters inferred from the current viewport and style configuration. The loader method will create OL features from projected coordinates in the cluster response. A new OL vector source with the features will be assigned to the vector layer, effectively removing the existing source and features. The current max value will be calculated from the cluster response and assigned to the layer in order to calculate the cluster icon scale. Setting the vector source on the existing vector layer will automatically trigger the assigned [layer.style](https://github.com/GEOLYTIX/xyz/wiki/MAPP#style) method.
 
@@ -294,7 +294,7 @@ The _layer.format.cluster_ assigns an OL vector layer and source in the mapp.lay
 
 ## hexa
 
-## [loadPlugins](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/utils/loadPlugins.mjs)
+## [loadPlugins](https://github.com/GEOLYTIX/xyz/blob/v4/lib/utils/loadPlugins.mjs)
 
 The loadPlugins util take a single or an array of resource locator and attempt to load each as a [dynamic module import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#dynamic_imports). The utility will await for all dynamic imports to resolve.
 
@@ -306,7 +306,7 @@ The loadPlugins util take a single or an array of resource locator and attempt t
 
 ## promiseAll
 
-## [style(style, feature)](https://github.com/GEOLYTIX/xyz/blob/snowpack/lib/utils/style.mjs)
+## [style(style, feature)](https://github.com/GEOLYTIX/xyz/blob/v4/lib/utils/style.mjs)
 
 The style utility method receives a JSON style object, and an OL feature as optional argument and returns an [OL style object](https://openlayers.org/en/latest/apidoc/module-ol_style_Style-Style.html). The OL style is created from stroke, fill, image(icon), and text(label) OL style objects. Icon styles are _memoized_ prior to being scaled. The scale applied to an icon is calculated from the base scale, clusterScale, zoomInScale, zoomOutScale, and highlightScale.
 
