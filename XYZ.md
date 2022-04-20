@@ -211,7 +211,7 @@ The user.auth method returns the user object once a token signature has been ver
 
 The logger module receives a message `msg` and term `log` as arguments. The message will be logged if a set from the split [process.env.LOGS](https://github.com/GEOLYTIX/xyz/wiki/XYZ#logs) has the log term provided with the message. If not, the logger module will return.
 
-Valid logger terms are `req`, `req_url`, `query`, `queryParams`, `mvt`, `saml_response`, `mailer`, `templates`, and `workspace`.
+Valid logger terms are `req`, `req_url`, `query`, `query_params`, `mvt`, `saml_response`, `mailer`, `templates`, and `workspace`.
 
 The message can be written to the Logflare API if a valid source and API key are defined in the process.env.KEY_LOGFLARE variable. Otherwise the message will be passed as argument to console.log().
 
