@@ -40,7 +40,7 @@ Calling the dataview.update() method is not required if data is already provided
 
 The [Chart.js documentation](https://www.chartjs.org/) provides more detailed configuration reference and samples.
 
-Please visit our [codepen for more mapp.ui.Dataview()](https://codepen.io/dbauszus-glx/pen/PoEBmpX) samples.
+Please visit our [codepen for more mapp.ui.Dataview() for charts](https://codepen.io/dbauszus-glx/pen/PoEBmpX).
 
 ```js
 mapp.ui.Dataview({
@@ -79,7 +79,7 @@ Calling the dataview.update() method is not required if data is already provided
 
 The [Tabulator documentation](http://tabulator.info/docs) provides more detailed configuration reference and samples.
 
-Please visit our [codepen for more mapp.ui.Dataview()](https://codepen.io/dbauszus-glx/pen/zYpeKbj) samples.
+Please visit our [codepen for more mapp.ui.Dataview() for tables](https://codepen.io/dbauszus-glx/pen/zYpeKbj).
 
 If the selectable flag is set on the table a rowClick event will be added to the Tabulator instance. The event method uses the row data `id` and the `dataview.layer` to [get a location from the layer host](https://github.com/GEOLYTIX/xyz/wiki/MAPP#get). A dataview.rowSelect() method will short circuit this event. The rowSelect() callback will receive the event `e` and `row` as arguments.
 
