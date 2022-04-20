@@ -89,6 +89,7 @@ mapp.ui.Dataview({
  query: "myTableQuery", // query template in workspace
  host: "https://geolytix.dev/latest", // must be defined for queries if not provided as layer.mapview.host
  table: {
+  layout:"fitColumns", // default "fitData"
   selectable: true, // adds rowClick event to Tabulator instance.
   data: [
    { id: 1010000015, store_name: "Aldi Kingstanding Birmingham", town: "Birmingham" },
