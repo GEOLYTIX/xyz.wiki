@@ -77,7 +77,7 @@ Directive for the XYZ instance [authentication strategy](https://github.com/GEOL
 
 ### LOGS
 
-Provided as a comma seperated string the logger utility module
+A comma seperated string of terms for the [logger](https://github.com/GEOLYTIX/xyz/wiki/XYZ#logger) utility.
 
 # [api](https://github.com/GEOLYTIX/xyz/blob/v4/api/api.js)
 
@@ -209,7 +209,11 @@ The user.auth method returns the user object once a token signature has been ver
 
 ## [logger](https://github.com/GEOLYTIX/xyz/blob/v4/mod/utils/logger.js)
 
-The logger module receives a message `msg` and term `log` as arguments. The message will be logged if a set from the split [process.env.LOGS](https://github.com/GEOLYTIX/xyz/wiki/XYZ#logs) has the log term provided with the message. If not, the logger module will return. The message can be written to the Logflare API if a valid source and API key are defined in the process.env.KEY_LOGFLARE variable. Otherwise the message will be passed as argument to console.log().
+The logger module receives a message `msg` and term `log` as arguments. The message will be logged if a set from the split [process.env.LOGS](https://github.com/GEOLYTIX/xyz/wiki/XYZ#logs) has the log term provided with the message. If not, the logger module will return.
+
+Valid logger terms are `req`, `req_url`, `query`, `queryParams`, `mvt`, `saml_response`, `mailer`, `templates`, and `workspace`.
+
+The message can be written to the Logflare API if a valid source and API key are defined in the process.env.KEY_LOGFLARE variable. Otherwise the message will be passed as argument to console.log().
 
 ## [mailer](https://github.com/GEOLYTIX/xyz/blob/v4/mod/utils/mailer.js)
 
