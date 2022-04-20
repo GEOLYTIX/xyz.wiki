@@ -209,7 +209,7 @@ The user.auth method returns the user object once a token signature has been ver
 
 ## [logger](https://github.com/GEOLYTIX/xyz/blob/v4/mod/utils/logger.js)
 
-The logger module receives a message `msg` and term `log` as arguments. The message will be logged if a set from the split process.env.LOGS has the log term provided with the message. If not, the logger module will return. The message can be written to the Logflare API if a valid source and API key are defined in the process.env.KEY_LOGFLARE variable. Otherwise the message will be passed as argument to console.log().
+The logger module receives a message `msg` and term `log` as arguments. The message will be logged if a set from the split [process.env.LOGS](https://github.com/GEOLYTIX/xyz/wiki/XYZ#logs) has the log term provided with the message. If not, the logger module will return. The message can be written to the Logflare API if a valid source and API key are defined in the process.env.KEY_LOGFLARE variable. Otherwise the message will be passed as argument to console.log().
 
 ## [mailer](https://github.com/GEOLYTIX/xyz/blob/v4/mod/utils/mailer.js)
 
