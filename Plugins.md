@@ -67,7 +67,7 @@ Location plugins should be assigned to mapp.ui.locations.entries. The entry whic
 
 Core plugins are selection of common plugins provided with the XYZ repository in the public directory.
 
-## [cluster_panel](https://github.com/GEOLYTIX/xyz/blob/snowpack/public/js/plugins/cluster_panel.js)
+## [cluster_panel](https://github.com/GEOLYTIX/xyz/blob/v4/public/js/plugins/cluster_panel.js)
 
 The cluster_panel plugin adds the _cluster_panel_ to _mapp.ui.layers.panels_.
 
@@ -77,7 +77,7 @@ If configured in the layer configuration a panel will be added to the layer view
 "cluster_panel": true
 ```
 
-## [compare_locations](https://github.com/GEOLYTIX/xyz/blob/snowpack/public/js/plugins/compare_locations.js)
+## [compare_locations](https://github.com/GEOLYTIX/xyz/blob/v4/public/js/plugins/compare_locations.js)
 
 The compare_locations plugin will be called if a layer has a compare_locations object configuration.
 
@@ -137,7 +137,7 @@ A _add_to_comparison_ method will be added to _mapp.ui.locations.entries_. If de
 ]
 ```
 
-## [draw_circle_element](https://github.com/GEOLYTIX/xyz/blob/snowpack/public/js/plugins/draw_circle_element.js)
+## [draw_circle_element](https://github.com/GEOLYTIX/xyz/blob/v4/public/js/plugins/draw_circle_element.js)
 
 The draw_circle_element plugin adds the _circle_from_center_ method to _mapp.ui.elements.drawing_. If defined in the layers edit object, a draw circle from center control will be added to the draw panel of a location view. It is possible to define the default unit and value.
 
@@ -150,7 +150,7 @@ The draw_circle_element plugin adds the _circle_from_center_ method to _mapp.ui.
 }
 ```
 
-## [hide_layers](https://github.com/GEOLYTIX/xyz/blob/snowpack/public/js/plugins/hide_layers.js)
+## [hide_layers](https://github.com/GEOLYTIX/xyz/blob/v4/public/js/plugins/hide_layers.js)
 
 The hide_layers plugin adds a button to the btn column in the default view. The _layer.view.style_ of layers in the _mapviews.layers_ list which are set to `display:false` will be set to `display:none`. The style layer group views with all containing layers hidden will also be set to `display:none`. Deactivating the hide_layers method will reset the _style.display_ properties. The plugin is activated if the hide_layers flag is set in the workspace locale.
 
@@ -158,7 +158,7 @@ The hide_layers plugin adds a button to the btn column in the default view. The 
 "hide_layers": true
 ```
 
-## [measure_distance](https://github.com/GEOLYTIX/xyz/blob/snowpack/public/js/plugins/measure_distance.js)
+## [measure_distance](https://github.com/GEOLYTIX/xyz/blob/v4/public/js/plugins/measure_distance.js)
 
 The measure_distance plugin adds a button to the btn column in the default view. If activated, a custom interaction allows to draw a line segment, and shows the length of the geometry as a tooltip. The tooltip and units can be configured with the `measure_distance` key in the locale. The `hereRoute` key can be set with a value to draw an associated route along the waypoints of the linestring geometry from the drawing interaction.
 
@@ -170,6 +170,6 @@ The measure_distance plugin adds a button to the btn column in the default view.
 }
 ```
 
-## [reset_view](https://github.com/GEOLYTIX/xyz/blob/snowpack/public/js/plugins/reset_view.js)
+## [reset_view](https://github.com/GEOLYTIX/xyz/blob/v4/public/js/plugins/reset_view.js)
 
 The reset_view plugin adds a button to the btn column in the default view. Button click will prompt for a reset of the view. Confirmation will strip all hooks from the URL and reload the browser location.
