@@ -52,6 +52,24 @@ The PORT can be set for instances which use express. The default PORT is 3000.
 
 A resource locator for the [Workspace API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#workspace).
 
+```
+WORKSPACE: "https://geolytix.github.io/xyz/public/workspaces/dev.json"
+```
+
+Any http(s) url which resolves to a JSON document without the need for authentication is valid.
+
+```
+WORKSPACE: "file:../xyz_resources/myWorkspace.json"
+```
+
+The `file:` prefix allos the Workspace API to the [File API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#file).
+
+```
+WORKSPACE: "cloudfront:dev.geolytix.io/mapp/workspace.json"
+```
+
+The `cloudfront:` prefix will request the workspace document through the [Cloudfront provider module](https://github.com/GEOLYTIX/xyz/wiki/XYZ#cloudfront).
+
 ### SRC_*
 
 SRC_* wildcards are matched to request parameter or SRC_* parameter in the workspace for substitution.
@@ -125,11 +143,17 @@ The layer.cluster module serves the cluster endpoint. The module will check for 
 
 # [provider](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/_provider.js)
 
-## cloudfront
+Provider modules allow redirection of requests from other modules to external APIs or the process file system.
 
-## cloudinary
+## [cloudfront](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/cloudfront.js)
 
-## file
+The cloudfront module provides an interface to the [AWS-SDK](https://www.npmjs.com/package/aws-sdk). The cloudfront module can either return a [signedURL](https://aws.amazon.com/blogs/developer/generate-presigned-url-modular-aws-sdk-javascript/) if the `signedURL=true` URL parameter is set in a request to the API. Otherwise the module will the fetch a file from the signed URL and return the file content as text or JSON. A private key file must be provided in the process root directory to provide access to private cloudfront resources. The name of the key file, excluding the .pem extension must be provided as the process.env.KEY_CLOUDFRONT environment variable.
+
+## [cloudinary](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/cloudinary.js)
+
+## [file](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/file.js)
+
+The File API allows access to the process file system. The root for file locator strings is set to the process / repository root. It is possible to step into the parent directory by prefixing the locator path with `..`.
 
 # templates
 
