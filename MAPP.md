@@ -81,6 +81,8 @@ mapp.Mapview({
 })
 ```
 
+Setting `hooks: true` will update the URL parameter when the viewport changes. 
+
 ## Map
 The _mapview.Map_ control is an [OL Map interface](https://openlayers.org/en/latest/apidoc/module-ol_Map-Map.html) assigned by the Mapview decorator.
 
@@ -97,10 +99,10 @@ The _mapview.Map_ changeEnd event updates the lat, lng, and z URL view hooks whe
 The _mapview.Map_ moveend event debounces the changeEnd evnt.
 
 ## layers:{}
-_mapview.layers_ is a key/value list of layers which have been added to a mapview with the _mapview.addLayer_ method. The layer key can be used to lookup a layer in the list.
+_mapview.layers_ is a key/value list of layers which have been added to a mapview with the _mapview.addLayer_ method. The layer key can be used to lookup a layer in the list. With hooks enabled on the mapview a comma seperated list of layers with `display: true` is maintained as the layers URL parameter value.
 
 ## locations:{}
-_mapview.locations_ is a key/value list of selected locations. A location key is composed of the location's layer key and id (eg. `stores|23`). The _mapp.location.get_ method will add a location to the locations list.
+_mapview.locations_ is a key/value list of selected locations. A location key is composed of the location's layer key and id (eg. `stores|23`). The _mapp.location.get_ method will add a location to the locations list. With hooks enabled on the mapview a comma seperated list of location keys is maintained as the locations URL parameter value.
 
 ## [addLayer(layers:[])](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/addLayer.mjs)
 A single layer, or an array of layers provided as argument to the _mapview.addLayer_ method will be cloned and assigned to the _mapview.layers_ list. The _layer.display_ flag will be set according to the current mapp hooks if hooks are enabled for the mapview. The [layer.show()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#show) method will be called if _layer.display_ is truthy.
@@ -322,6 +324,6 @@ The style utility method receives a JSON style object, and an OL feature as opti
 
 ## xhr
 
-# hooks
+# [hooks](https://github.com/GEOLYTIX/xyz/blob/v4/lib/hooks.mjs)
 
-# plugins
+URL parameter can be inspected and set with the hooks module. Upon initialisation of the mapp module, URL parameter are parsed and stored in the mapp.hooks.current object.
