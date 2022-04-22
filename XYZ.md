@@ -121,11 +121,21 @@ A request which does not match any XYZ API is passed with the default view templ
 
 # [layer](https://github.com/GEOLYTIX/xyz/blob/v4/mod/layer/_layer.js)
 
+Layer API modules will validate request parameter. No SQL may be sent as request parameter. Filter provided as a stringified JSON which will be transformed by the [sqlFilter](https://github.com/GEOLYTIX/xyz/wiki/XYZ#sqlfilter) module for requests to the data source. Roles assigned to the request params user object will be evaluated by the [roles](https://github.com/GEOLYTIX/xyz/wiki/XYZ#roles) module.
+
 ## [cluster](https://github.com/GEOLYTIX/xyz/blob/v4/mod/layer/cluster.js)
 
 The layer.cluster module serves the cluster endpoint. The module will check for roles and filter params before building a query string to be sent to the layers database connection.
 
 ## [geojson](https://github.com/GEOLYTIX/xyz/blob/v4/mod/layer/geojson.js)
+
+The Geojson API returns an array of geojson features.
+
+`layer.qID` field will be assigned as the feature id.
+
+`layer.geom` field will be assigned as the feature geometry.
+
+`layer.properties` will assign feature properties.
 
 ## [grid](https://github.com/GEOLYTIX/xyz/blob/v4/mod/layer/grid.js)
 
