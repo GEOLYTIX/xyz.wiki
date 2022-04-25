@@ -139,11 +139,13 @@ The infotip method will create an `.infotip` element with the _content_ provided
 _mapview.locate_ will draw an icon on the browser navigator position retrieved from _mapp.utils.getCurrentPosition_. The icon will be removed from the _mapview.Map_ if _mapview.locate_ is called again.
 
 ## [popup(params:{})](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/popup.mjs)
-The infotip method will create a `.popup` element with _params.content_ provided as HTML element. Unlike the infotip element, the popup element has a static position. The position can be provided as _params.coords_. If not provided the popup will positioned on the current _mapview.position_. Only one popup element per mapview is valid. The current popup will be cleared before a new element is created. A falsy argument (eg. null) will simply clear the popup without creating a new element.
+The infotip method creates a `.popup` element with _params.content_ provided as HTML element. Unlike the infotip element, the popup element has a static position. The position can be provided as _params.coords_. Otherwise the element is on the current _mapview.position_. Only one popup element per mapview is valid. The current popup will be cleared before a new element is created. Providing null as argument will clear the popup element.
 
 ## interactions
 
-Interactions must be bound to the mapview object. The current interaction is assigned to _mapview.interaction_. The _finish_ method of the current interaction is called when a different interaction is activated.
+The Mapview() decorator method binds interactions as `mapview.interactions:{}`. The current interaction is assigned as `mapview.interaction:{}`. An interaction must first complete the current interaction by calling `mapview.interaction?.finish()` before assigning itself as current. Any interaction pointer events must be unassigned in the execution of the **finish()** method.
+
+The params argument passed to an interaction will be assigned to the interaction object itself before the interaction is set as current `mapview.interaction:{}`.
 
 ### [draw](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/draw.mjs)
 
@@ -151,7 +153,28 @@ The draw interaction provides an interface to OL drawing tools. A newly drawn si
 
 ### [highlight](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/highlight.mjs)
 
-The highlight interaction returns a candidate feature from each feature at pixel found in a filtered list of layers.
+The highlight interaction monitors pointer move, touch, and click events on the mapview. The interaction will visually highlight a map feature at the pointer pixel location and get the associated location for the feature on the pointer click event.
+
+[mapview.Map.forEachFeatureAtPixel()](https://openlayers.org/en/latest/apidoc/module-ol_Map-Map.html#forEachFeatureAtPixel) will find a Set of candidate features within the **hitTolerance** that pass the **layerFilter**. If not specified in the params, the default layerFilter() will look at all `mapview.layers:{}` which have a `qID`. The pointerMove event will check whether the Set of features changes. The top most feature from a changed Set will be passed to `interaction.highlight()`. A string `noChange` will be provided if the Set of candidate features is unchanged during the pointerMove event.
+
+The default **highlight()** method will assign the highlighted feature as `interaction.current:{}`. The feature id is assigned as `layer.highlight`. The default interaction.highlight method will return without further action if the original pointer event is 'touch'. If defined as a function layer.hover() will be called with the highlight feature as argument. A highlight flag and the style will be set on the feature if supported. Otherwise the changed() event will be called on the Openlayers `layer.L:{}` forcing a re-render of the layer canvas. The render will check whether the highlight ID on the layer matches a feature ID to determine whether a highlight style should be applied to the feature.
+
+The **clear()** method removes the `interaction.current:{}` assignment and resets the styling of associated feature and layer.
+
+The **singleClick()** event method will emulate a pointerMove() event to determine which feature should be highlighted. The **getLocation()** method is called from the singleClick event. The default getLocation() method which is called from the singleClick will call [mapp.location.get()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#get) with properties from the current highlight feature. mapp.location.nnearest() will be called if the feature consists of multiple locations.
+
+```js
+const interaction = Object.assign({
+ type: 'highlight',
+ finish, // finish highlight interaction
+ clear, // clears current highlight in map
+ highlight, // callback for highlight event
+ getLocation, // callback for getLocation event
+ hitTolerance: 5, // in pixel
+ candidateKeys: new Set(),
+ layerFilter: L => Object.values(mapview.layers).some(layer => layer.qID && layer.L === L)
+}, params)
+```
 
 ### [modify](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/modify.mjs)
 
@@ -289,6 +312,14 @@ GeoJSON format layer request data from the [GeoJSON API](https://github.com/GEOL
 ## html
 
 ## svg
+
+## areSetsEqual
+
+Checks whether two Sets are equal.
+
+```js
+(a, b) => a.size === b.size && [...a].every(value => b.has(value))
+```
 
 ## copyToClipboard
 
