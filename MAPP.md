@@ -299,9 +299,15 @@ GeoJSON format layer request data from the [GeoJSON API](https://github.com/GEOL
 
 # [location](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/_location.mjs)
 
+Locations are functional mapp objects. Locations are not selected but need to have a layer assigned in order to get the location data from the location/get API. The schema for location data is configured as an array of entries layer.infoj[] in the workspace.
+
 ## [get](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/get.mjs)
 
+A location object with a layer and id value must be provided to the mapp.location.get() method. A request will be sent to the [location/get API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#get). The response from the request will populate the entry values in the location.infoj[] array.
+
 ### infoj[]
+
+The location.infoj[] array holds entry objects for the location as configured in the JSON layer.infoj[] in the workspace.
 
 ## [decorate](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/decorate.mjs)
 
@@ -325,7 +331,7 @@ If confirmed the location will be removed from the datasource first by sending t
 
 ### update() / updateCallbacks[]
 
-
+The location.update() method will send a post request to the [location/update API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#update). The request body contains a filtered location.infoj array with only the entries which have values as newValue assigned. After a successful update the method will query all dependent entry fields and call all methods from the location.updateCallbacks[] array.
 
 ## [nnearest()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/nnearest.mjs)
 
