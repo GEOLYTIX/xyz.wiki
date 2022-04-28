@@ -297,13 +297,37 @@ GeoJSON format layer request data from the [GeoJSON API](https://github.com/GEOL
 
 ### grid
 
-# location
+# [location](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/_location.mjs)
 
-## decorate
+## [get](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/get.mjs)
 
-## get
+### infoj[]
 
-## nnearest
+## [decorate](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/decorate.mjs)
+
+mapp.location.decorate() will assign location methods and callback arrays to the location object passed as argument.
+
+### flyTo()
+
+The location.flyTo() method will fit the view of the location.layer.mapviev{} to the extent of all features in all OL layers in the location.Layers[] array.
+
+### Layers[]
+
+The OL layer objects for geometries associated to a location are stored in the location.Layers[] array.
+
+### remove() / removeCallbacks[]
+
+The location.remove() method will remove all location.Layers[] from the location.layer.mapview{} and set the highlight interaction on the mapview. This is to ensure that any interaction initiated from a location entry is finished. An instanceof HTMLElement assigned as layer.view will be removed from the document. The location.hook will be filtered from the URL locations parameter and the location.layer.mapview.locations{} list object. The location.layer will be redrawn after a location is removed. Finally each method from the location.removeCallbacks[] array will be called.
+
+### trash()
+
+If confirmed the location will be removed from the datasource first by sending the location details to the [location/delete API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#delete). Thereafter the location.remove() method will be called.
+
+### update() / updateCallbacks[]
+
+
+
+## [nnearest()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/nnearest.mjs)
 
 # utils
 
