@@ -173,3 +173,9 @@ The measure_distance plugin adds a button to the btn column in the default view.
 ## [reset_view](https://github.com/GEOLYTIX/xyz/blob/v4/public/js/plugins/reset_view.js)
 
 The reset_view plugin adds a button to the btn column in the default view. Button click will prompt for a reset of the view. Confirmation will strip all hooks from the URL and reload the browser location.
+
+## [mvt_select_tab](https://github.com/GEOLYTIX/xyz/blob/v4/public/js/plugins/mvt_select_tab.js)
+
+Clones mvt layer for the selection of multiple locations. A custom highlight interaction will populate a set of location IDs. Styling will be applied to selected locations only in the cloned layer. A tab with a table will be added to the tab view and added to the layer's tabs. A query template for the table view must be added to the workspace. The table, query, and params are defined in the plugin entry in layer configuration in the workspace.
+
+The reset_view plugin adds a button to the btn column in the default view. Button click will prompt for a reset of the view. Confirmation will strip all hooks from the URL and reload the browser location.
