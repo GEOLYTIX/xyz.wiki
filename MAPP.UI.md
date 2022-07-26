@@ -116,7 +116,26 @@ mapp.ui.Dataview({
 
 ## card
 
-## chkbox
+## [chkbox](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/elements/chkbox.mjs)
+The chckbox module returns a `mapp.utils.html` that consists of an input with the class "checkbox".
+The elements params are as follows: `data-id`, `disabled`, `checked`, `onchange` & `label`.
+
+`data-id` - Assigns an identifier to the data element.
+`disabled` - (true/false) will disable the element.
+`checked` - (true/false) will set the element as checked or not.
+`onchange` - Where additional logic for the checkbox goes.
+`label` - (text) will set the checkboxes label
+
+eg.
+
+```js
+const checkbox = mapp.ui.elements.chkbox({
+      label: 'label',
+      checked: true || false,
+      disbled: true || false,
+      onchange: (checked) => {}
+    })
+```
 
 ## contextMenu
 
