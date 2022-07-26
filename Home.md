@@ -15,3 +15,5 @@ The aim of this wiki is to provide overview of the project and functional refere
 [**Application views**](https://github.com/GEOLYTIX/xyz/wiki/Application-Views) are web pages consisting of markup, script, the Openlayers, and MAPP libraries.
 
 [**Plugins**](https://github.com/GEOLYTIX/xyz/wiki/Plugins) extend the core functionality of the MAPP and UI libraries.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/MUQfKFzIOeU" frameborder="0"></iframe> 
