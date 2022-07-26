@@ -120,11 +120,11 @@ mapp.ui.Dataview({
 The chckbox module returns a `mapp.utils.html` that consists of an input with the class "checkbox".
 The elements params are as follows: `data-id`, `disabled`, `checked`, `onchange` & `label`.
 
-`data-id` - Assigns an identifier to the data element.
-`disabled` - (true/false) will disable the element.
-`checked` - (true/false) will set the element as checked or not.
-`onchange` - Where additional logic for the checkbox goes.
-`label` - (text) will set the checkboxes label
+- `data-id` - Assigns an identifier to the data element.
+- `disabled` - (true/false) will disable the element.
+- `checked` - (true/false) will set the element as checked or not.
+- `onchange` - Where additional logic for the checkbox goes.
+- `label` - (text) will set the checkboxes label
 
 eg.
 
