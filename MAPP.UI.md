@@ -133,7 +133,7 @@ const checkbox = mapp.ui.elements.chkbox({
       data-id: 'data-id',
       label: 'label',
       checked: true || false,
-      disbled: true || false,
+      disabled: true || false,
       onchange: (checked) => {}
     })
 ```
