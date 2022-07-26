@@ -130,6 +130,7 @@ eg.
 
 ```js
 const checkbox = mapp.ui.elements.chkbox({
+      data-id: 'data-id',
       label: 'label',
       checked: true || false,
       disbled: true || false,
