@@ -155,6 +155,10 @@ The new method will insert the new location into the specified layer table and r
 
 ## [update](https://github.com/GEOLYTIX/xyz/blob/v4/mod/location/update.js)
 
+The update method will run an update query on location defined by it's locale, layer, table, and id parameter.
+
+The fields and their updated values must be provided as stringified JSON in the request's POST body.
+
 # [provider](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/_provider.js)
 
 Provider modules allow redirection of requests from other modules to external APIs or the process file system.
