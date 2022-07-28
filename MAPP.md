@@ -373,7 +373,9 @@ The merge util assigns values from source objects to the target object. Matching
 
 ## polygonKinks
 
-## promiseAll
+## [promiseAll](https://github.com/GEOLYTIX/xyz/blob/v4/lib/utils/promiseAll.mjs)
+
+The promiseAll util takes an array of promises and resolves once all promises have been resolved.
 
 ## [style(style, feature)](https://github.com/GEOLYTIX/xyz/blob/v4/lib/utils/style.mjs)
 
