@@ -385,7 +385,16 @@ The style utility method receives a JSON style object, and an OL feature as opti
 
 ## verticeGeoms
 
-## xhr
+## [xhr](https://github.com/GEOLYTIX/xyz/blob/v4/lib/utils/xhr.mjs)
+
+The xhr util wrap an [XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest) in a promise. Requests can be provided as a params object. Supported parameter are:
+* url: The request URL.
+* responseType: The requests response type, defaults to `json`.
+* body: A post request will be made a body is provided.
+* cache: The response will be cached in a Map collection.
+* requestHeader: An object with key/values representing the requestHeader sent with the request.
+
+Provided as a string the method argument will evaluated as the URL param.
 
 # [hooks](https://github.com/GEOLYTIX/xyz/blob/v4/lib/hooks.mjs)
 
