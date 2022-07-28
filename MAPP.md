@@ -381,7 +381,21 @@ The promiseAll util takes an array of promises and resolves once all promises ha
 
 The style utility method receives a JSON style object, and an OL feature as optional argument and returns an [OL style object](https://openlayers.org/en/latest/apidoc/module-ol_style_Style-Style.html). The OL style is created from stroke, fill, image(icon), and text(label) OL style objects. Icon styles are _memoized_ prior to being scaled. The scale applied to an icon is calculated from the base scale, clusterScale, zoomInScale, zoomOutScale, and highlightScale.
 
-## svgSymbols
+## [svgSymbols](https://github.com/GEOLYTIX/xyz/blob/v4/lib/utils/svgSymbols.mjs)
+
+svgSymbols is a collection of methods which return encoded and serialized SVG from a parameterized request.
+
+The methods are:
+* dot
+* target
+* triangle
+* square
+* diamond
+* semiCircle
+* markerLetter
+* markerColor
+* circle
+* template
 
 ## verticeGeoms
 
