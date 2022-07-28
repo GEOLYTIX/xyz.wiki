@@ -82,23 +82,15 @@ We recommend to assign the application host path as a data attribute to the docu
 
 Any URL parameter are stored as key/values in the _mapp.hooks.current_ object once the Mapp library is assigned to the document window. This allows us to define the map viewport, which layers to load from which locale, and which locations to select in the application view script.
 
-```html
-<script>
+### Locale
 
-  window.onload = async () => {
+A locale must be loaded prior to initiating the mapview object.
 
-    const host = document.head.dataset.dir || new String("")
+A list of locales can be requested from the [Workspace API /locales](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#locales).
+e.g. [https://geolytix.dev/latest/api/workspace/locales](https://geolytix.dev/latest/api/workspace/locales)
 
-    let locales
-
-    // An array locales can be queried if the current locale is not known.
-    if (!mapp.hooks.current.locale) {
-      locales = await mapp.utils.xhr(`${host}/api/workspace/locales`)
-    }
-
-    // Load the current locale or the first locale from the array of available locales.
-    const locale = await mapp.utils.xhr(`${host}/api/workspace/locale?locale=${mapp.hooks.current.locale || locales[0].key}`)
-```
+The locale JSON can be requested from the [Workspace API /locale](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#locale).
+e.g. [https://geolytix.dev/latest/api/workspace/locale?locale=UK](https://geolytix.dev/latest/api/workspace/locale?locale=UK)
 
 ### Mapview
 
@@ -134,9 +126,14 @@ mapview.fitView(vectorSource.getExtent())
 
 ### Layers
 
-The JSON locale retrieved from the [Workspace API](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#workspacekey) contains an array of layer keys. An array of _xhr_ promises for the JSON layer from the Workspace API maybe mapped from the array of layer keys and passed to the promiseAll util.
+The locale JSON contains an array of layer keys. The layer JSON for an individual layer can be requested from the [Workspace API /layer](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#layer)
+e.g. [https://geolytix.dev/latest/api/workspace/layer?locale=UK&layer=scratch](https://geolytix.dev/latest/api/workspace/layer?locale=UK&layer=scratch)
 
-A single (or an array of) JSON layer maybe passed to the _mapview.addLayer_ method which will decorate the layer objects and assign the layer to the _mapview.layers_ object.
+The [xhr](https://github.com/GEOLYTIX/xyz/wiki/MAPP#xhr) util maybe used to request the layer JSON from the Workspace API.
+
+The [promiseAll](https://github.com/GEOLYTIX/xyz/wiki/MAPP#promiseall) util maybe used to resolve an array of xhr requests for layer JSON.
+
+A single (or an array of) JSON layer maybe passed to the [mapview.addLayer()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#addlayerlayers) method which will decorate the layer objects and assign the layer to the [mapview.layers](https://github.com/GEOLYTIX/xyz/wiki/MAPP#layers) object.
 
 ```js
 const layers = await mapp
@@ -144,16 +141,6 @@ const layers = await mapp
   .utils.xhr(`${host}/api/workspace/layer?locale=${locale.key}&layer=${layer}`)))
 
 await mapview.addLayer(layers)
-```
-
-A dom element of a layer legend can be created with the _layer.style_ UI utility.
-
-```js
-// Get layer object from mapview.layers by key.
-let layer = mapview.layers['layer_key']
-
-// Create legend from layer.
-let legend = mapp.ui.layers.styles[layer.style.theme.type](layer)
 ```
 
 ### Locations
