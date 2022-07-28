@@ -149,6 +149,10 @@ The Geojson API returns an array of geojson features.
 
 ## [new](https://github.com/GEOLYTIX/xyz/blob/v4/mod/location/new.js)
 
+The Location API /new endpoint requires string parameter for the locale, layer, and table. The location's geometry must be provided as stringified JSON in POST request body.
+
+The new method will insert the new location into the specified layer table and returns an ID generated from a table constraint on the ID field specified in the layer configuration.
+
 ## [update](https://github.com/GEOLYTIX/xyz/blob/v4/mod/location/update.js)
 
 # [provider](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/_provider.js)
