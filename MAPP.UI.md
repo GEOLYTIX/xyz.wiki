@@ -2,41 +2,43 @@ MAPP.UI is a library to build interfaces which extend the map component.
 
 # [Dataview()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/dataviews/_dataview.mjs)
 
-**mapp.ui.Dataview()** is a decorator method. The dataview provided as only argument `_this` will be decorated and returned to the caller.
+**mapp.ui.Dataview()** is a decorator method.
 
-The dataview decorator will attempt to get the **target** element by it's ID if provided as a string. A div with the dataview-target class is created and assigned as target parameter if no target element is either found or provided as instanceof HTMLElement.
+The dataview object provided as argument `_this` must have a target key-value. The method will attempt to get an element by the target key-value as ID if provided as a string.
 
-The **dataview.update** method will execute a parametrised query assigned to the dataview and send the query response as data to the **dataview.setData** method.
+Data can be provided as key-value or queried.
 
-With the **mapChange** flag set on the dataview an event listener will be added to the mapview Map element. The dataview.update method will be called on the changeEnd mapview event if the mapChange flag is set.
+**dataview.update()** will execute a parameterised query and provide the response as `data` argument to the **dataview.setData()** method.
 
-## [chart](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/dataviews/chart.mjs)
+The dataview.update() method will be called on the changeEnd mapview event if the `mapChange` flag is set in the dataview object.
 
-The async chart module will be called by the Dataview decorator method if a chart block is in the dataview `_this` object passed as arguments.
+## toolbar
 
-The chart method will append a canvas element to the dataview target. The chart block is merged with defaults for the chart before being passed as options argument with the canvas to [mapp.ui.utils.Chart()](https://github.com/GEOLYTIX/xyz/wiki/MAPP.UI#chart-1). Plugins loaded by the Chart util are disabled by default and must be enabled in the chart configuration block. [Mapp.utils.merge()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#merge) will overwrite values of matching object keys.
+tbc
+
+## chart
+
+A `chart` key-value object is used to configure a ChartJS dataview.
+
+The chart method will append a canvas element to the dataview target into which the chart is rendered. The configuration of the chart will be merged with the default options as defined in the decorator method. 
 
 ```js
-const canvas = _this.target.appendChild(mapp.utils.html.node`<canvas>`);
+  const canvas = _this.target.appendChild(mapp.utils.html.node`<canvas>`);
 
-_this.ChartJS = await mapp.ui.utils.Chart(canvas, mapp.utils.merge({
- type: "bar",
- options: {
-  plugins: {
-   legend: {
-    display: false
-   },
-   datalabels: {
-    display: false
-   }
-  }
- }
-}, _this.chart));
+  _this.ChartJS = await mapp.ui.utils.Chart(canvas, mapp.utils.merge({
+    type: "bar",
+    options: {
+      plugins: {
+        legend: {
+          display: false
+        },
+        datalabels: {
+          display: false
+        }
+      }
+    }
+  }, _this.chart));
 ```
-
-[mapp.ui.Dataview()](https://github.com/GEOLYTIX/xyz/wiki/MAPP.UI#dataview) is a promise and must be awaited before calling the update command which will parameterise a query and passes the response as data to dataview.setData().
-
-Calling the dataview.update() method is not required if data is already provided with the chart configuration passed as argument to mapp.ui.Dataview().
 
 The [Chart.js documentation](https://www.chartjs.org/) provides more detailed configuration reference and samples.
 
@@ -62,20 +64,28 @@ mapp.ui.Dataview({
 })
 ```
 
-## [table](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/dataviews/table.mjs)
+## table
 
-The async table module will be called by the Dataview decorator if a table block is in the dataview _this object argument. The table module will pass the dataview target, and the table configuration to [mapp.ui.utils.Tabulator()](https://github.com/GEOLYTIX/xyz/wiki/MAPP.UI#tabulator).
+A `table` key-value object is used to configure a Tabulator dataview.
+
+Before creating the Tabulator instance in the dataview target element the table method will iterate through the columns and assign a custom headerFilter method if matched in the mapp.ui.utils.tabulator.headerFilter object.
 
 ```js
-_this.Tabulator = await mapp.ui.utils.Tabulator(
- _this.target,
- _this.table
-);
+  _this.table.columns.forEach(col => {
+
+    if (typeof col.headerFilter === 'string' && mapp.ui.utils.tabulator.headerFilter[col.headerFilter]) {
+
+      col.headerFilter = mapp.ui.utils.tabulator.headerFilter[col.headerFilter](_this)
+    }
+
+  })
+
+  _this.Tabulator = await mapp.ui.utils
+    .Tabulator(_this.target, Object.assign({
+      //renderVertical: 'basic',
+      renderHorizontal: 'virtual',
+    }, _this.table));
 ```
-
-[mapp.ui.Dataview()](https://github.com/GEOLYTIX/xyz/wiki/MAPP.UI#dataview) is a promise and must be awaited before calling the update command which will parameterise a query and passes the response as data to dataview.setData().
-
-Calling the dataview.update() method is not required if data is already provided with the chart configuration passed as argument to mapp.ui.Dataview().
 
 The [Tabulator documentation](http://tabulator.info/docs) provides more detailed configuration reference and samples.
 
