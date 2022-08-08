@@ -93,7 +93,7 @@ Please visit our [codepen for more mapp.ui.Dataview() for tables](https://codepe
 
 If the selectable flag is set on the table a rowClick event will be added to the Tabulator instance. The event method uses the row data `id` and the `dataview.layer` to [get a location from the layer host](https://github.com/GEOLYTIX/xyz/wiki/MAPP#get). A dataview.rowSelect() method will short circuit this event. The rowSelect() callback will receive the event `e` and `row` as arguments.
 
-If assigned to the dataview object the **setDataCallback()** method will executed of the dataview.setData() method; After the [Tabulator.setData()](http://tabulator.info/docs/5.1/update) method.
+If assigned to the dataview object the **setDataCallback()** method will execute the dataview.setData() method; After the [Tabulator.setData()](http://tabulator.info/docs/5.1/update) method.
 
 ```js
 mapp.ui.Dataview({
