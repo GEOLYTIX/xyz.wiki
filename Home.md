@@ -19,5 +19,5 @@ The aim of this wiki is to provide overview of the project and functional refere
 We highly recommend to clone this wiki in order to contribute via a desktop text editor such a vscode.
 
 ```
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.wiki.git
+git clone https://github.com/GEOLYTIX/xyz.wiki.git
 ```
