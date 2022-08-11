@@ -24,7 +24,11 @@ Layer templates allow for the same layer to be used in multiple locales without 
 
 ## Query
 
-A query template can be referenced in parameterised requests to the [Query API](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#query). Query templates protect against SQL injection since the template string itself is not sent from the client to the host. Complex queries maybe stored in a sql text file which the XYZ will cache as workspace templates.
+A query template can be referenced in parameterised requests to the [Query API](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#query).
+
+Query templates protect against SQL injection since the template string itself is not sent from the client to the host. Complex queries maybe stored in a sql text file which the XYZ will cache as workspace templates.
+
+The XYZ Host will import a script file as template.render() method if the module flag is set in the template entry.
 
 ```js
 "table_parameter_query": {
@@ -33,7 +37,12 @@ A query template can be referenced in parameterised requests to the [Query API](
 "nnearest_locations": {
   "src": "file:/public/js/queries/nnearest_locations.sql",
   "dbs": "DEV"
-}
+},
+"module_query": {
+  "src": "file:/public/js/queries/infotip.js",
+  "module": true,
+  "dbs": "DEV"
+},
 ```
 
 # Locales
