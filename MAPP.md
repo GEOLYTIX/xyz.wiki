@@ -293,7 +293,41 @@ The _layer.format.cluster_ assigns an OL vector layer and source in the mapp.lay
 
 ### [geojson](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/format/geojson.mjs)
 
-GeoJSON format layer request data from the [GeoJSON API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#geojson). Data is not requested on viewport changes but only when the layer.reload() method is called. Setting `type:"cluster"` on the layer will assign the vector source to a [cluster source](https://openlayers.org/en/latest/apidoc/module-ol_source_Cluster-Cluster.html) with the distance defined as `layer.cluster_distance`.
+GeoJSON format layer request data from the [GeoJSON API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#geojson).
+
+Features are not requested on viewport changes but only through the layer.reload() method.
+
+The GeoJSON API will build the feature properties as JSON from the `layer.properties{}` entries.
+
+The `layer.clusterSource{}` entry can be used to cluster GeoJSON point features according to the distance in pixel.
+
+```json
+"format": "geojson",
+
+// host database connection
+"dbs": "DEV",
+
+// schema.table for the database connection
+"table": "dev.bristol_sentiment",
+
+// geometry field name in table
+"geom": "geom_4326",
+
+// geometry projection, default: 4326
+"srid": "4326",
+
+// 
+"properties": {
+  "sentiment": "sentiment"
+},
+
+// use Openlayers cluster source
+"clusterSource": {
+
+  // distance between cluster features in pixel.
+  "distance": 100
+},
+```
 
 ### grid
 
