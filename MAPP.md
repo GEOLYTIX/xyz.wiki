@@ -301,7 +301,7 @@ The GeoJSON API will build the feature properties as JSON from the `layer.proper
 
 The `layer.clusterSource{}` entry can be used to cluster GeoJSON point features according to the distance in pixel.
 
-```json
+```js
 "format": "geojson",
 
 // host database connection
@@ -316,7 +316,7 @@ The `layer.clusterSource{}` entry can be used to cluster GeoJSON point features 
 // geometry projection, default: 4326
 "srid": "4326",
 
-// 
+// geojson feature properties
 "properties": {
   "sentiment": "sentiment"
 },
