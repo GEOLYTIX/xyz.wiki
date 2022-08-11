@@ -1,19 +1,39 @@
-Workspaces define which templates and locales are accessible. Shared between the XYZ/MAPP, workspaces are used to configure Layers and Locations, grouped into Locales.
+The JSON workspace defines which templates and locales are available to the XYZ host and Mapp library.
 
 # Templates
 
-Templates are required for queries and custom views to be accessible through the XYZ API. Locale layer configurations may be composed from shared layer templates.
+Templates can be views, layers, queries, or modules. Templates are available to the XYZ API and will only be referenced by Mapp methods.
 
-Templates may be defined as a template value or loaded from a file src. The XYZ Workspace module will load all template values and methods from their defined sources and cache the values with the workspace object.
+A template can be defined as template string key-value or loaded from a text file defined as src key-value. The src key-value may reference a local file a private cloudfront ressource, or any public URL.
+
+## Views
+
+Application views are html templates available to the [View API](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#viewtemplate)
+
+e.g. https://geolytix.dev/latest/view/embedded
+
+```js
+"embedded": {
+ "src": "file:public/views/embedded.html"
+}
+```
+
+## Layer
+
+Layer templates allow for the same layer to be used in multiple locales without the need to duplicate the layer JSON. The XYZ host will assign the layer JSON template to the layer JSON if referenced as layer.template key-value. Partials can be defined in the layer.templates[] array. Partials will be merged with the layer JSON instead of using Object.assign().
+
+## Query
+
+A query template can be referenced in parameterised requests to the [Query API](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#query). Query templates protect against SQL injection since the template string itself is not sent from the client to the host. Complex queries maybe stored in a sql text file which the XYZ will cache as workspace templates.
 
 ```js
 "table_parameter_query": {
  "template": "SELECT * from ${table}",
- "dbs": "MAPP"
 },
-"embedded": {
- "src": "file:public/views/embedded.html"
-},
+"nnearest_locations": {
+  "src": "file:/public/js/queries/nnearest_locations.sql",
+  "dbs": "DEV"
+}
 ```
 
 # Locales

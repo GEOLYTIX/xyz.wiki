@@ -2,7 +2,9 @@
 
 All ressources to be hosted with the process should be stored in the public folder and its subdirectories. With express as web framework the public folder is served as [static files](https://expressjs.com/en/starter/static-files.html). The public directory itself must not be referenced in the URL path.
 
-## workspaces
+## [workspaces](https://github.com/GEOLYTIX/xyz/tree/v4/public/workspaces)
+
+JSON workspace files do not contain sensitive data or keys and may be deployed as public resources. The dev.json workspace is provided as reference for documentation. The dev workspace is deployed as [geolytix.dev/latest](https://geolytix.dev/latest)
 
 ## [views](https://github.com/GEOLYTIX/xyz/tree/v4/public/views)
 
