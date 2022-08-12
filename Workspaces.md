@@ -105,9 +105,9 @@ The Workspace API will assign the layer object to a matching layer template if d
 }
 ```
 
-## Locations
+## Locations / infoj[]
 
-Locations are defined as an infoj array in the layer object.
+Locations are defined as an infoj[] array of entries.
 
 ```js
 "infoj": [
@@ -128,3 +128,7 @@ Locations are defined as an infoj array in the layer object.
  }
 ]
 ```
+
+### Entries
+
+Infoj entries are JSON objects. The type key-value is used as reference for a [mapp.ui.locations.entries{}](https://github.com/GEOLYTIX/xyz/wiki/MAPP.UI#entries) method to create an interface element for the Location View grid.

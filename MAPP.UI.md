@@ -200,11 +200,57 @@ const checkbox = mapp.ui.elements.chkbox({
 
 # locations
 
-## view
+## [view()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/listview.mjs)
 
-## listview
+## [listview()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/listview.mjs)
 
-## entries
+## [infoj()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/infoj.mjs)
+
+The infoj method will iterate through a location's infoj[] entries and render the elements returned from an entry type method into the Location View grid.
+
+## [entries{}](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/_entries.mjs)
+
+Location View entries are UI utility methods that create interface elements to be rendered into the location view from entries and their values in the location's infoj[] array.
+
+###  key()
+
+### [boolean](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/boolean.mjs)
+
+### [dataview](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/dataview.mjs)
+
+### [date](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/date.mjs)
+
+### [defaults](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/defaults.mjs)
+
+Sets a default value. For `entry.defaults: 'user'` the entry value will be the `mapp.user.email` or the defined `entry.nullValue`. A location.update() query will be run if the entry value is newly assigned.
+
+### [documents](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/documents.mjs)
+
+### [geometry](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/geometry.mjs)
+
+### [images](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/images.mjs)
+
+### [isoline](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/isoline.mjs)
+
+### [json](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/json.mjs)
+
+### [mvt_clone](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/mvt_clone.mjs)
+
+### [numeric](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/numeric.mjs)
+
+### [pin](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/pin.mjs)
+
+### [report](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/report.mjs)
+
+### [streetview](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/streetview.mjs)
+
+### [tab](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/tab.mjs)
+
+### [text](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/text.mjs)
+
+### [textarea](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/textarea.mjs)
+
+### [time](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/time.mjs)
 
 # utils
 
