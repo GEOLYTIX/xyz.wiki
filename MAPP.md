@@ -204,7 +204,7 @@ Any plugins matching layer keys will be executed with the layer being passed as 
 
 The layer object is returned from the decorator.
 
-### [show()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/show.mjs)
+### show()
 
 The layer's display property will be set to true.
 
@@ -216,7 +216,7 @@ The layer's attribition will be added to the mapview.
 
 An URL parameter hook is added if enabled for the mapview.
 
-### [hide()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/hide.mjs)
+### hide()
 
 The layer's display property will be set to false.
 
@@ -228,64 +228,25 @@ The layer's attribition will be removed from the mapview.
 
 An URL parameter hook is removed if enabled for the mapview.
 
-### hover
+### hover()
 
-### [tableCurrent](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/tableCurrent.mjs)
+### tableCurrent()
 
 Return layer table value for the current zoom level. Will return the first or last table (maybe null) if the current zoom level exceeds the range defined in layer.tables.
 
-### [tableMax](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/tableMax.mjs)
+### tableMax()
 
 Return the last table value from the layer.tables object which is not null.
 
-### [tableMin](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/tableMin.mjs)
+### tableMin()
 
 Return the first table value from the layer.tables object which is not null.
 
-### zoomToExtent
-    
-## [style](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/style.mjs)
+### zoomToExtent()
 
-The layer.style method has access to the layer object and receives an OL feature as only argument.
+## format{}
 
-An array of features can be assigned to a layer as **featureLookup**. A feature will not be styled if the featureLookup is set but the feature is not found in the array. The lookup feature properties will be assigned to the current feature for subsequent styling.
-
-The **style.cluster** is assigned to the style.default for features with a count of more than 1, indicating a cluster of multiple locations.
-
-The **style.label** object is assign to the style object.
-
-For point geometry features, the **style.icon** object is assigned from a clone of the style object if an icon style is not defined in the style object. The scale and clusterScale will be removed from the root of the style object.
-
-The **theme** style associated with a cat property value is assigned to the feature style.
-
-The **clusterScale** is applied to the style.icon. The clusterScale is the icon scale for the cluster with the largest size. The size is either the count of locations in a cluster or the aggregate sum of field.values for all locations grouped in a cluster. Scaling is either linear or logarithmic (`logScale`) between the smallest (or single location) and largest cluster.
-
-```js
-// The clusterScale will be added to the icon scale.
-style.icon.clusterScale = layer.style.logScale ?
-
- // A natural log will be applied to the cluster scaling.
- Math.log(style.icon.clusterScale) / Math.log(layer.max_size) * Math.log(properties.size || properties.count) :
-
- // A fraction of the icon clusterScale will be added to the items scale for all but the biggest cluster location.
- 1 + (style.icon.clusterScale / layer.max_size * (properties.size || properties.count))
-```
-
-**zoomInScale** and **zoomOutScale** are applied to icon styles based on the current zoom level.
-
-The **highlightStyle** is applied for a feature whose ID is set as the layer.highlight value.
-
-The **style.label** text value is assigned for feature labels.
-
-An OL style is returned to the layer render method. The OL style is returned from [utils.style](https://github.com/GEOLYTIX/xyz/wiki/MAPP#style-1) which receives the JSON style and feature as arguments.
-
-## format
-
-### mbtiles
-
-### tiles
-
-### mvt
+mapp.layers.format{} is a collection of methods to create an Openlayers' layer and source from the JSON layer configuration when the Mapp layer is decorated.
 
 ### [cluster](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/format/cluster.mjs)
 
@@ -329,7 +290,18 @@ The `layer.clusterSource{}` entry can be used to cluster GeoJSON point features 
 },
 ```
 
-### grid
+### [googlemaps](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/format/googlemaps.mjs)
+
+### [grid](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/format/grid.mjs)
+
+### [mapboxgl](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/format/mapboxgl.mjs)
+
+### [mbtiles](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/format/mbtiles.mjs)
+
+### [mvt](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/format/mvt.mjs)
+
+### [tiles](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/format/tiles.mjs)
+
 
 # [location](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/_location.mjs)
 
@@ -338,6 +310,58 @@ Locations are functional mapp objects. Locations are not selected but need to ha
 ## [get](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/get.mjs)
 
 A location object with a layer and id value must be provided to the mapp.location.get() method. A request will be sent to the [location/get API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#get). The response from the request will populate the entry values in the location.infoj[] array.
+    
+## [Style()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/Style.mjs)
+
+mapp.layer.Style() returns a style method which can be assigned to an Openlayers layer object. The Openlayers render process will iterate through the layer features and pass each as argument to the style method which returns an Openlayers style object for the renderer.
+
+The style method is assigned by the mapp.layer.format{} method when a Mapp layer object is decorated. A custom style method can be assigned to the layer with the function as argument in `layer.L.setStyle()`.
+
+Openlayers style functions must be synchronous.
+
+Processing of a feature in the mapp.layer.Style() method can broken down into these steps.
+
+1. The **feature.properties{}** are assigned as properties to the feature object.
+
+2. The **feature.property.count** is assigned from the length of the getFeatures() array for features on cluster format layers.
+
+3. A check is made whether the feature exists in the **layer.featureLookup[]** array. The feature is not styled if a featureLookup array is configured but the feature is not referenced in the array. Otherwise the properties from the featureLookup entry are assigned to the feature.properties{}.
+
+4. The **feature.style{}** is assigned from the **layer.style.default{}**.
+
+5. The **layer.style.cluster{}** is assigned to the feature.style{} for features with properties.count of more than 1.
+
+6. Assign **layer.style.theme.style{}** to the feature.style{}.
+
+7. Assign **feature.geometryType** from the feature geometry type.
+
+8. Assign **feature.style.icon** for Point geometry features.
+
+9. Pass feature as argument to mapp.layer.themes{} method.
+
+10. Apply cluster, zoomIn, and zoomOut scales.
+
+The **clusterScale** is applied to the style.icon. The clusterScale is the icon scale for the cluster with the largest size. The size is either the count of locations in a cluster or the aggregate sum of field.values for all locations grouped in a cluster. Scaling is either linear or logarithmic (`logScale`) between the smallest (or single location) and largest cluster.
+
+**zoomInScale** and **zoomOutScale** are applied to icon styles based on the current zoom level.
+
+11. **layer.style.highlight** is assigned to feature.style on a feature whose ID is found in layer.highlight[] array.
+
+12. **layer.style.label** is assigned to feature.style if the layer.style.label.display is true and the current zoom does not exceed the min and max zoom range defined in layer.style.label.
+
+13. **layer.style.selected** is assigned to features which are referenced in the mapview.locations{} proxy.
+
+An OL style is returned to the layer render method. The OL style is returned from [utils.style()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#style-1) which receives the JSON style and feature as arguments.
+
+## [themes{}](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes)
+
+### [basic()](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/basic.mjs)
+
+### [categorized()](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/categorized.mjs)
+
+### [distributed()](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/ditributed.mjs)
+
+### [graduated()](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/graduated.mjs)
 
 ### infoj[]
 
