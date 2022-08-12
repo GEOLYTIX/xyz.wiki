@@ -105,6 +105,84 @@ The Workspace API will assign the layer object to a matching layer template if d
 }
 ```
 
+### Format
+
+The format key value is used as reference to create an Openlayers source and layer when a JSON layer is [decorated](https://github.com/GEOLYTIX/xyz/wiki/MAPP#decoratelayer).
+
+### Style{}
+
+The layer style configuration defines how a layer will be styled in a mapview.
+
+The **default** style is the core style assigned to any feature drawn in the mapview.
+
+The **highlight** style will be assigned to the default style for any feature which is flagged as highlighted, e.g. by the [highlight()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#highlight) interaction.
+
+The **cluster** style will be assigned to default style for any feature which has a count property to indicate the number of locations clustered in a single feature.
+
+The **selected** style will be assigned to any feature which represents a location from the [mapviews.locations{}](https://github.com/GEOLYTIX/xyz/wiki/MAPP#locations) proxy.
+
+The **label** entry configures feature labels to be rendered from a location field value.
+
+A **theme** style will be assigned to the feature.style{} if a feature property defined by the theme's field matches the category key in a categorized theme or falls within the range of a graduated theme's `cat_array`.
+
+The *layer.style.theme* will be assigned from the first entry in the **themes** object when a layer is decorated.
+
+Setting the hideStylePanel flag in the layer JSON will prevent the [mapp.ui.layers.view()](https://github.com/GEOLYTIX/xyz/wiki/MAPP.UI#view) method from rendering the style panel in the Location View.
+
+```js
+"hideStylePanel": true,
+"style": {
+  "default": {
+    "fillOpacity": 0.2
+  },
+  "highlight": {
+    "fillOpacity": 0.8
+  },
+  "cluster": {
+    "clusterScale": 2
+  },
+  "selected": null,
+  "label": {
+    "display": true,
+    "field": "rp_name",
+    "overflow": true,
+    "font": "16px sans-serif",
+    "maxZoom": 18,
+    "minZoom": 14,
+    "title": "rp_name"
+  },
+  "themes": {
+    "Retail Place type": {
+      "type": "categorized",
+      "field": "rp_type",
+      "cat": {
+        "City Centre": {
+          "style": {
+            "strokeColor": "#BA2D0B",
+            "fillColor": "#BA2D0B"
+          }
+        },
+        "Town Centre": {
+          "style": {
+            "strokeColor": "#F3A712",
+            "fillColor": "#F3A712"
+          }
+        },
+        "Urban Centre": {
+          "style": {
+            "strokeColor": "#FADF63",
+            "fillColor": "#FADF63"
+          }
+        }
+      }
+    },
+    "Simple": {
+      "type": "basic"
+    }
+  }
+}
+```
+
 ## Locations / infoj[]
 
 Locations are defined as an infoj[] array of entries.
