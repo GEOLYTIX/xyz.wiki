@@ -346,8 +346,6 @@ An OL style is returned to the layer render method. The OL style is returned fro
 
 ## [themes{}](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes)
 
-### [basic()](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/basic.mjs)
-
 ### [categorized()](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/categorized.mjs)
 
 ### [distributed()](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/ditributed.mjs)
