@@ -302,15 +302,6 @@ The `layer.clusterSource{}` entry can be used to cluster GeoJSON point features 
 
 ### [tiles](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/format/tiles.mjs)
 
-
-# [location](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/_location.mjs)
-
-Locations are functional mapp objects. Locations are not selected but need to have a layer assigned in order to get the location data from the location/get API. The schema for location data is configured as an array of entries layer.infoj[] in the workspace.
-
-## [get](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/get.mjs)
-
-A location object with a layer and id value must be provided to the mapp.location.get() method. A request will be sent to the [location/get API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#get). The response from the request will populate the entry values in the location.infoj[] array.
-    
 ## [Style()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/layer/Style.mjs)
 
 mapp.layer.Style() returns a style method which can be assigned to an Openlayers layer object. The Openlayers render process will iterate through the layer features and pass each as argument to the style method which returns an Openlayers style object for the renderer.
@@ -362,6 +353,14 @@ An OL style is returned to the layer render method. The OL style is returned fro
 ### [distributed()](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/ditributed.mjs)
 
 ### [graduated()](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/graduated.mjs)
+
+# [location](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/_location.mjs)
+
+Locations are functional mapp objects. Locations are not selected but need to have a layer assigned in order to get the location data from the location/get API. The schema for location data is configured as an array of entries layer.infoj[] in the workspace.
+
+## [get](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/get.mjs)
+
+A location object with a layer and id value must be provided to the mapp.location.get() method. A request will be sent to the [location/get API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#get). The response from the request will populate the entry values in the location.infoj[] array.
 
 ### infoj[]
 
