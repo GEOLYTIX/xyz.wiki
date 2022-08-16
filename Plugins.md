@@ -162,7 +162,7 @@ The hide_layers plugin adds a button to the btn column in the default view. The 
 
 The measure_distance plugin adds a button to the btn column in the default view. If activated, a custom interaction allows to draw a line segment, and shows the length of the geometry as a tooltip.
 
-mapp.utils.convert() is used to convert the length of the drawn geometry.
+[mapp.utils.convert()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#convertvalue-params) is used to convert the length of the drawn geometry.
 
 The straight line distance and tooltip are defined in the tooltip entry.
 
@@ -203,6 +203,7 @@ It is possible to provide additional `routes[]` to be provided by a API. At curr
         {
           "provider": "mapbox",
           "profile": "mapbox/walking",
+          "accessToken": "pk.eyJ1IjoiZGJhdXN6dXMiLCJhIjoiY2t3NmJqZ3N4MG9zeDJ1bGprdzQ2ODllMCJ9.3xhSOxQLx1Egv5i8W7B57A",
           "units": "meter",
           "convertTo": "miles",
           "decimals": 2,
