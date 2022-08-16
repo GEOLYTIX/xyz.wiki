@@ -147,9 +147,52 @@ The Mapview() decorator method binds interactions as `mapview.interactions:{}`. 
 
 The params argument passed to an interaction will be assigned to the interaction object itself before the interaction is set as current `mapview.interaction:{}`.
 
-### [draw](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/draw.mjs)
+### [draw(params)](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/draw.mjs)
 
-The draw interaction provides an interface to OL drawing tools. A newly drawn simple geometry will be returned from a valid drawing input.
+The draw method provides an interface to assign an [OL draw interaction](https://openlayers.org/en/latest/apidoc/module-ol_interaction_Draw.html) to the mapview.Map{} element.
+
+The params argument will be assigned to the draw interaction object, allowing to override any of the default methods.
+
+```js
+  const draw = Object.assign({
+
+    // Interaction methods are bound to the mapview.
+    mapview: this,
+
+    // Type definition for the OL interaction.
+    type: 'draw',
+
+    // Method to finish / cancel the interaction.
+    finish,
+
+    // Method to return draw geometry as geojson.
+    getFeature,
+  
+    // Interaction geometry format.
+    format: new ol.format.GeoJSON(),
+  
+    // Interaction draw layer.
+    Layer: new ol.layer.Vector(),
+
+    // Bind context menu from mapp ui elements.
+    contextMenu: mapp.ui?.elements.contextMenu.draw.bind(mapview),
+
+    // Array to store vertices of draw geometry.
+    vertices: [],
+  
+    // OL Style for interaction layer / geometry.
+    style: new ol.style.Style()
+
+  }, params)
+```
+
+The current interaction mapview.interaction{} will be finished before the draw interaction is assigned to the mapview.Map{}.
+
+A draw.callback() method will be called from the draw.finish() method.
+
+A draw.condition() method or an array of draw.conditions[] methods will executed from the OL geometry condition method.
+
+A popup will be displayed if the draw.tooltip{} is configured.
 
 ### [highlight](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/highlight.mjs)
 
