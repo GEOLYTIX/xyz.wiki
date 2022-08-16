@@ -406,6 +406,21 @@ Checks whether two Sets are equal.
 (a, b) => a.size === b.size && [...a].every(value => b.has(value))
 ```
 
+## [convert(value, params)](https://github.com/GEOLYTIX/xyz/blob/v4/lib/utils/convert.mjs)
+
+The module will dynamically import the [convert](https://www.skypack.dev/view/convert) library from skypack. The value provided as first argument will be converted and dressed according to the params argument.
+
+```js
+params = {
+  units: 'meter',
+  convertTo: 'miles',
+  decimals: 0, // default
+  locale: 'en-GB', // default
+  prefix: 'Distance: ',
+  suffix: ' miles',
+}
+```
+
 ## copyToClipboard
 
 ## dataURLtoBlob

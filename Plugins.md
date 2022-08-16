@@ -160,14 +160,56 @@ The hide_layers plugin adds a button to the btn column in the default view. The 
 
 ## [measure_distance](https://github.com/GEOLYTIX/xyz/blob/v4/public/js/plugins/measure_distance.js)
 
-The measure_distance plugin adds a button to the btn column in the default view. If activated, a custom interaction allows to draw a line segment, and shows the length of the geometry as a tooltip. The tooltip and units can be configured with the `measure_distance` key in the locale. The `hereRoute` key can be set with a value to draw an associated route along the waypoints of the linestring geometry from the drawing interaction.
+The measure_distance plugin adds a button to the btn column in the default view. If activated, a custom interaction allows to draw a line segment, and shows the length of the geometry as a tooltip.
+
+mapp.utils.convert() is used to convert the length of the drawn geometry.
+
+The straight line distance and tooltip are defined in the tooltip entry.
+
+It is possible to provide additional `routes[]` to be provided by a API. At current the [Here Routing API](https://developer.here.com/documentation/routing-api/dev_guide/index.html) `provider: 'here'` and the [Mapbox Navigation/Directions API](https://docs.mapbox.com/api/navigation/directions/) `provider: 'mapbox'` are supported. Both API require a key. The Here key must be provided as environment variable. The Mapbox key must be provided as `accessToken` key-value in the route entry. Key-values for the conversion and display of the measured route distance are set in the route entry.
 
 ```js
-"measure_distance": {
- "tooltip": "length",
- "units": "metric",
- "hereRoute": "pedestrian" // or "car"
-}
+      "measure_distance": {
+        "tooltip": {
+          "units": "meter",
+          "convertTo": "miles",
+          "decimals": 2,
+          "suffix": " miles"
+        },
+        "routes": [{
+          "provider": "mapbox",
+          "accessToken": "pk.eyJ1IjoiZGJhdXN6dXMiLCJhIjoiY2t3NmJqZ3N4MG9zeDJ1bGprdzQ2ODllMCJ9.3xhSOxQLx1Egv5i8W7B57A",
+          "style": {
+            "color": "#f00"
+          },
+          "prefix": "Mapbox: "
+        },{
+          "provider": "here",
+          "units": "meter",
+          "convertTo": "miles",
+          "decimals": 2,
+          "suffix": "miles",
+          "duration": "minutes"
+        },{
+          "provider": "here",
+          "transportMode": "pedestrian",
+          "units": "meter",
+          "convertTo": "miles",
+          "decimals": 2,
+          "prefix": "Walking ",
+          "suffix": "miles",
+          "duration": "hours"
+        },
+        {
+          "provider": "mapbox",
+          "profile": "mapbox/walking",
+          "units": "meter",
+          "convertTo": "miles",
+          "decimals": 2,
+          "suffix": "miles",
+          "duration": "hours"
+        }]
+      },
 ```
 
 ## [reset_view](https://github.com/GEOLYTIX/xyz/blob/v4/public/js/plugins/reset_view.js)
