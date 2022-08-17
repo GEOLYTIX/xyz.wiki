@@ -164,6 +164,16 @@ const checkbox = mapp.ui.elements.chkbox({
 
 ## legendIcon
 
+## [modal(params)](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/elements/modal.mjs)
+
+The modal element is a card with its header and close button at a fixed position.
+
+params.target must be instanceof HTMLElement.
+
+params.content will be appended to the modal element.
+
+Events allow to change the position of the fixed element by dragging.
+
 ## slider
 
 ## slider_ab
