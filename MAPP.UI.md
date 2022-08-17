@@ -174,6 +174,8 @@ params.content will be appended to the modal element.
 
 Events allow to change the position of the fixed element by dragging.
 
+The params.close() callback will be called by the close button after the model element is removed. Restoring the content in it's original position can be achieved within the close() method.
+
 ## slider
 
 ## slider_ab
