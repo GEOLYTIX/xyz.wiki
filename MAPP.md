@@ -389,11 +389,21 @@ An OL style is returned to the layer render method. The OL style is returned fro
 
 ## [themes{}](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes)
 
-### [categorized()](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/categorized.mjs)
+The JSON layer.style{} allows for the configuration of a single theme{} or a themes{} lookup object. The first key-value from the themes{} lookup will be assigned as the theme{} in the layer decorator.
 
-### [distributed()](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/ditributed.mjs)
+The theme method referenced by the type key-value will be called with the JSON theme and feature as arguments. It is possible to assign custom themes to mapp.layer.themes{} with a plugin. The custom logic allows for a style to be assigned to the feature according to the features properties provided by the feature layer source.
 
-### [graduated()](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/graduated.mjs)
+### [categorized(theme, feature)](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/categorized.mjs)
+
+The categorized theme method will use the field key-value as feature property lookup of a style in the cat{} object.
+
+### [distributed(theme, feature)](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/ditributed.mjs)
+
+The distributed theme attempts to evenly distribute styles from the cat_arr[]. The method attempts to not assign the same style to features with intersecting bounding boxes.
+
+### [graduated(theme, feature)](https://github.com/GEOLYTIX/xyz/tree/v4/lib/layer/themes/graduated.mjs)
+
+The graduated theme method will iterate through the cat_arr[]. The style from the array entry where the value range matches the field feature property is returned.
 
 # [location](https://github.com/GEOLYTIX/xyz/blob/v4/lib/location/_location.mjs)
 
