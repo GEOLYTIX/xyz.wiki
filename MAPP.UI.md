@@ -240,6 +240,12 @@ Sets a default value. For `entry.defaults: 'user'` the entry value will be the `
 
 ### [geometry](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/geometry.mjs)
 
+A checkbox is returned to the infoj method for an `type:geometry` entry. The geometry module assigns a show method to the entry object. The show method will be immediately called if the `display:true` flag is set.
+
+The entry.show() method will create a geojson layer entry.L from the entry.value. The layer will be added to the entry.location.layer.Mapview and pushed into the entry.location.Layers array to be destroyed in the [entry.location.remove()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#remove--removecallbacks) function.
+
+If not defined as an Openlayers style object entry.Style{}, the geojson feature style will be assigned from the entry.style{}, as well as the entry.location.style{} if defined.
+
 ### [images](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/images.mjs)
 
 ### [isoline](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/entries/isoline.mjs)
