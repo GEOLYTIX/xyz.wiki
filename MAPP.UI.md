@@ -216,6 +216,10 @@ The params.close() callback will be called by the close button after the model e
 
 ## [listview()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/listview.mjs)
 
+The listview method decorates a target element to display location view drawers.
+
+A proxy object will be created for mapview.locations{}. The proxy setter will assign a style to the location record from the colour defined in the locations list array.
+
 ## [infoj()](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/locations/infoj.mjs)
 
 The infoj method will iterate through a location's infoj[] entries and render the elements returned from an entry type method into the Location View grid.
