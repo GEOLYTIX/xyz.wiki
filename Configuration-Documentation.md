@@ -2,7 +2,7 @@ This Configuration Documentation section of the XYZ Documentation is designed to
 
 # Workspace Set Up and Locales
 All MAPP instances are required to have a workspace.json file, think of this as the central location in which you define which layers to display to the user, any additional functionality they may need and controlling access to locales based on roles. 
-
+Please DO NOT use spaces in the locale names (use underscores instead). 
 The workspace file in its simplest form will look like this (assuming you wish to provide two locales): 
 
 ```js 
@@ -14,11 +14,9 @@ The workspace file in its simplest form will look like this (assuming you wish t
 }
 ```
 
-Please DO NOT use spaces in the locale names (use underscores instead). 
-
 # Locales
 
-A locale is what we call a separate dropdown in the left-hand panel of the mapp view that allows you to swap to a different geographic extent, layer configuration - and can be controlled by roles. 
+A locale is what we call a separate dropdown in the left-hand panel of the mapp view that allows you to swap to a different geographic extent or layer configuration - and can be controlled by roles. 
 
 ## Locale Set Up
 
