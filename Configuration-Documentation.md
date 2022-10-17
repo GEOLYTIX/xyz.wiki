@@ -174,3 +174,168 @@ Within each locale in the ```workspace.json``` file we must call each template t
 * ```hidden``` (optional) allows you to hide the layer from the left hand panel (This can be useful if you want to display specific information in a report but not to the end user).
 
 # Layer Configuration
+Here we are referring to the configuration you apply within a ```layer.json``` file. 
+
+## Initial Layer Configuration
+At the beginning of the ```layer.json``` file we provide a few values. 
+* ```name``` this is the name that will be displayed in the left-hand panel (this can also be provided in the layers array)
+* ```format``` this can be either ```mvt``` (polygon) or ```cluster``` (point) data
+* ```qID``` this is the unique identifier for the geometry, that will allow return of information in the left-hand panel just for that geometry
+* ```geom``` this is the geometry to display on the map. This can be set to ```geoms``` if you wish the geometry to change with the zoom level 
+* ```srid``` this is the projected coordination system of the layer. This is most probably ```4326``` or ```3857```
+* ```mvt_cache``` for ```mvt``` layers only. This can be provided to cache the geometries on the map into a table. This will help speed up the loading of a layer with lots of polygons to display
+* ```table``` this is the table on the database to get the information from. This can be set to ```tables``` if you wish the table to change with the zoom level.
+
+```js 
+    "name": "Layer Name",
+    "format": "mvt", // or "format": "cluster"
+    "qID": "id",
+    "geom": "geom_3857",
+    "srid": "3857",
+    "table": "schema.table_name",
+    //"mvt_cache": "schema.table_name__mvts",
+    /* "geoms":
+    {
+        "10": null,
+        "11": "geom_3857_25m",
+        "12": "geom_3857"
+    } */       
+    //"mvt_cache": "xyz.x_mvts_uk_oa_acorn",
+   /* "tables":
+    {
+        "10": null,
+        "11": "schema.table_name"
+    } */ 
+```
+
+## Infoj
+The infoj is the term used to describe the information we provide in the left-hand panel of the map window when you click on a geometry. This is an array of objects that make up what the user wishes to see. 
+
+### Basic Set Up
+The infoj should be set up with all fields and a title given to each infoj object. 
+There are a range of customisation options you can provide, however the minimum is a title and the field from the table.
+
+```js 
+  {
+        "field": "id",
+        "title": "ID"
+   }
+```
+
+#### Type
+* ``` type: key```  This will add the layer name as a label to the location when you click on a geometry. 
+* ``` type: pin,``` This will create a labelled and coloured pin (A,B,C etc) when you click on a geometry. 
+Within an infoj object of ```type: pin``` you must provide a fieldfx of the X and Y coordinates of the geometry. 
+``` fieldfx: ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]```
+* ``` type: integer``` This will remove decimal places and add a comma as a thousand separator (1000 becomes 1,000).
+* ``` type: numeric``` This will keep the number as it exists on the database.`
+* ```type: streetview``` This will add a Google Streetview Object to the infoj for that location.
+* ```type: report``` This will add a hyperlink to the text and a report icon on the infoj entry. Within an infoj object of ```type: report``` you must provide a template for the html report. ```template:'report_name'```
+* ```type: html``` This will allow you to output HTML directly into the infoj field. ```type: html```
+* ```type: textarea``` This will expand the output to ensure the whole data within that field is shown.
+* ```type: images``` This will allow you to display images in the infoj.
+* ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. Within an infoj object of ```type: geometry``` you must provide a fieldfx of the geometry. ```fieldfx: ST_asGeoJSON(geom_4326)```
+
+#### Inline
+You can display infoj fields as inline using ```"inline": true```, which means they will display in a 2x1 grid on the row in the infoj, with the title and field information on the same row. 
+If you do not provide ```inline: true``` it will be set to ```false``` (default) which means they will display underneath the infoj field title. 
+
+#### Fieldfx
+* Fieldfx allows you to alter the value displayed in the infoj. 
+* This is particularly useful if you wish to apply formatting to a number, convert values or change the field ``` js "ROUND(numeric_value,2)" ```
+* This can be provided as an SQL query, but must all be provided on a single line.
+* If you wish to provide an SQL query, you must ensure the ```WHERE``` clause includes ```WHERE id= $1```.
+* ``` SELECT ROUND(numeric_value2,2) FROM table_2 LEFT JOIN table_1 ON t1.id = t2.id WHERE id=$1```
+
+#### Suffix
+Suffix allows you to add a suffix to the end of the field value in the infoj. This is useful if you are displaying percentages.
+```"suffix": "%" ```
+
+#### Prefix
+Prefix allows you to add a prefix to the start of the field value in the infoj. This is useful if you are displaying currencies.
+```"prefix": "£" ```
+
+#### Groups
+You can put infoj objects into a group to help break up the information. 
+* You must provide a group name to do this, which will be displayed above the first infoj object with that group associated to it.
+* On one of the infoj objects with that group, you can provide ```expanded: true```, which will set the group to be expanded automatically, so you can see each entry. Otherwise by default it will be collapsed.
+``` js
+group: 'Group Name'
+// expanded: true
+```
+
+#### Hiding Fields
+You may wish to hide fields from display to the user, perhaps they are used just in a report or they are used in a thematic.
+* ```skipEntry: true``` will skip this entry from being generated in the infoj completely.
+* ```class:"display-none``` will hide the field from the users view using CSS, but in contrast to ```skipEntry``` this field is generated, and just not displayed.
+
+
+#### Skip Null Values
+```"skipNullValue": true``` will skip the display of an infoj field in which the field value is ```null``` or ```NaN``` or is empty.
+The default is ```skipNullValue": false``` meaning these fields with ```null``` or ```NaN``` or empty fields will still be displayed.
+
+### Filters
+If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - make sure to apply an index to that field on the table on the database.
+* Numeric - creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values.
+``` 
+"filter": {
+        "type": "numeric"
+      }
+```
+* Integer- creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values.Only works if the field to be filtered on is of ```type: integer```
+``` 
+"filter": {
+        "type": "integer"
+      }
+```
+* Match- creates a free text box that will filter on exactly what is provided in the text box with the database field value.
+``` 
+"filter": {
+        "type": "match"
+      }
+```
+* Like- creates a free text box that will filter the database field value where the value contains the data provided in the free text box. 
+``` 
+"filter": {
+        "type": "like"
+      }
+```
+* In- allows you to get all distinct values from the database field, removing the need to hard-code them in the configuration. You can also specify to use a dropdown here rather than checkboxes.
+``` 
+"filter": {
+        "type": "in",
+        "distinct": true,
+        "dropdown": true
+      }
+```
+* Datetime- allows you to filter using a calendar which includes both the date calendar and date time.
+``` 
+"filter": {
+        "type": "datetime"
+      }
+```
+
+### ObjectAssignFromField
+* This allows you to use a query to build a json_object that can then be passed into an object in the infoj.
+* This is particularly useful if you wish to define the title using values that may change (ie you wish to display the year from a year field that can be updated). 
+* Here, you first create an infoj object to define the title, and set it to display-none (so the user cannot see). This infoj object will have a fieldfx to create the json object.
+* Then, you create a second infoj object for the field value (perhaps a count for a year), and assign the objectAssignFromField to this.
+* This will then assign your title object to the infoj object.
+* If you wish to use the field from this within a filter you will need to provide a label for the filter within the filter block. 
+```js 
+   {
+      "field": "pass_yr_minus_1_title",
+      "fieldfx": "json_build_object('title',  concat(('April ',(current_year - 2)))",
+      "type": "json",
+      "class": "display-none"
+    },
+    {
+      "field": "pass_yr_minus_1",
+      "objectAssignFromField": "pass_yr_minus_1_title",
+      "type": "integer",
+      "inline": true,
+      "filter": {
+        "title": "Passengers (past year)",
+        "type": "numeric"
+      }
+    },
