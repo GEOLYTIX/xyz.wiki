@@ -222,7 +222,7 @@ There are a range of customisation options you can provide, however the minimum 
    }
 ```
 
-#### Type
+### Type
 * ``` type: key```  This will add the layer name as a label to the location when you click on a geometry. 
 * ``` type: pin,``` This will create a labelled and coloured pin (A,B,C etc) when you click on a geometry. 
 Within an infoj object of ```type: pin``` you must provide a fieldfx of the X and Y coordinates of the geometry. 
@@ -240,22 +240,22 @@ Within an infoj object of ```type: pin``` you must provide a fieldfx of the X an
 You can display infoj fields as inline using ```"inline": true```, which means they will display in a 2x1 grid on the row in the infoj, with the title and field information on the same row. 
 If you do not provide ```inline: true``` it will be set to ```false``` (default) which means they will display underneath the infoj field title. 
 
-#### Fieldfx
+### Fieldfx
 * Fieldfx allows you to alter the value displayed in the infoj. 
 * This is particularly useful if you wish to apply formatting to a number, convert values or change the field ``` js "ROUND(numeric_value,2)" ```
 * This can be provided as an SQL query, but must all be provided on a single line.
 * If you wish to provide an SQL query, you must ensure the ```WHERE``` clause includes ```WHERE id= $1```.
 * ``` SELECT ROUND(numeric_value2,2) FROM table_2 LEFT JOIN table_1 ON t1.id = t2.id WHERE id=$1```
 
-#### Suffix
+### Suffix
 Suffix allows you to add a suffix to the end of the field value in the infoj. This is useful if you are displaying percentages.
 ```"suffix": "%" ```
 
-#### Prefix
+### Prefix
 Prefix allows you to add a prefix to the start of the field value in the infoj. This is useful if you are displaying currencies.
 ```"prefix": "£" ```
 
-#### Groups
+### Groups
 You can put infoj objects into a group to help break up the information. 
 * You must provide a group name to do this, which will be displayed above the first infoj object with that group associated to it.
 * On one of the infoj objects with that group, you can provide ```expanded: true```, which will set the group to be expanded automatically, so you can see each entry. Otherwise by default it will be collapsed.
@@ -264,13 +264,13 @@ group: 'Group Name'
 // expanded: true
 ```
 
-#### Hiding Fields
+### Hiding Fields
 You may wish to hide fields from display to the user, perhaps they are used just in a report or they are used in a thematic.
 * ```skipEntry: true``` will skip this entry from being generated in the infoj completely.
 * ```class:"display-none``` will hide the field from the users view using CSS, but in contrast to ```skipEntry``` this field is generated, and just not displayed.
 
 
-#### Skip Null Values
+### Skip Null Values
 ```"skipNullValue": true``` will skip the display of an infoj field in which the field value is ```null``` or ```NaN``` or is empty.
 The default is ```skipNullValue": false``` meaning these fields with ```null``` or ```NaN``` or empty fields will still be displayed.
 
