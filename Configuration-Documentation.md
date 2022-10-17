@@ -5,7 +5,7 @@ All MAPP instances are required to have a workspace.json file, think of this as 
 Please DO NOT use spaces in the locale names (use underscores instead). 
 The workspace file in its simplest form will look like this (assuming you wish to provide two locales): 
 
-```js 
+```json
 {
 "locales": { 
     "locale_one": {}, 
@@ -22,17 +22,17 @@ A locale is what we call a separate dropdown in the left-hand panel of the mapp 
 
 ### Locale Naming
 Locales can be named using: 
-``` js 
-"name": 'Locale Name'
+``` json
+"name": "Locale Name"
 ```
 Here is where you provide a locale name that is used for display on the dropdown, and can have spaces in the string.
 
 ### Locale Roles
 Each locale can have roles associated with it to control access to the locale as a whole. 
 You can also control access to layers within a workspace, see here if you wish to do that. 
-``` js 
-“roles”: {
-	“role_name”: null
+``` json
+"roles": {
+	"role_name": null
 }
 ```
 ### Gazetteer 
@@ -40,13 +40,13 @@ The Gazetteer is the location in which you search (the magnifying glass on the l
 
 #### Google Gazetteer 
 We can provide Google Search using: 
-``` js
-“gazetteer”: {
-“Provider”: “GOOGLE”,
-“country”: ”GB”,
-“placeholder”: ”e.g. London”,
-“label”: true,
-“streetview”: true
+``` json
+"gazetteer": {
+"Provider": "GOOGLE",
+"country": "GB",
+"placeholder": "e.g. London",
+"label": true,
+"streetview": true
 }
 ```
 * Country should refer to the Google two-letter country code
@@ -56,12 +56,12 @@ We can provide Google Search using:
 
 #### Client Data Gazetteer 
 You can also provide a datasets array to the gazetteer object which will allow you to select fields that the user can search on from configurable layers within the instance. 
-``` js 
-“Datasets”: [
+``` json 
+"Datasets": [
 {
-	“layer”: 'layer_name',
-	“table”: 'schema.table_name',
-	“label”: 'id'
+	"layer": "layer_name",
+	"table": "schema.table_name",
+	"label": "id"
 }
 ]
 ```
@@ -72,43 +72,43 @@ You can also provide a datasets array to the gazetteer object which will allow y
 ### Geographic Extent 
 ``` "extent"``` is used to provide the limits to the map window (so a user cannot pan beyond this extent).
 
-``` js
-“extent”: {
-	“north”: number,
-	“east”:” number,
-	“south”: number,
-	“west: number
+``` json
+"extent": {
+	"north": 91,
+	"east": 91,
+	"south": 91,
+	"west": 91
 }
 ```
 
 ``` view``` is used to provide the centre of the map view.
-```js 
-“View”:{
-	“lat”:number,
-	“lng”:number
+```json 
+"view": {
+	"lat": 91,
+	"lng": 91
 }
 
 ```
 
 ``` "MinZoom" ``` is used to provide the minimum zoom a user can zoom to. 
-``` js 
-“minZoom”: 5
+``` json 
+"minZoom": 5
 ```
 ``` "MaxZoom" ``` is used to provide the maximum zoom a user can zoom to. 
-``` js
-“maxZoom”: 18
+``` json
+"maxZoom": 18
 ```
 
 ### Map Controls
-* ``` “Locator”: true ``` will add the locator icon to the mapp control panel.
-* ```  “hide_layers”: true ``` adds the hide layer plugin to the mapp control panel.
+* ```"Locator": true ``` will add the locator icon to the mapp control panel.
+* ```"hide_layers": true ``` adds the hide layer plugin to the mapp control panel.
 * ```measure_distance``` allows the user to draw two points on the map window and return distance and time metrics between them from various providers.
 
 ### Measure Distance 
 You can provide a range of configuration options for the Measure Distance. 
 * In the ```tooltip```, you can alter the ```metrics```, ```units```, ```decimals```, ```suffix```.
 * In the ```routes``` array, you can alter the ```provider```,```transportMode```, ```units```, ```convertTo```, ```decimals```, ```prefix```, ```suffix```, ```duration``` and ```style```.
-``` js
+``` json
   "measure_distance": {
         "tooltip": {
           "metric": "length",
@@ -142,7 +142,7 @@ The ```plugins``` array is used to provide an array of core or custom plugins to
 ## Templates
 We must provide a templates array within the workspace.json file which contains the file paths and database connection (dbs) we require for every layer used within the mapp instance. The ```dbs``` name comes from the dbs_connection name with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
 
-``` js
+``` json
 "templates": {
     "template_one": {
       "src": "${TEMPLATES}/folder/file/layer.json",
@@ -153,7 +153,7 @@ We must provide a templates array within the workspace.json file which contains 
 ## Workspace Layers 
 Within each locale in the ```workspace.json``` file we must call each template that we wish to display to the user within that locale. 
 
-```js 
+```js
   "layers": {
         "osm": {
           "template":"template_one",
@@ -213,7 +213,7 @@ The infoj is the term used to describe the information we provide in the left-ha
 The infoj should be set up with all fields and a title given to each infoj object. 
 There are a range of customisation options you can provide, however the minimum is a title and the field from the table.
 
-```js 
+```json 
   {
         "field": "id",
         "title": "ID"
@@ -275,31 +275,31 @@ The default is ```skipNullValue": false``` meaning these fields with ```null``` 
 ### Filters
 If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - make sure to apply an index to that field on the table on the database.
 * Numeric - creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values.
-``` 
+``` json
 "filter": {
         "type": "numeric"
       }
 ```
 * Integer- creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values.Only works if the field to be filtered on is of ```type: integer```
-``` 
+``` json 
 "filter": {
         "type": "integer"
       }
 ```
 * Match- creates a free text box that will filter on exactly what is provided in the text box with the database field value.
-``` 
+``` json  
 "filter": {
         "type": "match"
       }
 ```
 * Like- creates a free text box that will filter the database field value where the value contains the data provided in the free text box. 
-``` 
+``` json  
 "filter": {
         "type": "like"
       }
 ```
 * In- allows you to get all distinct values from the database field, removing the need to hard-code them in the configuration. You can also specify to use a dropdown here rather than checkboxes.
-``` 
+``` json  
 "filter": {
         "type": "in",
         "distinct": true,
@@ -307,7 +307,7 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
       }
 ```
 * Datetime- allows you to filter using a calendar which includes both the date calendar and date time.
-``` 
+``` json  
 "filter": {
         "type": "datetime"
       }
@@ -320,7 +320,7 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
 * Then, you create a second infoj object for the field value (perhaps a count for a year), and assign the objectAssignFromField to this.
 * This will then assign your title object to the infoj object.
 * If you wish to use the field from this within a filter you will need to provide a label for the filter within the filter block. 
-```js 
+``` json 
    {
       "field": "pass_yr_minus_1_title",
       "fieldfx": "json_build_object('title',  concat(('April ',(current_year - 2)))",
