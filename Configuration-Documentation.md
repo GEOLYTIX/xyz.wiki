@@ -105,6 +105,11 @@ You can also provide a datasets array to the gazetteer object which will allow y
 * ``` “Locator”: true ``` will add the locator icon to the mapp control panel.
 * ```  “hide_layers”: true ``` adds the hide layer plugin to the mapp control panel.
 * ```measure_distance``` allows the user to draw two points on the map window and return distance and time metrics between them from various providers.
+
+### Measure Distance 
+You can provide a range of configuration options for the Measure Distance. 
+* In the ```tooltip```, you can alter the ```metrics```, ```units```, ```decimals```, ```suffix```.
+* In the ```routes``` array, you can alter the ```provider```,```transportMode```, ```units```, ```convertTo```, ```decimals```, ```prefix```, ```suffix```, ```duration``` and ```style```.
 ``` js
   "measure_distance": {
         "tooltip": {
@@ -129,10 +134,6 @@ You can also provide a datasets array to the gazetteer object which will allow y
         ]
       }
 ```
-### Measure Distance Configuration
-You can provide a range of configuration options for the Measure Distance tooltip. 
-* In the ```tooltip```, you can alter the ```metrics```, ```units```, ```decimals```, ```suffix```.
-* In the ```routes``` array, you can alter the ```provider```,```transportMode```, ```units```, ```convertTo```, ```decimals```, ```prefix```, ```suffix```, ```duration``` and ```style```.
  
 ## Plugins
 The ```plugins``` array is used to provide an array of core or custom plugins to the locale. 
@@ -151,3 +152,25 @@ We must provide a templates array within the workspace.json file which contains 
     },
 ```
 
+## Workspace Layers 
+Within each locale in the ```workspace.json``` file we must call each template that we wish to display to the user within that locale. 
+
+```js 
+  "layers": {
+        "osm": {
+          "template":"template_one",
+          //"name": "Template One",
+          //"group": "Maps",
+          //"display": true,
+          // hidden: true
+        }
+}
+```
+
+* ```template``` refers to the template inside the ```templates``` object you wish to call
+* ```name``` (optional) allows you to set the name to display on the map left hand panel (This can be provided within the layer.json file itself too)
+* ```group``` (optional) allows you to set the group you wish to put this layer within.
+* ```display``` (optional) allow you to set the layer to be displayed automatically. The default is ```false```
+* ```hidden``` (optional) allows you to hide the layer from the left hand panel (This can be useful if you want to display specific information in a report but not to the end user).
+
+# Layer Configuration
