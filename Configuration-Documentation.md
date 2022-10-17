@@ -236,8 +236,8 @@ Within an infoj object of ```type: pin``` you must provide a fieldfx of the X an
 * ```type: images``` This will allow you to display images in the infoj.
 * ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. Within an infoj object of ```type: geometry``` you must provide a fieldfx of the geometry. ```fieldfx: ST_asGeoJSON(geom_4326)```
 
-#### Inline
-You can display infoj fields as inline using ```"inline": true```, which means they will display in a 2x1 grid on the row in the infoj, with the title and field information on the same row. 
+### Inline
+You can display infoj fields as inline using ```inline: true```, which means they will display in a 2x1 grid on the row in the infoj, with the title and field information on the same row. 
 If you do not provide ```inline: true``` it will be set to ```false``` (default) which means they will display underneath the infoj field title. 
 
 ### Fieldfx
