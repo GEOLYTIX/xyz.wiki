@@ -344,7 +344,7 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
 ## Style
 The style object allows us to provide thematics, geometry styling and labelling to the map geometry.
 
-## Default 
+### Default 
 A default styling can be provided which will be used if a geometry does not meet the criteria for any thematic.
 ``` json
  "default": {
@@ -355,7 +355,7 @@ A default styling can be provided which will be used if a geometry does not meet
         }
 ```
 
-## Highlight
+### Highlight
 A highlight styling can be provided which is used when you hover over a geometry. This is useful to let the client know which geometry they are selecting. 
 
 For polygons we recommend using a ```fillColor``` and ```strokeWidth```
