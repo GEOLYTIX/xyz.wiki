@@ -681,7 +681,7 @@ Categorized themes are used for categoric data, often this will be a list of dis
 ```
 Here we provide: 
 * ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
-* ```'field': 'field_name'``` which is the field we wish to theme on.
+* ```field: 'field_name'``` which is the field we wish to theme on.
 * ```cat``` which is an object of distinct categoric themes. 
 * Within ```cat``` we provide distinct categoric themes, and a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth``` and a ```label```. 
 
