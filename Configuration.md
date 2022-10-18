@@ -255,11 +255,11 @@ If you do not provide ```inline: true``` it will be set to ```false``` (default)
 
 ### Suffix
 Suffix allows you to add a suffix to the end of the field value in the infoj. This is useful if you are displaying percentages.
-```"suffix": "%" ```
+```suffix: '%' ```
 
 ### Prefix
 Prefix allows you to add a prefix to the start of the field value in the infoj. This is useful if you are displaying currencies.
-```"prefix": "£" ```
+```prefix: '£' ```
 
 ### Groups
 You can put infoj objects into a group to help break up the information. 
@@ -641,21 +641,21 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
             "maxZoom": 15
         },
 ```
-* ```"field": "field_name"``` will provide a single field as the label.
-* ```"template": "template_name"``` will allow you to provide a custom query that can display multiple fields or change the display. 
-* ```"Display": true``` will set them to display automatically. 
-* ```"minZoom"``` will provide the minimum zoom of the map required to display labels.
-* ```"maxZoom"``` will provide the maximum zoom of the map required to display labels.
-* ```"Declutter": true``` will declutter the labels.
-* ```"strokeColor": "#HEX"``` will provide the label colour.
-* ```"strokeWidth"``` will provide the stroke width around the label.
+* ```field: 'field_name'``` will provide a single field as the label.
+* ```template: 'template_name'``` will allow you to provide a custom query that can display multiple fields or change the display. 
+* ```display: true``` will set them to display automatically. 
+* ```minZoom``` will provide the minimum zoom of the map required to display labels.
+* ```maxZoom``` will provide the maximum zoom of the map required to display labels.
+* ```declutter: true``` will declutter the labels.
+* ```strokeColor``` will provide the label colour.
+* ```strokeWidth``` will provide the stroke width around the label.
 
 ### Themes
 The themes object allows us to provide a list of thematics to style on. 
 There are three theme types available for use: 
-* ```"type": "categorized"``` - For categoric (text) breaks in the data
-* ```"type": "graduated"``` - For graduated (numeric) breaks in the data
-* ```"type": "distributed"``` - For styling neighbouring geometries in different colours. 
+* ```type: categorized``` - For categoric (text) breaks in the data
+* ```type: graduated``` - For graduated (numeric) breaks in the data
+* ```type: distributed``` - For styling neighbouring geometries in different colours. 
 
 #### Categorized Themes
 Categorized themes are used for categoric data, often this will be a list of distinct text values from a field on the database. 
@@ -680,8 +680,8 @@ Categorized themes are used for categoric data, often this will be a list of dis
         }
 ```
 Here we provide: 
-* ```"Theme Name"``` which is what will be displayed to the user in the thematic dropdown on MAPP.
-* ```"field":"field_name"``` which is the field we wish to theme on.
+* ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
+* ```'field': 'field_name'``` which is the field we wish to theme on.
 * ```cat``` which is an object of distinct categoric themes. 
 * Within ```cat``` we provide distinct categoric themes, and a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth``` and a ```label```. 
 
@@ -717,7 +717,7 @@ Graduated themes are used for numeric data, where we provide the numeric breaks 
 ```
 Here we provide: 
 * ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
-* ```"field":"field_name"``` which is the field we wish to theme on.
+* ```field:'field_name'``` which is the field we wish to theme on.
 * ```cat_arr``` which is an array of ```value```, ```label``` and a ```style``` for each break.
 * Within ```cat_arr``` we provide values for breaks, and a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth``` and a ```label```. 
 
@@ -747,6 +747,6 @@ A distributed theme allows us to ensure that neighbouring geometries are display
 ```
 Here we provide: 
 * ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
-* ```"field":"field_name"``` which is the field we wish to theme on (this doesn't actually do anything here as it uses the geometries instead of a field).
+* ```field:'field_name'``` which is the field we wish to theme on (this doesn't actually do anything here as it uses the geometries instead of a field).
 * ```cat_arr``` which is an array of ```style``` for each geometry.
 * Within ```cat_arr``` we provide a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth```. 
