@@ -177,7 +177,7 @@ Within each locale in the ```workspace.json``` file we must call each template t
 Here we are referring to the configuration you apply within a ```layer.json``` file. 
 
 ## Initial Layer Configuration
-At the beginning of the ```layer.json``` file we provide a few values. 
+At the beginning of the ```layer.json``` file we provide a few values: 
 * ```name``` this is the name that will be displayed in the left-hand panel (this can also be provided in the layers array)
 * ```meta```(optional) this will add a description to the layer
 * ```format``` this can be either ```mvt``` (polygon) or ```cluster``` (point) data
