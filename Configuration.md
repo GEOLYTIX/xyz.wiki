@@ -352,8 +352,8 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
 Editing is possible on locations, so the user could for instance alter a field name, add a comment or move a geometry and this would be stored to the database.
 <br>We have two controls for editing available: 
 * If you set ```edit:true``` on fields in a ```layer.json``` file, then by default editing will be toggled on with no way to toggle it off.
-* Recommend adding ````toggleLocationViewEdits: true``` to the ```workspace.json``` file where you call the template, as this will add a spanner to the location entry that can be toggled for editing. 
-<br> This is particularly useful if any of your fields use formatting or fieldfx.
+* Recommend adding ```toggleLocationViewEdits: true``` to the ```workspace.json``` file where you call the template, as this will add a spanner to the location entry that can be toggled for editing. 
+<br> This is particularly useful if any of your fields use formatting or ```fieldfx```.
 
 ### Location Editing 
 Within the ```layer.json``` file adding an ```edit``` object at the top of the file will allow you to apply editing on the location. This means that you can allow users to delete geometries from the table itself and add new geometries. 
