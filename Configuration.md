@@ -497,12 +497,12 @@ Dependents allow us to set certain fields to be updated when another is edited.
     },
 ```
 
-### Layer Dataview
+## Layer Dataview
 A Layer Dataview (chart or table) is linked to a particular layer. Here the query used to create the dataview would likely select all rows from the table associated with the layer.
 
 These Layer Dataviews are created within the ```dataviews``` object in the ```layer.json``` file.
 
-#### Table Dataview
+### Table Dataview
 A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
 
 ```json 
@@ -538,8 +538,8 @@ Here we can provide:
 * ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
-#### Chart Dataview
-A Chart Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
+### Chart Dataview
+A Chart Dataview returns a table to the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
 
 ```json 
    "Dataview Name": {
