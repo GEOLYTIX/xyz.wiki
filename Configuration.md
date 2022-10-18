@@ -178,8 +178,8 @@ Here we are referring to the configuration you apply within a ```layer.json``` f
 
 ## Initial Layer Configuration
 At the beginning of the ```layer.json``` file we provide a few values. 
-* ```meta```(optional) this will add a description to the layer.
 * ```name``` this is the name that will be displayed in the left-hand panel (this can also be provided in the layers array)
+* ```meta```(optional) this will add a description to the layer
 * ```format``` this can be either ```mvt``` (polygon) or ```cluster``` (point) data
 * ```qID``` this is the unique identifier for the geometry, that will allow return of information in the left-hand panel just for that geometry
 * ```geom``` this is the geometry to display on the map. This can be set to ```geoms``` if you wish the geometry to change with the zoom level 
