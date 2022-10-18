@@ -472,7 +472,6 @@ If you wish to edit geometry, then we must specify this in the ```edit```` objec
       "display": true,
       "field": "geom_p_4326",
       "fieldfx": "ST_asGeoJSON(geom_p_4326)",
-      "dependents": ["pin"],
       "edit": {
         "geometry": true
       }
@@ -483,7 +482,8 @@ If you wish to edit geometry, then we must specify this in the ```edit```` objec
 ### Dependents
 Dependents allow us to set certain fields to be updated when another is edited. 
 <br>For instance, if the user can edit ```type: geometry``` we may wish to set the ```type: pin``` as a dependent, so that the pin is always shown in the correct location. 
-<br>Here you can provide an array of ```field``` values that you wish to re-load upon edit of the field in question.
+<br> We also set ```dependents``` on a field that is not editable by the user, but will be edited via a trigger on the database side.
+<br>Here you can provide an array of ```field``` values that you wish to reload upon changes to the field in question.
 ``` json 
    {
       "type": "geometry",
