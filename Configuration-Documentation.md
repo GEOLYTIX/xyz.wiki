@@ -23,7 +23,9 @@ A locale is what we call a separate dropdown in the left-hand panel of the mapp 
 ### Locale Naming
 Locales can be named using: 
 ``` json
-"name": "Locale Name"
+ "locale_one": {
+     "name": "Locale Name"
+}
 ```
 Here is where you provide a locale name that is used for display on the dropdown, and can have spaces in the string.
 
@@ -140,7 +142,7 @@ The ```plugins``` array is used to provide an array of core or custom plugins to
 
 
 ## Templates
-We must provide a templates array within the workspace.json file which contains the file paths and database connection (dbs) we require for every layer used within the mapp instance. The ```dbs``` name comes from the dbs_connection name with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
+We must provide a templates array within the workspace.json file which contains the file paths and database connection (dbs) we require for every layer used within the mapp instance. The ```dbs``` name comes from the ```dbs_connection_name```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
 
 ``` json
 "templates": {
@@ -240,7 +242,7 @@ If you do not provide ```inline: true``` it will be set to ```false``` (default)
 
 ### Fieldfx
 * Fieldfx allows you to alter the value displayed in the infoj. 
-* This is particularly useful if you wish to apply formatting to a number, convert values or change the field ``` js "ROUND(numeric_value,2)" ```
+* This is particularly useful if you wish to apply formatting to a number, convert values or change the field ``` "ROUND(numeric_value,2)" ```
 * This can be provided as an SQL query, but must all be provided on a single line.
 * If you wish to provide an SQL query, you must ensure the ```WHERE``` clause includes ```WHERE id= $1```.
 * ``` SELECT ROUND(numeric_value2,2) FROM table_2 LEFT JOIN table_1 ON t1.id = t2.id WHERE id=$1```
@@ -336,4 +338,80 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
         "title": "Passengers (past year)",
         "type": "numeric"
       }
-    },
+    }
+```
+
+## Style
+The style object allows us to provide thematics, geometry styling and labelling to the map geometry.
+
+## Default 
+A default styling can be provided which will be used if a geometry does not meet the criteria for any thematic.
+``` json
+ "default": {
+            "fillColor": "#d9d9d9",
+            "fillOpacity": 0.5,
+            "strokeWidth": 0.01,
+            "strokeColor":"#d9d9d9"
+        }
+```
+
+## Highlight
+A highlight styling can be provided which is used when you hover over a geometry. This is useful to let the client know which geometry they are selecting. 
+
+For polygons we recommend using a ```fillColor``` and ```strokeWidth```
+``` json  
+ "highlight": {
+            "fillColor": "#DBD56E",
+            "strokeColor": "#000",
+            "strokeWidth":1,
+            "fillOpacity": 0.7
+        }
+```
+
+For points we recommend using a ```scale```
+``` json  
+    "highlight": {
+            "scale": 1.3
+        }
+```
+
+### Cluster
+This is relevant only for ```cluster``` layers. You can provide a cluster style that is used when clustering points on the map.
+``` json
+  "cluster":
+        {
+            "fillColor": "#0090C1",
+            "clusterScale": 1
+        }
+```
+
+### Cluster Types
+There is a range of types we can provide to ```cluster``` layers, that will alter the shape displayed on the map.
+* ```type: target``` - This will draw a circle onto the map.
+* ```type: diamond``` - This will draw a diamond onto the map.
+* ```type: dot``` - This will draw a dot onto the map.
+
+
+### Labels
+You can provide a label for a geometry on a layer (which is accessed via ‘display label’ in the style pane).
+``` json 
+   "label": {
+            "field": "field_name",
+            "declutter": true,
+            "overflow": true,
+            "display": false,
+            "strokeColor": "#fff",
+            "strokeWidth": 3,
+            "minZoom": 9,
+            "maxZoom": 15
+        },
+```
+* ```"field": "field_name"``` will provide a single field as the label.
+* ```"template": "template_name"``` will allow you to provide a custom query that can display multiple fields or change the display.## 
+* ```"Display": true``` will set them to display automatically. 
+* ```"minZoom"``` will provide the minimum zoom of the map required to display labels.
+* ```"maxZoom"``` will provide the maximum zoom of the map required to display labels.
+* ```"Declutter": true``` will declutter the labels.
+* ```"strokeColor": "#HEX"``` will provide the label colour.
+* ```"strokeWidth"``` will provide the stroke width around the label.
+
