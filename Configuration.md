@@ -237,6 +237,8 @@ There are a range of customisation options you can provide, however the minimum 
 * ```type: textarea``` This will expand the output to ensure the whole data within that field is shown.
 * ```type: images``` This will allow you to display images in the infoj.
 * ```type: title``` This will allow you to generate a title within the infoj.
+* ```type: dataview``` This will allow you to output a chart or table to either the infoj or tabview. 
+<br> Please see the Dataviews section for more information.
 * ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. 
 <br>Within an infoj object of ```type: geometry``` you must provide a fieldfx of the geometry. ```fieldfx: ST_asGeoJSON(geom_4326)```
 
@@ -347,7 +349,77 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
 ```
 
 ## Editing
-FILL IN AFTER LUNCH! 
+Editing is possible on locations, so the user could for instance alter a field name, add a comment or move a geometry and this would be stored to the database.
+<br>We have two controls for editing available: 
+* If you set ```edit:true``` on fields in a ```layer.json``` file, then by default editing will be toggled on with no way to toggle it off.
+* Recommend adding ````toggleLocationViewEdits: true``` to the ```workspace.json``` file where you call the template, as this will add a spanner to the location entry that can be toggled for editing. 
+<br> This is particularly useful if any of your fields use formatting or fieldfx.
+
+### Location Editing 
+Within the ```layer.json``` file adding an ```edit``` object at the top of the file will allow you to apply editing on the location. This means that you can allow users to delete geometries from the table itself and add new geometries. 
+```json 
+"edit": {
+    "polygon": true,
+    "circle": true,
+    "circle_from_center": {
+      "units": "km",
+      "radius": 1
+    },
+    "delete": true
+  }
+```
+
+```polygon: true``` - This allows the user to draw a new polygon onto the layer and save it to the database. 
+``` circle: true``` - This allows the user to draw a new circle onto the layer and save it to the database. 
+```circle_from_center``` - This allows the user to draw a circle, setting the units and radius slider for input, and save it to the database. 
+
+### Location Info Editing 
+It is also possible to edit field values within a location, and save these to the database. 
+<br>To do this, within the ```infoj``` object for that particular field, we add ```edit:true```. 
+This will allow the user to edit, and when they finished if the press the cloud icon then changes will be stored into the database.
+
+``` json 
+  "infoj": [
+    {
+      "field": "field_name",
+      "title": "Field Name",
+      "inline": true,
+      "edit": true
+    }
+  ]
+```
+If you wish to edit geometry, then we must specify this in the ```edit```` object. 
+``` json 
+  "infoj": [
+     {
+      "type": "geometry",
+      "display": true,
+      "field": "geom_p_4326",
+      "fieldfx": "ST_asGeoJSON(geom_p_4326)",
+      "dependents": ["pin"],
+      "edit": {
+        "geometry": true
+      }
+    }
+  ]
+```
+
+### Dependents
+Dependents allow us to set certain fields to be updated when another is edited. 
+<br>For instance, if the user can edit ```type: geometry``` we may wish to set the ```type: pin``` as a dependent, so that the pin is always shown in the correct location. 
+<br>Here you can provide an array of ```field``` values that you wish to re-load upon edit of the field in question.
+``` json 
+   {
+      "type": "geometry",
+      "display": true,
+      "field": "geom_p_4326",
+      "fieldfx": "ST_asGeoJSON(geom_p_4326)",
+      "dependents": ["pin","field_1","field_2"],
+      "edit": {
+        "geometry": true
+      }
+    },
+```
 
 ## Dataviews 
 Dataviews are what we term any charts or table that is linked to either a location (think ```where id=id```) or a particular layer in the workspace.json. 
@@ -538,6 +610,8 @@ This is relevant only for ```cluster``` layers. You can provide a cluster style 
             "clusterScale": 1
         }
 ```
+### Fieldfx 
+Within the style object we can also provide a ```fieldfx``` which will allow us to select a different field, round a field or perhaps ensure that null values are set to 0 as ```fieldfx:"coalesce(field_name,0)"```
 
 ### Style Types
 There is a range of types we can provide to ```cluster``` layers, that will alter the shape displayed on the map.
@@ -576,8 +650,6 @@ There are three theme types available for use:
 * ```"type": "categorized"``` - For categoric (text) breaks in the data
 * ```"type": "graduated"``` - For graduated (numeric) breaks in the data
 * ```"type": "distributed"``` - For styling neighbouring geometries in different colours. 
-
-Within each theme we can also provide a ```fieldfx``` which will allow us to select a different field, round a field or perhaps ensure that null values are set to 0 as ```fieldfx:"coalesce(field_name,0)"```
 
 #### Categorized Themes
 Categorized themes are used for categoric data, often this will be a list of distinct text values from a field on the database. 
