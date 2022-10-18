@@ -21,6 +21,7 @@ Below is an example for [geolytix.dev/latest](https://geolytix.dev/latest).
  "SRC_CDN": "dev.geolytix.io",
  "PUBLIC": "postgres://[user]:[password]@[host]:[port]/[database]|[schema]",
  "USER_DOMAINS": "geolytix,gmail",
+ "PASSWORD_REGEXP": "(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])^.{12,}$",
  "SECRET": "Reason tatters, the forces tear loose from the axis",
  "TRANSPORT_HOST": "smtp-relay.gmail.com",
  "TRANSPORT_EMAIL": "address@mail.domain",
@@ -91,6 +92,10 @@ Directive for the XYZ instance [authentication strategy](https://github.com/GEOL
 ### USER_DOMAINS
 
 Comma seperated list of valid email domains for user registration.
+
+### PASSWORD_REGEXP
+
+Overwrites the default Regular Expression used to validate password complexity in the user/register endpoint. Defaults to `(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])^.{12,}$` if not specified.
 
 ### TRANSPORT
 
