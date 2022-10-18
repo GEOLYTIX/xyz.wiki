@@ -95,7 +95,7 @@ Comma seperated list of valid email domains for user registration.
 
 ### PASSWORD_REGEXP
 
-Overwrites the default Regular Expression used to validate password complexity in the user/register endpoint. Defaults to `(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])^.{12,}$` if not specified.
+Overwrites the default Regular Expression used to validate password complexity in the user/register endpoint. Defaults to `(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])^.{10,}$` if not specified.
 
 ### TRANSPORT
 
