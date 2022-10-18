@@ -461,7 +461,7 @@ Within the ```layer.json``` file adding an ```edit``` object at the top of the f
 ### Location Info Editing 
 It is also possible to edit field values within a location, and save these to the database. 
 <br>To do this, within the ```infoj``` object for that particular field, we add ```edit:true```. 
-This will allow the user to edit, and when they finished if the press the cloud icon then changes will be stored into the database.
+<br>This will allow the user to edit, and when they finished if the press the cloud icon then changes will be stored into the database.
 
 ``` json 
   "infoj": [
