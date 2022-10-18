@@ -1,7 +1,7 @@
 This Configuration Documentation section of the XYZ Documentation is designed to provide a workspace configuration-oriented documentation for those configuring MAPP V4 instances. It is provided as a one-stop shop for configuration understanding, it will not go into detail on how specific methods are called. If you wish to understand more from a technical standpoint please refer to the other documentation provided.
 
 # Workspace Set Up and Locales
-All MAPP instances are required to have a workspace.json file, think of this as the central location in which you define which layers to display to the user, any additional functionality they may need and controlling access to locales based on roles. 
+All MAPP instances are required to have a ```workspace.json``` file, think of this as the central location in which you define which layers to display to the user, any additional functionality they may need and controlling access to locales based on roles. 
 Please DO NOT use spaces in the locale names (use underscores instead). 
 The workspace file in its simplest form will look like this (assuming you wish to provide two locales): 
 
@@ -142,7 +142,7 @@ The ```plugins``` array is used to provide an array of core or custom plugins to
 
 
 ## Templates
-We must provide a templates array within the workspace.json file which contains the file paths and database connection we require for every layer used within the mapp instance. The ```dbs``` name comes from the ```DBS_connectionname```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
+We must provide a templates array within the ```workspace.json``` file which contains the file paths and database connection we require for every layer used within the mapp instance. The ```dbs``` name comes from the ```DBS_connectionname```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
 
 ``` json
 "templates": {
@@ -168,7 +168,7 @@ Within each locale in the ```workspace.json``` file we must call each template t
 ```
 
 * ```template``` refers to the template inside the ```templates``` object you wish to call
-* ```name``` (optional) allows you to set the name to display on the map left hand panel (This can be provided within the layer.json file itself too)
+* ```name``` (optional) allows you to set the name to display on the map left hand panel (This can be provided within the ```layer.json``` file itself too)
 * ```group``` (optional) allows you to set the group you wish to put this layer within.
 * ```display``` (optional) allow you to set the layer to be displayed automatically. The default is ```false```
 * ```hidden``` (optional) allows you to hide the layer from the left hand panel (This can be useful if you want to display specific information in a report but not to the end user).
@@ -321,109 +321,6 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
         "type": "datetime"
       }
 ```
-
-### ObjectAssignFromField
-* This allows you to use a query to build a json_object that can then be passed into an object in the infoj.
-* This is particularly useful if you wish to define the title using values that may change (ie you wish to display the year from a year field that can be updated). 
-* Here, you first create an infoj object to define the title, and set it to display-none (so the user cannot see). This infoj object will have a fieldfx to create the json object.
-* Then, you create a second infoj object for the field value (perhaps a count for a year), and assign the objectAssignFromField to this.
-* This will then assign your title object to the infoj object.
-* If you wish to use the field from this within a filter you will need to provide a label for the filter within the filter block. 
-``` json 
-   {
-      "field": "pass_yr_minus_1_title",
-      "fieldfx": "json_build_object('title',  concat(('April ',(current_year - 2)))",
-      "type": "json",
-      "class": "display-none"
-    },
-    {
-      "field": "pass_yr_minus_1",
-      "objectAssignFromField": "pass_yr_minus_1_title",
-      "type": "integer",
-      "inline": true,
-      "filter": {
-        "title": "Passengers (past year)",
-        "type": "numeric"
-      }
-    }
-```
-
-## Editing
-Editing is possible on locations, so the user could for instance alter a field name, add a comment or move a geometry and this would be stored to the database.
-<br>We have two controls for editing available: 
-* If you set ```edit:true``` on fields in a ```layer.json``` file, then by default editing will be toggled on with no way to toggle it off.
-* Recommend adding ```toggleLocationViewEdits: true``` to the ```workspace.json``` file where you call the template, as this will add a spanner to the location entry that can be toggled for editing. 
-<br> This is particularly useful if any of your fields use formatting or ```fieldfx```.
-
-### Location Editing 
-Within the ```layer.json``` file adding an ```edit``` object at the top of the file will allow you to apply editing on the location. This means that you can allow users to delete geometries from the table itself and add new geometries. 
-```json 
-"edit": {
-    "polygon": true,
-    "circle": true,
-    "circle_from_center": {
-      "units": "km",
-      "radius": 1
-    },
-    "delete": true
-  }
-```
-
-```polygon: true``` - This allows the user to draw a new polygon onto the layer and save it to the database. 
-``` circle: true``` - This allows the user to draw a new circle onto the layer and save it to the database. 
-```circle_from_center``` - This allows the user to draw a circle, setting the units and radius slider for input, and save it to the database. 
-
-### Location Info Editing 
-It is also possible to edit field values within a location, and save these to the database. 
-<br>To do this, within the ```infoj``` object for that particular field, we add ```edit:true```. 
-This will allow the user to edit, and when they finished if the press the cloud icon then changes will be stored into the database.
-
-``` json 
-  "infoj": [
-    {
-      "field": "field_name",
-      "title": "Field Name",
-      "inline": true,
-      "edit": true
-    }
-  ]
-```
-If you wish to edit geometry, then we must specify this in the ```edit```` object. 
-``` json 
-  "infoj": [
-     {
-      "type": "geometry",
-      "display": true,
-      "field": "geom_p_4326",
-      "fieldfx": "ST_asGeoJSON(geom_p_4326)",
-      "dependents": ["pin"],
-      "edit": {
-        "geometry": true
-      }
-    }
-  ]
-```
-
-### Dependents
-Dependents allow us to set certain fields to be updated when another is edited. 
-<br>For instance, if the user can edit ```type: geometry``` we may wish to set the ```type: pin``` as a dependent, so that the pin is always shown in the correct location. 
-<br>Here you can provide an array of ```field``` values that you wish to re-load upon edit of the field in question.
-``` json 
-   {
-      "type": "geometry",
-      "display": true,
-      "field": "geom_p_4326",
-      "fieldfx": "ST_asGeoJSON(geom_p_4326)",
-      "dependents": ["pin","field_1","field_2"],
-      "edit": {
-        "geometry": true
-      }
-    },
-```
-
-## Dataviews 
-Dataviews are what we term any charts or table that is linked to either a location (think ```where id=id```) or a particular layer in the workspace.json. 
-
 ### Location Dataview
 A location Dataview is linked to a particular geometry location. Here the query used to create the dataview would have a ```WHERE``` clause, such as ```WHERE id=%{id}```. Which means we take the ```id``` of the location that has been clicked.
 
@@ -500,10 +397,110 @@ Here we can provide:
 * ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
-### Layer Dataview
-A Layer Dataview is linked to a particular layer. Here the query used to create the dataview would likely select all rows from the table associated with the layer.
+### ObjectAssignFromField
+* This allows you to use a query to build a json_object that can then be passed into an object in the infoj.
+* This is particularly useful if you wish to define the title using values that may change (ie you wish to display the year from a year field that can be updated). 
+* Here, you first create an infoj object to define the title, and set it to display-none (so the user cannot see). This infoj object will have a fieldfx to create the json object.
+* Then, you create a second infoj object for the field value (perhaps a count for a year), and assign the objectAssignFromField to this.
+* This will then assign your title object to the infoj object.
+* If you wish to use the field from this within a filter you will need to provide a label for the filter within the filter block. 
+``` json 
+   {
+      "field": "pass_yr_minus_1_title",
+      "fieldfx": "json_build_object('title',  concat(('April ',(current_year - 2)))",
+      "type": "json",
+      "class": "display-none"
+    },
+    {
+      "field": "pass_yr_minus_1",
+      "objectAssignFromField": "pass_yr_minus_1_title",
+      "type": "integer",
+      "inline": true,
+      "filter": {
+        "title": "Passengers (past year)",
+        "type": "numeric"
+      }
+    }
+```
 
-These Layer Dataviews are created within the ```dataviews``` object in the layer.json file.
+## Editing
+Editing is possible on locations, so the user could for instance alter a field name, add a comment or move a geometry and this would be stored to the database.
+<br>We have two controls for editing available: 
+* If you set ```edit:true``` on fields in a ```layer.json``` file, then by default editing will be toggled on with no way to toggle it off.
+* Adding ```toggleLocationViewEdits: true``` to the ```workspace.json``` file where you call the template will add a spanner to the location entry that can be toggled for editing. 
+<br> This is particularly useful if any of your fields use formatting or ```fieldfx```.
+
+### Location Editing 
+Within the ```layer.json``` file adding an ```edit``` object at the top of the file will allow you to apply editing on the location. 
+<br>This means that you can allow users to delete geometries from the table itself and add new geometries. 
+```json 
+"edit": {
+    "polygon": true,
+    "circle": true,
+    "circle_from_center": {
+      "units": "km",
+      "radius": 1
+    },
+    "delete": true
+  }
+```
+
+* ```polygon: true``` - This allows the user to draw a new polygon onto the layer and save it to the database. 
+* ``` circle: true``` - This allows the user to draw a new circle onto the layer and save it to the database. 
+* ```circle_from_center``` - This allows the user to draw a circle, setting the units and radius slider for input, and save it to the database. 
+
+### Location Info Editing 
+It is also possible to edit field values within a location, and save these to the database. 
+<br>To do this, within the ```infoj``` object for that particular field, we add ```edit:true```. 
+This will allow the user to edit, and when they finished if the press the cloud icon then changes will be stored into the database.
+
+``` json 
+  "infoj": [
+    {
+      "field": "field_name",
+      "title": "Field Name",
+      "inline": true,
+      "edit": true
+    }
+  ]
+```
+If you wish to edit geometry, then we must specify this in the ```edit```` object. 
+``` json 
+  "infoj": [
+     {
+      "type": "geometry",
+      "display": true,
+      "field": "geom_p_4326",
+      "fieldfx": "ST_asGeoJSON(geom_p_4326)",
+      "dependents": ["pin"],
+      "edit": {
+        "geometry": true
+      }
+    }
+  ]
+```
+
+### Dependents
+Dependents allow us to set certain fields to be updated when another is edited. 
+<br>For instance, if the user can edit ```type: geometry``` we may wish to set the ```type: pin``` as a dependent, so that the pin is always shown in the correct location. 
+<br>Here you can provide an array of ```field``` values that you wish to re-load upon edit of the field in question.
+``` json 
+   {
+      "type": "geometry",
+      "display": true,
+      "field": "geom_p_4326",
+      "fieldfx": "ST_asGeoJSON(geom_p_4326)",
+      "dependents": ["pin","field_1","field_2"],
+      "edit": {
+        "geometry": true
+      }
+    },
+```
+
+### Layer Dataview
+A Layer Dataview (chart or table) is linked to a particular layer. Here the query used to create the dataview would likely select all rows from the table associated with the layer.
+
+These Layer Dataviews are created within the ```dataviews``` object in the ```layer.json``` file.
 
 #### Table Dataview
 A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
