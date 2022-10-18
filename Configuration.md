@@ -1,0 +1,761 @@
+The Configuration section of the XYZ Documentation is designed to provide a workspace configuration-oriented documentation for those configuring MAPP V4 instances. It is provided as a one-stop shop for configuration understanding, it will not go into detail on how specific methods are called. If you wish to understand more from a technical standpoint please refer to the other documentation provided.
+
+# Workspace Set Up and Locales
+All MAPP instances are required to have a ```workspace.json``` file, think of this as the central location in which you define which layers to display to the user, any additional functionality they may need and controlling access to locales based on roles. 
+Please DO NOT use spaces in the locale names (use underscores instead). 
+The workspace file in its simplest form will look like this (assuming you wish to provide two locales): 
+
+```json
+{
+"locales": { 
+    "locale_one": {}, 
+    "locale_two": {} 
+}
+}
+```
+
+# Locales
+
+A locale is what we call a separate dropdown in the left-hand panel of the mapp view that allows you to swap to a different geographic extent or layer configuration - and can be controlled by roles. 
+
+## Locale Set Up
+
+### Locale Naming
+Locales can be named using: 
+``` json
+ "locale_one": {
+     "name": "Locale Name"
+}
+```
+Here is where you provide a locale name that is used for display on the dropdown, and can have spaces in the string.
+
+### Locale Roles
+Each locale can have roles associated with it to control access to the locale as a whole. 
+You can also control access to specific layers within a locale. 
+``` json
+"roles": {
+	"role_name": null
+}
+```
+### Gazetteer 
+The Gazetteer is the location in which you search (the magnifying glass on the left-hand panel).
+
+#### Google Gazetteer 
+We can provide Google Search using: 
+``` json
+"gazetteer": {
+"Provider": "GOOGLE",
+"country": "GB",
+"placeholder": "e.g. London",
+"label": true,
+"streetview": true
+}
+```
+* Country should refer to the Google two-letter country code
+* Placeholder should be set to "e.g. CAPITAL CITY" (Unless instructed otherwise)
+* Label should be set to true (this ensures when you search google appears as the tag, so you know where the search response is from)
+* Streetview: true will provide the streetview window in the location panel when you click the searched location.
+
+#### Client Data Gazetteer 
+You can also provide a datasets array to the gazetteer object which will allow you to select fields that the user can search on from configurable layers within the instance. 
+``` json 
+"Datasets": [
+{
+	"layer": "layer_name",
+	"table": "schema.table_name",
+	"label": "id"
+}
+]
+```
+* ```layer``` is the layer name used within the locale
+* ```table``` is the table you wish to search within (this is necessary as a layer can have multiple tables associated with it)
+* ```label``` is the field to search on.
+
+### Geographic Extent 
+```extent``` is used to provide the limits to the map window (so a user cannot pan beyond this extent).
+
+``` json
+"extent": {
+	"north": 91,
+	"east": 91,
+	"south": 91,
+	"west": 91
+}
+```
+
+```view``` is used to provide the centre of the map view.
+```json 
+"view": {
+	"lat": 91,
+	"lng": 91
+}
+
+```
+
+```MinZoom``` is used to provide the minimum zoom a user can zoom to. 
+``` json 
+"minZoom": 5
+```
+```MaxZoom``` is used to provide the maximum zoom a user can zoom to. 
+``` json
+"maxZoom": 18
+```
+
+### Map Controls
+* ```Locator: true``` will add the locator icon to the MAPP control panel.
+* ```hide_layers: true ``` adds the hide layer plugin to the MAPP control panel.
+* ```measure_distance``` allows the user to draw two points on the map window and return distance and time metrics between them from various providers.
+
+### Measure Distance 
+You can provide a range of configuration options for the Measure Distance. 
+* In the ```tooltip```, you can alter the ```metrics```, ```units```, ```decimals```, ```suffix```.
+* In the ```routes``` array, you can alter the ```provider```,```transportMode```, ```units```, ```convertTo```, ```decimals```, ```prefix```, ```suffix```, ```duration``` and ```style```.
+``` json
+  "measure_distance": {
+        "tooltip": {
+          "metric": "length",
+          "units": "meter",
+          "decimals": 0,
+          "suffix": " mt"
+        },
+        "routes": [
+          {
+            "provider": "here",
+            "units": "meter",
+            "convertTo": "km",
+            "decimals": 1,
+            "suffix": " km",
+            "prefix": "Driving ",
+            "duration": "minutes",
+            "style": {
+              "color": "#ff3d00"
+            }
+          }
+        ]
+      }
+```
+ 
+## Plugins
+The ```plugins``` array is used to provide an array of core or custom plugins to the locale. 
+* Core plugins are provided using ``` “${DIR}/js/plugins/plugin_name.js” ```
+* Custom plugins are provided using ``` “${PLUGINS}/folder/plugins_folder/plugin_name.js” ```
+
+
+## Templates
+We must provide a templates array within the ```workspace.json``` file which contains the file paths and database connection we require for every layer used within the mapp instance. The ```dbs``` name comes from the ```DBS_connectionname```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
+
+``` json
+"templates": {
+    "template_one": {
+      "src": "${TEMPLATES}/folder/file/layer.json",
+      "dbs": "NAME"
+    },
+```
+
+## Workspace Layers 
+Within each locale in the ```workspace.json``` file we must call each template that we wish to display to the user within that locale. 
+
+```js
+  "layers": {
+        "osm": {
+          "template":"template_one",
+          //"name": "Template One",
+          //"group": "Maps",
+          //"display": true,
+          // hidden: true,
+          // roles: {
+            //super: null
+            // lite role cannot see this layer
+          //},
+          //"toggleLocationViewEdits": true,
+        }
+}
+```
+
+* ```template``` refers to the template inside the ```templates``` object you wish to call
+* ```name``` (optional) allows you to set the name to display on the map left hand panel (This can be provided within the ```layer.json``` file itself too)
+* ```group``` (optional) allows you to set the group you wish to put this layer within.
+* ```display``` (optional) allow you to set the layer to be displayed automatically. The default is ```false```
+* ```hidden``` (optional) allows you to hide the layer from the left hand panel (This can be useful if you want to display specific information in a report but not to the end user).
+* ```roles``` (optional) allows you to specify the roles (from the user table) that are able to see this layer.
+* ```toggleLocationViewEdits``` (optional) allows you to specify that editing can be toggled on and off for a location within that layer using the spanner icon.
+
+# Layer Configuration
+Here we are referring to the configuration you apply within a ```layer.json``` file. 
+
+## Initial Layer Configuration
+At the beginning of the ```layer.json``` file we provide a few values: 
+* ```name``` this is the name that will be displayed in the left-hand panel (this can also be provided in the layers array)
+* ```meta```(optional) this will add a description to the layer
+* ```format``` this can be either ```mvt``` (polygon) or ```cluster``` (point) data
+* ```qID``` this is the unique identifier for the geometry, that will allow return of information in the left-hand panel just for that geometry
+* ```geom``` this is the geometry to display on the map. This can be set to ```geoms``` if you wish the geometry to change with the zoom level 
+* ```srid``` this is the projected coordination system of the layer. This is most probably ```4326``` or ```3857```
+* ```mvt_cache``` for ```mvt``` layers only. This can be provided to cache the geometries on the map into a table. 
+<br>This will help speed up the loading of a layer with lots of polygons to display
+* ```table``` this is the table on the database to get the information from. This can be set to ```tables``` if you wish the table to change with the zoom level.
+
+```js 
+    "name": "Layer Name",
+    "format": "mvt", // or "format": "cluster"
+    "qID": "id",
+    "geom": "geom_3857",
+    "srid": "3857",
+    "table": "schema.table_name",
+    //"mvt_cache": "schema.table_name__mvts",
+    /* "geoms":
+    {
+        "10": null,
+        "11": "geom_3857_25m",
+        "12": "geom_3857"
+    } */       
+    //"mvt_cache": "xyz.x_mvts_uk_oa_acorn",
+   /* "tables":
+    {
+        "10": null,
+        "11": "schema.table_name"
+    } */ 
+```
+
+## Infoj
+The infoj is the term used to describe the information we provide in the left-hand panel of the map window when you click on a geometry. This is an array of objects that make up what the user wishes to see. 
+
+### Basic Set Up
+The infoj should be set up with all fields and a title given to each infoj object. 
+There are a range of customisation options you can provide, however the minimum is a title and the field from the table.
+
+```json 
+  {
+        "field": "id",
+        "title": "ID"
+   }
+```
+
+### Type
+* ```type: key```  This will add the layer name as a label to the location when you click on a geometry. 
+* ```type: pin,``` This will create a labelled and coloured pin (A,B,C etc) when you click on a geometry. 
+<br>Within an infoj object of ```type: pin``` you must provide a fieldfx of the X and Y coordinates of the geometry. 
+<br> ``` fieldfx: ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]```
+* ```type: integer``` This will remove decimal places and add a comma as a thousand separator (1000 becomes 1,000).
+* ```type: numeric``` This will keep the number as it exists on the database.`
+* ```type: streetview``` This will add a Google Streetview Object to the infoj for that location.
+* ```type: report``` This will add a hyperlink to the text and a report icon on the infoj entry. 
+<br>Within an infoj object of ```type: report``` you must provide a template for the html report. ```template:'report_name'```
+* ```type: html``` This will allow you to output HTML directly into the infoj field. ```type: html```
+* ```type: textarea``` This will expand the output to ensure the whole data within that field is shown.
+* ```type: images``` This will allow you to display images in the infoj.
+* ```type: title``` This will allow you to generate a title within the infoj.
+* ```type: dataview``` This will allow you to output a chart or table to either the infoj or tabview. 
+<br> Please see the Dataviews section for more information.
+* ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. 
+<br>Within an infoj object of ```type: geometry``` you must provide a fieldfx of the geometry. ```fieldfx: ST_asGeoJSON(geom_4326)```
+
+### Inline
+You can display infoj fields as inline using ```inline: true```, which means they will display in a 2x1 grid on the row in the infoj, with the title and field information on the same row. 
+If you do not provide ```inline: true``` it will be set to ```false``` (default) which means they will display underneath the infoj field title. 
+
+### Fieldfx
+* Fieldfx allows you to alter the value displayed in the infoj. 
+* This is particularly useful if you wish to apply formatting to a number, convert values or change the field ``` "ROUND(numeric_value,2)" ```
+* This can be provided as an SQL query, but must all be provided on a single line.
+* If you wish to provide an SQL query, you must ensure the ```WHERE``` clause includes ```WHERE id= $1```.
+* ``` SELECT ROUND(numeric_value2,2) FROM table_2 LEFT JOIN table_1 ON t1.id = t2.id WHERE id=$1```
+
+### Suffix
+Suffix allows you to add a suffix to the end of the field value in the infoj. This is useful if you are displaying percentages.
+```suffix: '%' ```
+
+### Prefix
+Prefix allows you to add a prefix to the start of the field value in the infoj. This is useful if you are displaying currencies.
+```prefix: '£' ```
+
+### Groups
+You can put infoj objects into a group to help break up the information. 
+* You must provide a group name to do this, which will be displayed above the first infoj object with that group associated to it.
+* On one of the infoj objects with that group, you can provide ```expanded: true```. 
+<br>This will set the group to be expanded automatically, so you can see each entry. 
+<br> By default it will be collapsed.
+``` js
+group: 'Group Name'
+// expanded: true
+```
+
+### Hiding Fields
+You may wish to hide fields from display to the user, perhaps they are used just in a report or they are used in a thematic.
+<br> You can also hide fields based on conditions, such as ```skipNullValue``` and ```skipFalsyValue```.
+#### skipEntry
+```skipEntry: true``` will skip this entry from being generated in the ```infoj``` completely. 
+<br> This can be useful for report creation, as we may create ```dataview``` on a ```layer.json``` we wish to refer to in a report.
+
+#### CSS class: display-none
+```class:'display-none'``` will hide the field from the users view using CSS, but in contrast to ```skipEntry``` this field is generated, and just not displayed.
+
+#### Skip Null Values
+```skipNullValue: true``` will skip the display of an infoj field in which the field value is ```null``` or ```NaN``` or is empty.
+The default is ```skipNullValue: false``` meaning these fields with ```null``` or ```NaN``` or empty fields will still be displayed.
+
+#### Skip Falsy Values
+```skipFalsyValue: true``` will skip the display of an infoj field in which the field value is ```0``` or ```false``` or is empty.
+The default is ```skipFalsyValue: false``` meaning these fields with  ```0``` or ```false``` or empty fields will still be displayed.
+
+
+### Filters
+If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - make sure to apply an index to that field on the table on the database.
+* Numeric - creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values.
+``` json
+"filter": {
+        "type": "numeric"
+      }
+```
+* Integer- creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values.Only works if the field to be filtered on is of ```type: integer```
+``` json 
+"filter": {
+        "type": "integer"
+      }
+```
+* Match- creates a free text box that will filter on exactly what is provided in the text box with the database field value.
+``` json  
+"filter": {
+        "type": "match"
+      }
+```
+* Like- creates a free text box that will filter the database field value where the value contains the data provided in the free text box. 
+``` json  
+"filter": {
+        "type": "like"
+      }
+```
+* In- allows you to get all distinct values from the database field, removing the need to hard-code them in the configuration. You can also specify to use a dropdown here rather than checkboxes.
+``` json  
+"filter": {
+        "type": "in",
+        "distinct": true,
+        "dropdown": true
+      }
+```
+* Datetime- allows you to filter using a calendar which includes both the date calendar and date time.
+``` json  
+"filter": {
+        "type": "datetime"
+      }
+```
+### Location Dataview
+A location Dataview is linked to a particular geometry location. Here the query used to create the dataview would have a ```WHERE``` clause, such as ```WHERE id=%{id}```. Which means we take the ```id``` of the location that has been clicked.
+
+These Location Dataviews are created within the ```infoj``` object in the layer.json file.
+
+#### Table Dataview
+A Table Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
+
+```json 
+ {
+              "label": "Label",
+              "type": "dataview",
+              "target": "location",
+              "display": false,
+              "query": "query_name",
+              "queryparams": {
+                "id": true
+              },
+              "table": {
+                "layout": "fitColumns",
+                "columns": [
+                  {
+                    "title": "Field",
+                    "field": "field",
+                    "headerSort": false
+                  },
+                  {
+                    "title": "Count",
+                    "field": "value",
+                    "headerSort": false
+                  }
+                ]
+              }
+   }
+```
+Here we can provide: 
+* ```label``` (optional) - This generates a checkbox with the label for the user to toggle display of this dataview. 
+<br>Without it the dataview will just automatically display.
+* ```type: dataview``` - This provides the type of the ```infoj``` object.
+* ```target: location``` - This generates the dataview in the ```infoj```. 
+* ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
+* ```display: false```(optional) - This generates the dataview and but hides it from display. By default this is ```true```.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
+<br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+
+#### Chart Dataview
+A Chart Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
+
+```json 
+  {
+      "label": "Label Name",
+      "type": "dataview",
+      "target": "location",
+      "display": false,
+      "query": "query_name",
+      "queryparams": {
+        "id": true
+      },
+      "chart": {
+        "options": {
+          "aspectRatio": 1.4,
+          "indexAxis": "x"
+        }
+      }
+    }
+```
+Here we can provide: 
+* ```label``` (optional) - This generates a checkbox with the label for the user to toggle display of this dataview. 
+<br>Without it the dataview will just automatically display.
+* ```type: dataview``` - This provides the type of the ```infoj``` object.
+* ```target: location``` - This generates the dataview in the ```infoj```. 
+* ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
+* ```display: false```(optional) - This generates the dataview and but hides it from display. By default this is ```true```.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
+<br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+
+### ObjectAssignFromField
+* This allows you to use a query to build a json_object that can then be passed into an object in the ```infoj```.
+* This is particularly useful if you wish to define the title using values that may change (ie you wish to display the year from a year field that can be updated). 
+* Here, you first create an ```infoj``` object to define the title, and set it to display-none (so the user cannot see). This ```infoj``` object will have a fieldfx to create the json object.
+* Then, you create a second ```infoj``` object for the field value (perhaps a count for a year), and assign the objectAssignFromField to this.
+* This will then assign your title object to the ```infoj``` object.
+* If you wish to use the field from this within a filter you will need to provide a label for the filter within the filter block. 
+``` json 
+   {
+      "field": "pass_yr_minus_1_title",
+      "fieldfx": "json_build_object('title',  concat(('April ',(current_year - 2)))",
+      "type": "json",
+      "class": "display-none"
+    },
+    {
+      "field": "pass_yr_minus_1",
+      "objectAssignFromField": "pass_yr_minus_1_title",
+      "type": "integer",
+      "inline": true,
+      "filter": {
+        "title": "Passengers (past year)",
+        "type": "numeric"
+      }
+    }
+```
+
+## Editing
+Editing is possible on locations, so the user could for instance alter a field name, add a comment or move a geometry and this would be stored to the database.
+<br>We have two controls for editing available: 
+* If you set ```edit:true``` on fields in a ```layer.json``` file, then by default editing will be toggled on with no way to toggle it off.
+* Adding ```toggleLocationViewEdits: true``` will add a spanner to the location entry that can be toggled for editing. This can be placed either in the ```workspace.json``` file or directly within the ```layer.json``` file. 
+<br> This is particularly useful if any of your fields use formatting or ```fieldfx```.
+
+### Location Editing 
+Within the ```layer.json``` file adding an ```edit``` object at the top of the file will allow you to apply editing on the location. 
+<br>This means that you can allow users to delete geometries from the table itself and add new geometries. 
+```json 
+"edit": {
+    "polygon": true,
+    "circle": true,
+    "circle_from_center": {
+      "units": "km",
+      "radius": 1
+    },
+    "delete": true
+  }
+```
+
+* ```polygon: true``` - This allows the user to draw a new polygon onto the layer and save it to the database. 
+* ``` circle: true``` - This allows the user to draw a new circle onto the layer and save it to the database. 
+* ```circle_from_center``` - This allows the user to draw a circle, setting the units and radius slider for input, and save it to the database. 
+
+### Location Info Editing 
+It is also possible to edit field values within a location, and save these to the database. 
+<br>To do this, within the ```infoj``` object for that particular field, we add ```edit:true```. 
+<br>This will allow the user to edit, and when they finished if the press the cloud icon then changes will be stored into the database.
+
+``` json 
+  "infoj": [
+    {
+      "field": "field_name",
+      "title": "Field Name",
+      "inline": true,
+      "edit": true
+    }
+  ]
+```
+If you wish to edit geometry, then we must specify this in the ```edit```` object. 
+``` json 
+  "infoj": [
+     {
+      "type": "geometry",
+      "display": true,
+      "field": "geom_p_4326",
+      "fieldfx": "ST_asGeoJSON(geom_p_4326)",
+      "edit": {
+        "geometry": true
+      }
+    }
+  ]
+```
+
+### Dependents
+Dependents allow us to set certain fields to be updated when another is edited. 
+<br>For instance, if the user can edit ```type: geometry``` we may wish to set the ```type: pin``` as a dependent, so that the pin is always shown in the correct location. 
+<br> We also set ```dependents``` on a field that is not editable by the user, but will be edited via a trigger on the database side.
+<br>Here you can provide an array of ```field``` values that you wish to reload upon changes to the field in question.
+``` json 
+   {
+      "type": "geometry",
+      "display": true,
+      "field": "geom_p_4326",
+      "fieldfx": "ST_asGeoJSON(geom_p_4326)",
+      "dependents": ["pin","field_1","field_2"],
+      "edit": {
+        "geometry": true
+      }
+    },
+```
+
+## Layer Dataview
+A Layer Dataview (chart or table) is linked to a particular layer. Here the query used to create the dataview would likely select all rows from the table associated with the layer.
+
+These Layer Dataviews are created within the ```dataviews``` object in the ```layer.json``` file.
+
+### Table Dataview
+A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
+
+```json 
+ "dataviews": {
+    "Dataview Name": {
+              "target": "tabview",
+              "display": true,
+              "query": "query_name",
+              "queryparams": {
+                "id": true
+              },
+              "table": {
+                "layout": "fitColumns",
+                "columns": [
+                  {
+                    "title": "Field",
+                    "field": "field",
+                    "headerSort": false
+                  },
+                  {
+                    "title": "Count",
+                    "field": "value",
+                    "headerSort": false
+                  }
+                ]
+              }
+}
+```
+Here we can provide: 
+* ```Dataview Name``` - This generates a checkbox with the name provided in the Dataviews pane of the layer.
+* ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
+* ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
+<br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+
+### Chart Dataview
+A Chart Dataview returns a table to the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
+
+```json 
+   "Dataview Name": {
+              "target": "tabview",
+              "display": true,
+              "query": "query_name",
+              "queryparams": {
+                "id": true
+              },
+      "chart": {
+        "options": {
+          "aspectRatio": 1.4,
+          "indexAxis": "x"
+        }
+      }
+    }
+```
+Here we can provide: 
+* ```Dataview Name``` - This generates a checkbox with the name provided in the Dataviews pane of the layer.
+* ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
+* ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
+<br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+
+## Style
+The style object allows us to provide thematics, geometry styling and labelling to the map geometry.
+
+### Default 
+A default styling can be provided which will be used if a geometry does not meet the criteria for any thematic.
+``` json
+ "default": {
+            "fillColor": "#d9d9d9",
+            "fillOpacity": 0.5,
+            "strokeWidth": 0.01,
+            "strokeColor":"#d9d9d9"
+        }
+```
+
+### Highlight
+A highlight styling can be provided which is used when you hover over a geometry. This is useful to let the client know which geometry they are selecting. 
+
+For polygons we recommend using a ```fillColor``` and ```strokeWidth```
+``` json  
+ "highlight": {
+            "fillColor": "#DBD56E",
+            "strokeColor": "#000",
+            "strokeWidth":1,
+            "fillOpacity": 0.7
+        }
+```
+
+For points we recommend using a ```scale```
+``` json  
+    "highlight": {
+            "scale": 1.3
+        }
+```
+
+### Cluster
+This is relevant only for ```cluster``` layers. You can provide a cluster style that is used when clustering points on the map.
+``` json
+  "cluster":
+        {
+            "fillColor": "#0090C1",
+            "clusterScale": 1
+        }
+```
+### Fieldfx 
+Within the style object we can also provide a ```fieldfx``` which will allow us to select a different field, round a field or perhaps ensure that null values are set to 0 as ```fieldfx:"coalesce(field_name,0)"```
+
+### Style Types
+There is a range of types we can provide to ```cluster``` layers, that will alter the shape displayed on the map.
+* ```type: target``` - This will draw a circle onto the map.
+* ```type: diamond``` - This will draw a diamond onto the map.
+* ```type: dot``` - This will draw a dot onto the map.
+* ```type: svg``` - This will allow you to draw an svg onto the map. To use this ```"svg": "file_path"```
+
+
+### Labels
+You can provide a label for a geometry on a layer (which is accessed via ‘display label’ in the style pane).
+``` json 
+   "label": {
+            "field": "field_name",
+            "declutter": true,
+            "overflow": true,
+            "display": false,
+            "strokeColor": "#fff",
+            "strokeWidth": 3,
+            "minZoom": 9,
+            "maxZoom": 15
+        },
+```
+* ```field: 'field_name'``` will provide a single field as the label.
+* ```template: 'template_name'``` will allow you to provide a custom query that can display multiple fields or change the display. 
+* ```display: true``` will set them to display automatically. 
+* ```minZoom``` will provide the minimum zoom of the map required to display labels.
+* ```maxZoom``` will provide the maximum zoom of the map required to display labels.
+* ```declutter: true``` will declutter the labels.
+* ```strokeColor``` will provide the label colour.
+* ```strokeWidth``` will provide the stroke width around the label.
+
+### Themes
+The themes object allows us to provide a list of thematics to style on. 
+There are three theme types available for use: 
+* ```type: categorized``` - For categoric (text) breaks in the data
+* ```type: graduated``` - For graduated (numeric) breaks in the data
+* ```type: distributed``` - For styling neighbouring geometries in different colours. 
+
+#### Categorized Themes
+Categorized themes are used for categoric data, often this will be a list of distinct text values from a field on the database. 
+``` json
+"themes": {
+            "Theme Name": {
+                "type": "categorized",
+                "field": "field_name",
+                "cat": {
+                    "Text 1": {
+                        "style": {
+                            "fillColor": "#8dd3c7"
+                        }
+                    },
+                    "Text 2": {
+                        "style": {
+                            "fillColor": "#ffffb3"
+                        }
+                    }
+                }
+            }
+        }
+```
+Here we provide: 
+* ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
+* ```field: 'field_name'``` which is the field we wish to theme on.
+* ```cat``` which is an object of distinct categoric themes. 
+* Within ```cat``` we provide distinct categoric themes, and a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth``` and a ```label```. 
+
+Please remember categoric values CANNOT have ```&``` within them, so replace this within the field on the database with ```and``` and use a label to display the ```&```.
+
+#### Graduated Themes
+Graduated themes are used for numeric data, where we provide the numeric breaks for the thematic.
+``` json
+ "themes": {
+      "Theme Name": {
+        "type": "graduated",
+        "field": "field_name",
+        "cat_arr": [
+          {
+            "value": 0,
+            "label": "0 to 8k",
+            "style": {
+              "fillColor": "#053061",
+              "fillOpacity": 0.5
+            }
+          },
+          {
+            "value": 8000,
+            "label": "8 to 15k",
+            "style": {
+              "fillColor": "#2166ac",
+              "fillOpacity": 0.5
+            }
+          }
+        ]
+      }
+    }
+```
+Here we provide: 
+* ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
+* ```field:'field_name'``` which is the field we wish to theme on.
+* ```cat_arr``` which is an array of ```value```, ```label``` and a ```style``` for each break.
+* Within ```cat_arr``` we provide values for breaks, and a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth``` and a ```label```. 
+
+#### Distributed Themes
+A distributed theme allows us to ensure that neighbouring geometries are displayed in different colours to the user. 
+``` json
+	"themes": {
+			"Theme Name": {
+				"type": "distributed",
+				"field": "field_name",
+				"cat_arr": [
+					{
+						"fillColor": "#E57373"
+					},
+					{
+						"fillColor": "#AB47BC"
+					},
+					{
+						"fillColor": "#5C6BC0"
+					},
+					{
+						"fillColor": "#29B6F6"
+					}
+				]
+			}
+           }
+```
+Here we provide: 
+* ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
+* ```field:'field_name'``` which is the field we wish to theme on (this doesn't actually do anything here as it uses the geometries instead of a field).
+* ```cat_arr``` which is an array of ```style``` for each geometry.
+* Within ```cat_arr``` we provide a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth```. 
