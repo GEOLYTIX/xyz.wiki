@@ -67,12 +67,12 @@ You can also provide a datasets array to the gazetteer object which will allow y
 }
 ]
 ```
-* Layer is the layer name used within the locale
-* Table is the table you wish to search within (this is necessary as a layer can have multiple tables associated with it)
-* Label is the field to search on.
+* ```layer``` is the layer name used within the locale
+* ```table``` is the table you wish to search within (this is necessary as a layer can have multiple tables associated with it)
+* ```label``` is the field to search on.
 
 ### Geographic Extent 
-``` "extent"``` is used to provide the limits to the map window (so a user cannot pan beyond this extent).
+```extent``` is used to provide the limits to the map window (so a user cannot pan beyond this extent).
 
 ``` json
 "extent": {
@@ -83,7 +83,7 @@ You can also provide a datasets array to the gazetteer object which will allow y
 }
 ```
 
-``` view``` is used to provide the centre of the map view.
+```view``` is used to provide the centre of the map view.
 ```json 
 "view": {
 	"lat": 91,
@@ -92,18 +92,18 @@ You can also provide a datasets array to the gazetteer object which will allow y
 
 ```
 
-``` "MinZoom" ``` is used to provide the minimum zoom a user can zoom to. 
+```MinZoom``` is used to provide the minimum zoom a user can zoom to. 
 ``` json 
 "minZoom": 5
 ```
-``` "MaxZoom" ``` is used to provide the maximum zoom a user can zoom to. 
+```MaxZoom``` is used to provide the maximum zoom a user can zoom to. 
 ``` json
 "maxZoom": 18
 ```
 
 ### Map Controls
-* ```"Locator": true ``` will add the locator icon to the mapp control panel.
-* ```"hide_layers": true ``` adds the hide layer plugin to the mapp control panel.
+* ```Locator: true``` will add the locator icon to the MAPP control panel.
+* ```hide_layers: true ``` adds the hide layer plugin to the MAPP control panel.
 * ```measure_distance``` allows the user to draw two points on the map window and return distance and time metrics between them from various providers.
 
 ### Measure Distance 
@@ -183,7 +183,8 @@ At the beginning of the ```layer.json``` file we provide a few values.
 * ```qID``` this is the unique identifier for the geometry, that will allow return of information in the left-hand panel just for that geometry
 * ```geom``` this is the geometry to display on the map. This can be set to ```geoms``` if you wish the geometry to change with the zoom level 
 * ```srid``` this is the projected coordination system of the layer. This is most probably ```4326``` or ```3857```
-* ```mvt_cache``` for ```mvt``` layers only. This can be provided to cache the geometries on the map into a table. This will help speed up the loading of a layer with lots of polygons to display
+* ```mvt_cache``` for ```mvt``` layers only. This can be provided to cache the geometries on the map into a table. 
+<br>This will help speed up the loading of a layer with lots of polygons to display
 * ```table``` this is the table on the database to get the information from. This can be set to ```tables``` if you wish the table to change with the zoom level.
 
 ```js 
@@ -223,19 +224,21 @@ There are a range of customisation options you can provide, however the minimum 
 ```
 
 ### Type
-* ``` type: key```  This will add the layer name as a label to the location when you click on a geometry. 
-* ``` type: pin,``` This will create a labelled and coloured pin (A,B,C etc) when you click on a geometry. 
-Within an infoj object of ```type: pin``` you must provide a fieldfx of the X and Y coordinates of the geometry. 
-``` fieldfx: ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]```
-* ``` type: integer``` This will remove decimal places and add a comma as a thousand separator (1000 becomes 1,000).
-* ``` type: numeric``` This will keep the number as it exists on the database.`
+* ```type: key```  This will add the layer name as a label to the location when you click on a geometry. 
+* ```type: pin,``` This will create a labelled and coloured pin (A,B,C etc) when you click on a geometry. 
+<br>Within an infoj object of ```type: pin``` you must provide a fieldfx of the X and Y coordinates of the geometry. 
+<br> ``` fieldfx: ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]```
+* ```type: integer``` This will remove decimal places and add a comma as a thousand separator (1000 becomes 1,000).
+* ```type: numeric``` This will keep the number as it exists on the database.`
 * ```type: streetview``` This will add a Google Streetview Object to the infoj for that location.
-* ```type: report``` This will add a hyperlink to the text and a report icon on the infoj entry. Within an infoj object of ```type: report``` you must provide a template for the html report. ```template:'report_name'```
+* ```type: report``` This will add a hyperlink to the text and a report icon on the infoj entry. 
+<br>Within an infoj object of ```type: report``` you must provide a template for the html report. ```template:'report_name'```
 * ```type: html``` This will allow you to output HTML directly into the infoj field. ```type: html```
 * ```type: textarea``` This will expand the output to ensure the whole data within that field is shown.
 * ```type: images``` This will allow you to display images in the infoj.
 * ```type: title``` This will allow you to generate a title within the infoj.
-* ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. Within an infoj object of ```type: geometry``` you must provide a fieldfx of the geometry. ```fieldfx: ST_asGeoJSON(geom_4326)```
+* ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. 
+<br>Within an infoj object of ```type: geometry``` you must provide a fieldfx of the geometry. ```fieldfx: ST_asGeoJSON(geom_4326)```
 
 ### Inline
 You can display infoj fields as inline using ```inline: true```, which means they will display in a 2x1 grid on the row in the infoj, with the title and field information on the same row. 
@@ -259,7 +262,9 @@ Prefix allows you to add a prefix to the start of the field value in the infoj. 
 ### Groups
 You can put infoj objects into a group to help break up the information. 
 * You must provide a group name to do this, which will be displayed above the first infoj object with that group associated to it.
-* On one of the infoj objects with that group, you can provide ```expanded: true```, which will set the group to be expanded automatically, so you can see each entry. Otherwise by default it will be collapsed.
+* On one of the infoj objects with that group, you can provide ```expanded: true```. 
+<br>This will set the group to be expanded automatically, so you can see each entry. 
+<br> By default it will be collapsed.
 ``` js
 group: 'Group Name'
 // expanded: true
@@ -381,12 +386,14 @@ A Table Dataview returns a table to either the ```infoj``` or the ```tabview```.
    }
 ```
 Here we can provide: 
-* ```label``` (optional) - This generates a checkbox with the label for the user to toggle display of this dataview. Without it the dataview will just automatically display.
+* ```label``` (optional) - This generates a checkbox with the label for the user to toggle display of this dataview. 
+<br>Without it the dataview will just automatically display.
 * ```type: dataview``` - This provides the type of the ```infoj``` object.
 * ```target: location``` - This generates the dataview in the ```infoj```. 
 * ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: false```(optional) - This generates the dataview and but hides it from display. By default this is ```true```.
-* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
+<br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
 #### Chart Dataview
 A Chart Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
@@ -410,12 +417,14 @@ A Chart Dataview returns a table to either the ```infoj``` or the ```tabview```.
     }
 ```
 Here we can provide: 
-* ```label``` (optional) - This generates a checkbox with the label for the user to toggle display of this dataview. Without it the dataview will just automatically display.
+* ```label``` (optional) - This generates a checkbox with the label for the user to toggle display of this dataview. 
+<br>Without it the dataview will just automatically display.
 * ```type: dataview``` - This provides the type of the ```infoj``` object.
 * ```target: location``` - This generates the dataview in the ```infoj```. 
 * ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: false```(optional) - This generates the dataview and but hides it from display. By default this is ```true```.
-* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
+<br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
 ### Layer Dataview
 A Layer Dataview is linked to a particular layer. Here the query used to create the dataview would likely select all rows from the table associated with the layer.
@@ -455,7 +464,8 @@ Here we can provide:
 * ```Dataview Name``` - This generates a checkbox with the name provided in the Dataviews pane of the layer.
 * ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
-* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
+<br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
 #### Chart Dataview
 A Chart Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
@@ -480,7 +490,8 @@ Here we can provide:
 * ```Dataview Name``` - This generates a checkbox with the name provided in the Dataviews pane of the layer.
 * ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
-* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
+<br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
 ## Style
 The style object allows us to provide thematics, geometry styling and labelling to the map geometry.
