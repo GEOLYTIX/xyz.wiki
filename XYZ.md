@@ -20,6 +20,7 @@ Below is an example for [geolytix.dev/latest](https://geolytix.dev/latest).
  "SRC_DIR": "/latest",
  "SRC_CDN": "dev.geolytix.io",
  "PUBLIC": "postgres://[user]:[password]@[host]:[port]/[database]|[schema]",
+ "USER_DOMAINS": "geolytix,gmail",
  "SECRET": "Reason tatters, the forces tear loose from the axis",
  "TRANSPORT_HOST": "smtp-relay.gmail.com",
  "TRANSPORT_EMAIL": "address@mail.domain",
@@ -86,6 +87,10 @@ SRC_DIR: "/latest" will replace any occurance of ${DIR} in the workspace.
 ### PUBLIC | PRIVATE
 
 Directive for the XYZ instance [authentication strategy](https://github.com/GEOLYTIX/xyz/wiki/Security#authentication-strategy). The PUBLIC or PRIVATE value is a DBS connection string for the [Access Control List (ACL)](https://github.com/GEOLYTIX/xyz/wiki/Security#acl).
+
+### USER_DOMAINS
+
+Comma seperated list of valid email domains for user registration.
 
 ### TRANSPORT
 
