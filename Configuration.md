@@ -234,6 +234,7 @@ Within an infoj object of ```type: pin``` you must provide a fieldfx of the X an
 * ```type: html``` This will allow you to output HTML directly into the infoj field. ```type: html```
 * ```type: textarea``` This will expand the output to ensure the whole data within that field is shown.
 * ```type: images``` This will allow you to display images in the infoj.
+* ```type: title``` This will allow you to generate a title within the infoj.
 * ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. Within an infoj object of ```type: geometry``` you must provide a fieldfx of the geometry. ```fieldfx: ST_asGeoJSON(geom_4326)```
 
 ### Inline
@@ -340,6 +341,146 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
       }
     }
 ```
+
+## Dataviews 
+Dataviews are what we term any charts or table that is linked to either a location (think ```where id=id```) or a particular layer in the workspace.json. 
+
+### Location Dataview
+A location Dataview is linked to a particular geometry location. Here the query used to create the dataview would have a ```WHERE``` clause, such as ```WHERE id=%{id}```. Which means we take the ```id``` of the location that has been clicked.
+
+These Location Dataviews are created within the ```infoj``` object in the layer.json file.
+
+#### Table Dataview
+A Table Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
+
+```json 
+ {
+              "label": "Label",
+              "type": "dataview",
+              "target": "location",
+              "display": false,
+              "query": "query_name",
+              "queryparams": {
+                "id": true
+              },
+              "table": {
+                "layout": "fitColumns",
+                "columns": [
+                  {
+                    "title": "Field",
+                    "field": "field",
+                    "headerSort": false
+                  },
+                  {
+                    "title": "Count",
+                    "field": "value",
+                    "headerSort": false
+                  }
+                ]
+              }
+   }
+```
+Here we can provide: 
+* ```label``` (optional) - This generates a checkbox with the label for the user to toggle display of this dataview. Without it the dataview will just automatically display.
+* ```type: dataview``` - This provides the type of the ```infoj``` object.
+* ```target: location``` - This generates the dataview in the ```infoj```. 
+* ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
+* ```display: false```(optional) - This generates the dataview and but hides it from display. By default this is ```true```.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+
+#### Chart Dataview
+A Chart Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
+
+```json 
+  {
+      "label": "Label Name",
+      "type": "dataview",
+      "target": "location",
+      "display": false,
+      "query": "query_name",
+      "queryparams": {
+        "id": true
+      },
+      "chart": {
+        "options": {
+          "aspectRatio": 1.4,
+          "indexAxis": "x"
+        }
+      }
+    }
+```
+Here we can provide: 
+* ```label``` (optional) - This generates a checkbox with the label for the user to toggle display of this dataview. Without it the dataview will just automatically display.
+* ```type: dataview``` - This provides the type of the ```infoj``` object.
+* ```target: location``` - This generates the dataview in the ```infoj```. 
+* ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
+* ```display: false```(optional) - This generates the dataview and but hides it from display. By default this is ```true```.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+
+### Layer Dataview
+A Layer Dataview is linked to a particular layer. Here the query used to create the dataview would likely select all rows from the table associated with the layer.
+
+These Layer Dataviews are created within the ```dataviews``` object in the layer.json file.
+
+#### Table Dataview
+A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
+
+```json 
+ "dataviews": {
+    "Dataview Name": {
+              "target": "tabview",
+              "display": true,
+              "query": "query_name",
+              "queryparams": {
+                "id": true
+              },
+              "table": {
+                "layout": "fitColumns",
+                "columns": [
+                  {
+                    "title": "Field",
+                    "field": "field",
+                    "headerSort": false
+                  },
+                  {
+                    "title": "Count",
+                    "field": "value",
+                    "headerSort": false
+                  }
+                ]
+              }
+}
+```
+Here we can provide: 
+* ```Dataview Name``` - This generates a checkbox with the name provided in the Dataviews pane of the layer.
+* ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
+* ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+
+#### Chart Dataview
+A Chart Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
+
+```json 
+   "Dataview Name": {
+              "target": "tabview",
+              "display": true,
+              "query": "query_name",
+              "queryparams": {
+                "id": true
+              },
+      "chart": {
+        "options": {
+          "aspectRatio": 1.4,
+          "indexAxis": "x"
+        }
+      }
+    }
+```
+Here we can provide: 
+* ```Dataview Name``` - This generates a checkbox with the name provided in the Dataviews pane of the layer.
+* ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
+* ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
 ## Style
 The style object allows us to provide thematics, geometry styling and labelling to the map geometry.
