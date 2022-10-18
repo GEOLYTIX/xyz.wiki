@@ -423,6 +423,8 @@ There are three theme types available for use:
 * ```"type": "graduated"``` - For graduated (numeric) breaks in the data
 * ```"type": "distributed"``` - For styling neighbouring geometries in different colours. 
 
+Within each theme we can also provide a ```fieldfx``` which will allow us to select a different field, round a field or perhaps ensure that null values are set to 0 as ```fieldfx:"coalesce(field_name,0)"```
+
 #### Categorized Themes
 Categorized themes are used for categoric data, often this will be a list of distinct text values from a field on the database. 
 ``` json
@@ -482,9 +484,37 @@ Graduated themes are used for numeric data, where we provide the numeric breaks 
     }
 ```
 Here we provide: 
-* ```"Theme Name"``` which is what will be displayed to the user in the thematic dropdown on MAPP.
+* ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
 * ```"field":"field_name"``` which is the field we wish to theme on.
 * ```cat_arr``` which is an array of ```value```, ```label``` and a ```style``` for each break.
 * Within ```cat_arr``` we provide values for breaks, and a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth``` and a ```label```. 
 
 #### Distributed Themes
+A distributed theme allows us to ensure that neighbouring geometries are displayed in different colours to the user. 
+``` json
+	"themes": {
+			"Theme Name": {
+				"type": "distributed",
+				"field": "field_name",
+				"cat_arr": [
+					{
+						"fillColor": "#E57373"
+					},
+					{
+						"fillColor": "#AB47BC"
+					},
+					{
+						"fillColor": "#5C6BC0"
+					},
+					{
+						"fillColor": "#29B6F6"
+					}
+				]
+			}
+           }
+```
+Here we provide: 
+* ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
+* ```"field":"field_name"``` which is the field we wish to theme on (this doesn't actually do anything here as it uses the geometries instead of a field).
+* ```cat_arr``` which is an array of ```style``` for each geometry.
+* Within ```cat_arr``` we provide a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth```. 
