@@ -162,7 +162,12 @@ Within each locale in the ```workspace.json``` file we must call each template t
           //"name": "Template One",
           //"group": "Maps",
           //"display": true,
-          // hidden: true
+          // hidden: true,
+          // roles: {
+            //super: null
+            // lite role cannot see this layer
+          //},
+          //"toggleLocationViewEdits": true,
         }
 }
 ```
@@ -172,6 +177,8 @@ Within each locale in the ```workspace.json``` file we must call each template t
 * ```group``` (optional) allows you to set the group you wish to put this layer within.
 * ```display``` (optional) allow you to set the layer to be displayed automatically. The default is ```false```
 * ```hidden``` (optional) allows you to hide the layer from the left hand panel (This can be useful if you want to display specific information in a report but not to the end user).
+* ```roles``` (optional) allows you to specify the roles (from the user table) that are able to see this layer.
+* ```toggleLocationViewEdits``` (optional) allows you to specify that editing can be toggled on and off for a location within that layer using the spanner icon.
 
 # Layer Configuration
 Here we are referring to the configuration you apply within a ```layer.json``` file. 
@@ -438,7 +445,7 @@ Here we can provide:
 Editing is possible on locations, so the user could for instance alter a field name, add a comment or move a geometry and this would be stored to the database.
 <br>We have two controls for editing available: 
 * If you set ```edit:true``` on fields in a ```layer.json``` file, then by default editing will be toggled on with no way to toggle it off.
-* Adding ```toggleLocationViewEdits: true``` to the ```workspace.json``` file where you call the template will add a spanner to the location entry that can be toggled for editing. 
+* Adding ```toggleLocationViewEdits: true``` will add a spanner to the location entry that can be toggled for editing. This can be placed either in the ```workspace.json``` file or directly within the ```layer.json``` file. 
 <br> This is particularly useful if any of your fields use formatting or ```fieldfx```.
 
 ### Location Editing 
