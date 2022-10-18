@@ -274,12 +274,21 @@ group: 'Group Name'
 
 ### Hiding Fields
 You may wish to hide fields from display to the user, perhaps they are used just in a report or they are used in a thematic.
-* ```skipEntry: true``` will skip this entry from being generated in the infoj completely.
-* ```class:"display-none``` will hide the field from the users view using CSS, but in contrast to ```skipEntry``` this field is generated, and just not displayed.
+#### skipEntry
+```skipEntry: true``` will skip this entry from being generated in the ```infoj``` completely. 
+<br> This can be useful for report creation, as we may create ```dataview``` on a ```layer.json``` we wish to refer to in a report.
+
+### Display-None
+```class:"display-none``` will hide the field from the users view using CSS, but in contrast to ```skipEntry``` this field is generated, and just not displayed.
 
 ### Skip Null Values
-```"skipNullValue": true``` will skip the display of an infoj field in which the field value is ```null``` or ```NaN``` or is empty.
-The default is ```skipNullValue": false``` meaning these fields with ```null``` or ```NaN``` or empty fields will still be displayed.
+```"skipNullValue: true``` will skip the display of an infoj field in which the field value is ```null``` or ```NaN``` or is empty.
+The default is ```skipNullValue: false``` meaning these fields with ```null``` or ```NaN``` or empty fields will still be displayed.
+
+### Skip Falsy Values
+```"skipFalsyValue: true``` will skip the display of an infoj field in which the field value is ```0``` or ```false``` or is empty.
+The default is ```skipFalsyValue: false``` meaning these fields with  ```0``` or ```false``` or empty fields will still be displayed.
+
 
 ### Filters
 If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - make sure to apply an index to that field on the table on the database.
@@ -398,11 +407,11 @@ Here we can provide:
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
 ### ObjectAssignFromField
-* This allows you to use a query to build a json_object that can then be passed into an object in the infoj.
+* This allows you to use a query to build a json_object that can then be passed into an object in the ```infoj```.
 * This is particularly useful if you wish to define the title using values that may change (ie you wish to display the year from a year field that can be updated). 
-* Here, you first create an infoj object to define the title, and set it to display-none (so the user cannot see). This infoj object will have a fieldfx to create the json object.
-* Then, you create a second infoj object for the field value (perhaps a count for a year), and assign the objectAssignFromField to this.
-* This will then assign your title object to the infoj object.
+* Here, you first create an ```infoj``` object to define the title, and set it to display-none (so the user cannot see). This ```infoj``` object will have a fieldfx to create the json object.
+* Then, you create a second ```infoj``` object for the field value (perhaps a count for a year), and assign the objectAssignFromField to this.
+* This will then assign your title object to the ```infoj``` object.
 * If you wish to use the field from this within a filter you will need to provide a label for the filter within the filter block. 
 ``` json 
    {
