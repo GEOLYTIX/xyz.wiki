@@ -385,11 +385,12 @@ This is relevant only for ```cluster``` layers. You can provide a cluster style 
         }
 ```
 
-### Cluster Types
+### Style Types
 There is a range of types we can provide to ```cluster``` layers, that will alter the shape displayed on the map.
 * ```type: target``` - This will draw a circle onto the map.
 * ```type: diamond``` - This will draw a diamond onto the map.
 * ```type: dot``` - This will draw a dot onto the map.
+* ```type: svg``` - This will allow you to draw an svg onto the map. To use this ```"svg": "file_path"```
 
 
 ### Labels
@@ -407,7 +408,7 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
         },
 ```
 * ```"field": "field_name"``` will provide a single field as the label.
-* ```"template": "template_name"``` will allow you to provide a custom query that can display multiple fields or change the display.## 
+* ```"template": "template_name"``` will allow you to provide a custom query that can display multiple fields or change the display. 
 * ```"Display": true``` will set them to display automatically. 
 * ```"minZoom"``` will provide the minimum zoom of the map required to display labels.
 * ```"maxZoom"``` will provide the maximum zoom of the map required to display labels.
@@ -415,3 +416,75 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 * ```"strokeColor": "#HEX"``` will provide the label colour.
 * ```"strokeWidth"``` will provide the stroke width around the label.
 
+### Themes
+The themes object allows us to provide a list of thematics to style on. 
+There are three theme types available for use: 
+* ```"type": "categorized"``` - For categoric (text) breaks in the data
+* ```"type": "graduated"``` - For graduated (numeric) breaks in the data
+* ```"type": "distributed"``` - For styling neighbouring geometries in different colours. 
+
+#### Categorized Themes
+Categorized themes are used for categoric data, often this will be a list of distinct text values from a field on the database. 
+``` json
+"themes": {
+            "Theme Name": {
+                "type": "categorized",
+                "field": "field_name",
+                "cat": {
+                    "Text 1": {
+                        "style": {
+                            "fillColor": "#8dd3c7"
+                        }
+                    },
+                    "Text 2": {
+                        "style": {
+                            "fillColor": "#ffffb3"
+                        }
+                    }
+                }
+            }
+        }
+```
+Here we provide: 
+* ```"Theme Name"``` which is what will be displayed to the user in the thematic dropdown on MAPP.
+* ```"field":"field_name"``` which is the field we wish to theme on.
+* ```cat``` which is an object of distinct categoric themes. 
+* Within ```cat``` we provide distinct categoric themes, and a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth``` and a ```label```. 
+
+Please remember categoric values CANNOT have ```&``` within them, so replace this within the field on the database with ```and``` and use a label to display the ```&```.
+
+#### Graduated Themes
+Graduated themes are used for numeric data, where we provide the numeric breaks for the thematic.
+``` json
+ "themes": {
+      "Theme Name": {
+        "type": "graduated",
+        "field": "field_name",
+        "cat_arr": [
+          {
+            "value": 0,
+            "label": "0 to 8k",
+            "style": {
+              "fillColor": "#053061",
+              "fillOpacity": 0.5
+            }
+          },
+          {
+            "value": 8000,
+            "label": "8 to 15k",
+            "style": {
+              "fillColor": "#2166ac",
+              "fillOpacity": 0.5
+            }
+          }
+        ]
+      }
+    }
+```
+Here we provide: 
+* ```"Theme Name"``` which is what will be displayed to the user in the thematic dropdown on MAPP.
+* ```"field":"field_name"``` which is the field we wish to theme on.
+* ```cat_arr``` which is an array of ```value```, ```label``` and a ```style``` for each break.
+* Within ```cat_arr``` we provide values for breaks, and a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth``` and a ```label```. 
+
+#### Distributed Themes
