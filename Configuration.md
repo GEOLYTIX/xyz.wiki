@@ -31,7 +31,7 @@ Here is where you provide a locale name that is used for display on the dropdown
 
 ### Locale Roles
 Each locale can have roles associated with it to control access to the locale as a whole. 
-You can also control access to layers within a workspace, see here if you wish to do that. 
+You can also control access to specific layers within a locale. 
 ``` json
 "roles": {
 	"role_name": null
