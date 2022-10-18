@@ -278,7 +278,7 @@ You may wish to hide fields from display to the user, perhaps they are used just
 ```skipEntry: true``` will skip this entry from being generated in the ```infoj``` completely. 
 <br> This can be useful for report creation, as we may create ```dataview``` on a ```layer.json``` we wish to refer to in a report.
 
-### Display-None
+#### Class display-none
 ```class:"display-none``` will hide the field from the users view using CSS, but in contrast to ```skipEntry``` this field is generated, and just not displayed.
 
 ### Skip Null Values
