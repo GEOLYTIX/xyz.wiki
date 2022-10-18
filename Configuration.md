@@ -1,4 +1,4 @@
-This Configuration Documentation section of the XYZ Documentation is designed to provide a workspace configuration-oriented documentation for those configuring MAPP V4 instances. It is provided as a one-stop shop for configuration understanding, it will not go into detail on how specific methods are called. If you wish to understand more from a technical standpoint please refer to the other documentation provided.
+The Configuration section of the XYZ Documentation is designed to provide a workspace configuration-oriented documentation for those configuring MAPP V4 instances. It is provided as a one-stop shop for configuration understanding, it will not go into detail on how specific methods are called. If you wish to understand more from a technical standpoint please refer to the other documentation provided.
 
 # Workspace Set Up and Locales
 All MAPP instances are required to have a ```workspace.json``` file, think of this as the central location in which you define which layers to display to the user, any additional functionality they may need and controlling access to locales based on roles. 
