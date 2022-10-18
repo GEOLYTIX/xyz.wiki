@@ -142,7 +142,7 @@ The ```plugins``` array is used to provide an array of core or custom plugins to
 
 
 ## Templates
-We must provide a templates array within the workspace.json file which contains the file paths and database connection (dbs) we require for every layer used within the mapp instance. The ```dbs``` name comes from the ```dbs_connection_name```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
+We must provide a templates array within the workspace.json file which contains the file paths and database connection we require for every layer used within the mapp instance. The ```dbs``` name comes from the ```DBS_connectionname```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
 
 ``` json
 "templates": {
