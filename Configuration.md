@@ -275,7 +275,6 @@ You may wish to hide fields from display to the user, perhaps they are used just
 * ```skipEntry: true``` will skip this entry from being generated in the infoj completely.
 * ```class:"display-none``` will hide the field from the users view using CSS, but in contrast to ```skipEntry``` this field is generated, and just not displayed.
 
-
 ### Skip Null Values
 ```"skipNullValue": true``` will skip the display of an infoj field in which the field value is ```null``` or ```NaN``` or is empty.
 The default is ```skipNullValue": false``` meaning these fields with ```null``` or ```NaN``` or empty fields will still be displayed.
@@ -346,6 +345,9 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
       }
     }
 ```
+
+## Editing
+FILL IN AFTER LUNCH! 
 
 ## Dataviews 
 Dataviews are what we term any charts or table that is linked to either a location (think ```where id=id```) or a particular layer in the workspace.json. 
