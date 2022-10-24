@@ -186,7 +186,16 @@ The params.close() callback will be called by the close button after the model e
 
 ## listview
 
-## filters
+## [filters](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/layers/filters.mjs)
+
+A collection of methods which return a UI card for the filter type. Supported types are:
+
+- like/match
+- numeric/integer
+- in
+- date/datetime
+- boolean
+- null
 
 ## panels
 
@@ -194,7 +203,9 @@ The params.close() callback will be called by the close button after the model e
 
 ### style
 
-### filter
+### [filter](https://github.com/GEOLYTIX/xyz/blob/v4/lib/ui/layers/panels/filter.mjs)
+
+The filter panel method will iterate over all infoj entries but return null without some entries containing a field filter configuration. The dropdown is populated with the filter entries title or field. Selection of a drop down line item will create a [filter entry card](https://github.com/GEOLYTIX/xyz/wiki/MAPP.UI#filters) in the panel.
 
 ### reports
 
