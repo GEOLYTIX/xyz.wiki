@@ -502,7 +502,7 @@ The promiseAll util takes an array of promises and resolves once all promises ha
 
 ## [style(style, feature)](https://github.com/GEOLYTIX/xyz/blob/v4/lib/utils/style.mjs)
 
-The style utility method receives a JSON style object, and an OL feature as optional argument and returns an [OL style object](https://openlayers.org/en/latest/apidoc/module-ol_style_Style-Style.html). The OL style is created from stroke, fill, image(icon), and text(label) OL style objects. Icon styles are _memoized_ prior to being scaled. The scale applied to an icon is calculated from the base scale, clusterScale, zoomInScale, zoomOutScale, and highlightScale.
+The style utility method receives a JSON style object, and an OL feature as optional argument and returns an [OL style object](https://openlayers.org/en/latest/apidoc/module-ol_style_Style-Style.html). The OL style is created from stroke, fill, image(icon), and text(label) OL style objects.
 
 ## [svgSymbols](https://github.com/GEOLYTIX/xyz/blob/v4/lib/utils/svgSymbols.mjs)
 
