@@ -301,16 +301,20 @@ The default is ```skipFalsyValue: false``` meaning these fields with  ```0``` or
 
 ### Filters
 If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - make sure to apply an index to that field on the table on the database.
-* Numeric - creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values.
+* Numeric - creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values. For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
 ``` json
 "filter": {
-        "type": "numeric"
+        "type": "numeric",
+        "min": 123.45678,
+        "max": 123456.78
       }
 ```
-* Integer- creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values.Only works if the field to be filtered on is of ```type: integer```
+* Integer- creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values.Only works if the field to be filtered on is of ```type: integer```, For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
 ``` json 
 "filter": {
-        "type": "integer"
+        "type": "integer",
+        "min": 123,
+        "max": 123456
       }
 ```
 * Match- creates a free text box that will filter on exactly what is provided in the text box with the database field value.
