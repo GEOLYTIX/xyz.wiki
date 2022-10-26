@@ -70,6 +70,8 @@ You can also provide a datasets array to the gazetteer object which will allow y
 * ```layer``` is the layer name used within the locale
 * ```table``` is the table you wish to search within (this is necessary as a layer can have multiple tables associated with it)
 * ```label``` is the field to search on.
+* By default this will search for your search term and a wildcard for anything following it ```search_term%```.
+* To search for the search term anywhere in the field, add ```leading_wildcard: true```. This will search for ```%search_term%```.
 
 ### Geographic Extent 
 ```extent``` is used to provide the limits to the map window (so a user cannot pan beyond this extent).
@@ -505,9 +507,11 @@ The default is ```skipNullValue: false``` meaning these fields with ```null``` o
 The default is ```skipFalsyValue: false``` meaning these fields with  ```0``` or ```false``` or empty fields will still be displayed.
 
 
-### Filters
+### Filter Types
 If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - make sure to apply an index to that field on the table on the database.
-* Numeric - creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values. For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+
+#### Numeric
+Creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values. For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
 ``` json
 "filter": {
         "type": "numeric",
@@ -515,7 +519,8 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
         "max": 123456.78
       }
 ```
-* Integer- creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values.Only works if the field to be filtered on is of ```type: integer```, For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+#### Integer
+Creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values. Only works if the field to be filtered on is of ```type: integer```, For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
 ``` json 
 "filter": {
         "type": "integer",
@@ -523,19 +528,28 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
         "max": 123456
       }
 ```
-* Match- creates a free text box that will filter on exactly what is provided in the text box with the database field value.
+#### Match
+Creates a free text box that will filter on exactly what is provided in the text box with the database field value.
+<br>By default this will search for your search term only ```search_term```.
+<br> To search for the search term and anything before it, add ```leading_wildcard: true```. This will search for ```%search_term```.
+
 ``` json  
 "filter": {
         "type": "match"
       }
 ```
-* Like- creates a free text box that will filter the database field value where the value contains the data provided in the free text box. 
+#### Like
+Creates a free text box that will filter the database field value where the value contains the data provided in the free text box. 
+<br>By default this will search for your search term and a wildcard for anything following it ```search_term%```.
+<br> To search for the search term anywhere in the field, add ```leading_wildcard: true```. This will search for ```%search_term%```.
 ``` json  
 "filter": {
         "type": "like"
       }
 ```
-* In- allows you to get all distinct values from the database field, removing the need to hard-code them in the configuration. You can also specify to use a dropdown here rather than checkboxes.
+#### In
+Returns all distinct values from the database field, removing the need to hard-code them in the configuration. 
+<br>You can also specify to use a dropdown here rather than checkboxes.
 ``` json  
 "filter": {
         "type": "in",
