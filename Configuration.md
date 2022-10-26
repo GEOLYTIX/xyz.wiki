@@ -557,7 +557,8 @@ Returns all distinct values from the database field, removing the need to hard-c
         "dropdown": true
       }
 ```
-* Datetime- allows you to filter using a calendar which includes both the date calendar and date time.
+#### Datetime
+Provides a filter using a calendar which includes both the date calendar and date time.
 ``` json  
 "filter": {
         "type": "datetime"
