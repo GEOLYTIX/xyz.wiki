@@ -246,7 +246,7 @@ There are a range of customisation options you can provide, however the minimum 
 ```type: pin``` This will create a labelled and coloured pin (A,B,C etc) when you click on a geometry. 
 <br>Within an infoj object of ```type: pin``` you must provide a fieldfx of the X and Y coordinates of the geometry. 
 <br> For Point (cluster) Geometries ``` fieldfx: ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]```
-<br> For Polygon (mvt) Geometries   ``` ARRAY[ST_X(ST_PointOnSurface(geom_4326)),ST_Y(ST_PointOnSurface(geom_4326))]```
+<br> For Polygon (mvt) Geometries   ```ARRAY[ST_X(ST_PointOnSurface(geom_4326)),ST_Y(ST_PointOnSurface(geom_4326))]```
 
  ```json   
 {
