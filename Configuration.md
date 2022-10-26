@@ -236,96 +236,106 @@ There are a range of customisation options you can provide, however the minimum 
 #### Key
 ```type: key```  This will add the layer name as a label to the location in the top right of the infoj when you click on the geometry. 
 
- ```json {
+ ```json 
+{
       "type": "key"
-   } ```
+} 
+```
 
 #### Pin
 ```type: pin,``` This will create a labelled and coloured pin (A,B,C etc) when you click on a geometry. 
 <br>Within an infoj object of ```type: pin``` you must provide a fieldfx of the X and Y coordinates of the geometry. 
 <br> ``` fieldfx: ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]```
 
- ```json   {
+ ```json   
+{
       "type": "pin",
       "field": "pin",
       "fieldfx": "ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]" // Or if polygon then 
        // ARRAY[ST_X(ST_PointOnSurface(geom_4326)),ST_Y(ST_PointOnSurface(geom_4326))]
-    }, ```
+} 
+```
 
 #### Integer
 ```type: integer``` This will remove decimal places and add a comma as a thousand separator (1000 becomes 1,000).
 
 ``` json 
-            {
-              "field": "field_name",
-              "type": "integer"
-            } ```
+{
+        "field": "field_name",
+        "type": "integer"
+} 
+```
 
 #### Numeric
 ```type: numeric``` This will keep the number as it exists on the database.
 
 ``` json 
-            {
-              "field": "field_name",
-              "type": "numeric"
-            } ```
+{
+        "field": "field_name",
+        "type": "numeric"
+} 
+```
+
 #### Streetview
 ```type: streetview``` This will add a Google Streetview object to the infoj for that location.
 
 ``` json 
-            {
-              "type": "streetview"
-            } ```
+{
+        "type": "streetview"
+} 
+```
 
 #### Report
 ```type: report``` This will add a hyperlink to the text and a report icon on the infoj entry. 
 <br>Within an infoj object of ```type: report``` you must provide a template for the html report. ```template:'report_name'```
 
 ``` json 
-            {
-              "field": "field_name",
-              "type": "report",
-              "report": {
-               "template": "city_report"
-                }
-            } ```
+{
+        "field": "field_name",
+        "type": "report",
+        "report": {
+        "template": "city_report"
+        }
+} 
+```
+
 #### HTML
 ```type: html``` This will allow you to output HTML directly into the infoj field. 
 
 ``` json 
- {
-      "field": "hyperlink_field2",
-      "type": "html",
-      "fieldfx": "select case when field is not null then CONCAT('<a href=',field,'>Hyperlink</a></span>') else null"
- },
+{
+        "field": "hyperlink_field2",
+        "type": "html",
+        "fieldfx": "select case when field is not null then CONCAT('<a href=',field,'>Hyperlink</a></span>') else null"
+}
 ```
 #### Textarea
 ```type: textarea``` This will expand the output to ensure the whole data within that field is shown.
 
 ``` json 
-    {
-      "field": "field_name",
-      "type": "textarea"
-    }
+{
+        "field": "field_name",
+        "type": "textarea"
+}
 ```
 #### Images
 ```type: images``` This will allow you to display images in the infoj.
 
 ``` json 
-    {
-      "field": "field_name",
-      "type": "images"
-    }
+{
+        "field": "field_name",
+        "type": "images"
+}
 ```
 
 #### Title
 ```type: title``` This will allow you to generate a title within the infoj.
 
 ``` json 
-    {
-      "title": "Title",
-      "type": "title"
-    }
+{
+        "title": "Title",
+        "type": "title"
+}
 ```
 
 #### Dataview
@@ -337,18 +347,18 @@ There are a range of customisation options you can provide, however the minimum 
 <br>Within an infoj object of ```type: geometry``` you must provide a fieldfx of the geometry. ```fieldfx: ST_asGeoJSON(geom_4326)```
 
 ``` json 
- {
-      "label": "Label",
-      "field": "field_name",
-      "fieldfx": "ST_asGeoJson(geom_4326)",
-      "type": "geometry",
-      "style": {
-        "strokeColor": "#e65100",
-        "fillColor": "#e65100",
-        "strokeWidth": 2,
-        "fillOpacity": 0.2
-      }
-  }
+{
+        "label": "Label",
+        "field": "field_name",
+        "fieldfx": "ST_asGeoJson(geom_4326)",
+        "type": "geometry",
+        "style": {
+          "strokeColor": "#e65100",
+          "fillColor": "#e65100",
+          "strokeWidth": 2,
+          "fillOpacity": 0.2
+        }
+}
 ```
 
 #### Isoline HERE
