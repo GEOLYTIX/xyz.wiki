@@ -231,7 +231,7 @@ There are a range of customisation options you can provide, however the minimum 
 }
 ```
 
-### Type
+### Field Types
 
 #### Key
 ```type: key```  This will add the layer name as a label to the location in the top right of the infoj when you click on the geometry. 
