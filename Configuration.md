@@ -225,10 +225,10 @@ The infoj should be set up with all fields and a title given to each infoj objec
 There are a range of customisation options you can provide, however the minimum is a title and the field from the table.
 
 ```json 
-  {
+{
         "field": "id",
         "title": "ID"
-   }
+}
 ```
 
 ### Type
@@ -243,16 +243,16 @@ There are a range of customisation options you can provide, however the minimum 
 ```
 
 #### Pin
-```type: pin,``` This will create a labelled and coloured pin (A,B,C etc) when you click on a geometry. 
+```type: pin``` This will create a labelled and coloured pin (A,B,C etc) when you click on a geometry. 
 <br>Within an infoj object of ```type: pin``` you must provide a fieldfx of the X and Y coordinates of the geometry. 
-<br> ``` fieldfx: ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]```
+<br> For Point (cluster) Geometries ``` fieldfx: ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]```
+<br> For Polygon (mvt) Geometries   ``` ARRAY[ST_X(ST_PointOnSurface(geom_4326)),ST_Y(ST_PointOnSurface(geom_4326))]```
 
  ```json   
 {
       "type": "pin",
       "field": "pin",
-      "fieldfx": "ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]" // Or if polygon then 
-       // ARRAY[ST_X(ST_PointOnSurface(geom_4326)),ST_Y(ST_PointOnSurface(geom_4326))]
+      "fieldfx": "ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]"
 } 
 ```
 
@@ -294,7 +294,7 @@ There are a range of customisation options you can provide, however the minimum 
         "field": "field_name",
         "type": "report",
         "report": {
-        "template": "city_report"
+          "template": "city_report"
         }
 } 
 ```
@@ -304,9 +304,9 @@ There are a range of customisation options you can provide, however the minimum 
 
 ``` json 
 {
-        "field": "hyperlink_field2",
+        "field": "field_name",
         "type": "html",
-        "fieldfx": "select case when field is not null then CONCAT('<a href=',field,'>Hyperlink</a></span>') else null"
+        "fieldfx": "CONCAT('<a href=',field,'>Hyperlink</a></span>')"
 }
 ```
 #### Textarea
