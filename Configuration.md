@@ -411,13 +411,14 @@ There are a range of customisation options you can provide, however the minimum 
 }
 ```
 #### MVT Clone
-```type: mvt_clone``` allows you to create an infoj object from a different ```format: mvt``` layer. To use this, you must have a ```layer.json``` in the ```workspace.json``` that you wish to copy the thematic from. This infoj object will then create a tickbox and the thematic from the other ```layer.json``` when you select the location. 
-
+```type: mvt_clone``` allows you to create an infoj object from a different ```format: mvt``` layer. 
+<br>To use this, you must have a ```layer.json``` in the ```workspace.json``` that you wish to copy the thematic from. 
+<br>This infoj object will then create a tickbox and the thematic from the other ```layer.json``` when you select the location. 
 * ```zIndex``` (optional) - This allows control of the order of drawing. If the ```zIndex``` for the ```type: mvt_clone``` is higher than for the geometries on the location, then the ```type:mvt_clone``` thematic will be drawn on top. 
 * ```display``` (optional) - When set to ```true``` the thematic will load automatically when you click on a location.
-* ```layer - This is the layer that you wish to clone the thematic from.
-* ```label - This is the label associated with the checkbox in the infoj.
-* ```query``` - This is a query to select only the relevant geometries from the same table as is used in the layer to clone. <br> For instance if you click on a polygon and want to clone the thematic for hexagons that have an id that matches the location, the query would be ```SELECT geometry FROM table WHERE id=%{id}```.
+* ```layer``` - This is the layer that you wish to clone the thematic from.
+* ```label``` - This is the label associated with the checkbox in the infoj.
+* ```query``` - This is a query to select only the relevant geometries from the same table as is used in the layer to clone. <br> For instance if you click on a polygon and want to clone the thematic for hexagons that have a polygon_id associated to them, the query would be ```SELECT hexagons FROM table WHERE polygon_id=%{id}```.
 * ```queryparams``` - This is the parameters for the query.
 * ```theme``` - This is the theme you wish to clone from the layer, just copy it from the ```layer.json``` file directly. 
 ``` json 
