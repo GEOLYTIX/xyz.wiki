@@ -869,6 +869,7 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
             "declutter": true,
             "overflow": true,
             "display": false,
+            "count": true,
             "strokeColor": "#fff",
             "strokeWidth": 3,
             "minZoom": 9,
@@ -881,6 +882,7 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 * ```minZoom``` will provide the minimum zoom of the map required to display labels.
 * ```maxZoom``` will provide the maximum zoom of the map required to display labels.
 * ```declutter: true``` will declutter the labels.
+* ```count: true``` will add a count of the points within a cluster as the label.
 * ```strokeColor``` will provide the label colour.
 * ```strokeWidth``` will provide the stroke width around the label.
 
