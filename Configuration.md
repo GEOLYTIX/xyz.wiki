@@ -868,7 +868,7 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
             "field": "field_name",
             "declutter": true,
             "overflow": true,
-            "display": false,
+            "display": true,
             "count": true,
             "strokeColor": "#fff",
             "strokeWidth": 3,
@@ -878,11 +878,12 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 ```
 * ```field: 'field_name'``` will provide a single field as the label.
 * ```template: 'template_name'``` will allow you to provide a custom query that can display multiple fields or change the display. 
-* ```display: true``` will set them to display automatically. 
+* ```display: true``` will set the label to display automatically. 
+* ```overflow: true``` for use on ```type: mvt``` layers, this will allow labels to expand beyond the polygon boundaries. 
 * ```minZoom``` will provide the minimum zoom of the map required to display labels.
 * ```maxZoom``` will provide the maximum zoom of the map required to display labels.
-* ```declutter: true``` will declutter the labels.
-* ```count: true``` will add a count of the points within a cluster as the label.
+* ```declutter: true``` for use on ```type: mvt``` layers, this will declutter the labels to prevent overlap.
+* ```count: true``` for use on ```type: cluster``` layers, this will add a count of the points within a cluster as the label.
 * ```strokeColor``` will provide the label colour.
 * ```strokeWidth``` will provide the stroke width around the label.
 
