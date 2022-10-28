@@ -52,7 +52,7 @@ The PORT can be set for instances which use express. The default PORT is 3000.
 
 ### WORKSPACE
 
-A resource locator for the [Workspace API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#workspace).
+A resource locator for the [Workspace API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#workspace-1).
 
 ```
 WORKSPACE: "https://geolytix.github.io/xyz/public/workspaces/dev.json"
@@ -76,7 +76,13 @@ The `cloudfront:` prefix will request the workspace document through the [Cloudf
 "WORKSPACE": "mongodb:{\"db\":\"workspace\",\"collection\":\"dev\",\"query\":{\"locales\":{\"$exists\":true}}}"
 ```
 
-The `mongodb:` prefix will request the workspace document from a mongodb provider.
+The `mongodb:` prefix will request the workspace document from the [mongodb provider](https://github.com/GEOLYTIX/xyz/wiki/XYZ#mongodb).
+
+```
+WORKSPACE_AGE: 60000
+```
+
+The time in milliseconds before the workspace cache will be retired from the [Workspace API cache](https://github.com/GEOLYTIX/xyz/wiki/XYZ#cache).
 
 ### SRC_*
 
@@ -265,6 +271,8 @@ The user.auth method returns the user object once a token signature has been ver
 ## [assignTemplates](https://github.com/GEOLYTIX/xyz/blob/v4/mod/workspace/assignTemplates.js)
 
 ## [cache](https://github.com/GEOLYTIX/xyz/blob/v4/mod/workspace/cache.js)
+
+The workspace will be cached by the Workspace API module. A timestamp is assigned to the workspace after the workspace object has been fetched from source, with defaults and templates being assigned. The workspace will be created if the time passed since the last caching exceeds the `WORKSPACE_AGE` environment variable in milliseconds. 
 
 ## [defaults](https://github.com/GEOLYTIX/xyz/blob/v4/mod/workspace/defaults.js)
 
