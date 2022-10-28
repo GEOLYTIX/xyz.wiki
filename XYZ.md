@@ -72,6 +72,12 @@ WORKSPACE: "cloudfront:dev.geolytix.io/mapp/workspace.json"
 
 The `cloudfront:` prefix will request the workspace document through the [Cloudfront provider module](https://github.com/GEOLYTIX/xyz/wiki/XYZ#cloudfront).
 
+```
+"WORKSPACE": "mongodb:{\"db\":\"workspace\",\"collection\":\"dev\",\"query\":{\"locales\":{\"$exists\":true}}}"
+```
+
+The `mongodb:` prefix will request the workspace document from a mongodb provider.
+
 ### SRC_*
 
 SRC_* wildcards are matched to request parameter or SRC_* parameter in the workspace for substitution.
@@ -182,6 +188,25 @@ The cloudfront module provides an interface to the [AWS-SDK](https://www.npmjs.c
 ## [file](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/file.js)
 
 The File API allows access to the process file system. The root for file locator strings is set to the process / repository root. It is possible to step into the parent directory by prefixing the locator path with `..`.
+
+## [mongodb](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/mongodb.js)
+
+The MongoDB provider expectst a params object to interface a Mongo database.collection. The db and collection parameter are required. The `MONGODB` environment variable must be defined as a connection string in order to establish a connection with the MongoDB.
+
+```JS
+params = {
+  db: "workspace", // name of the mongo database. required
+  collection: "dev", // name of the database collection. required
+  cmd: "findMany", // the function to be called from the collection. defaults to "findOne".
+  query: {
+    locales: {
+      $exists:true
+    }
+  }, // the query object provided with the cmd.
+  options: {}, // the options object provided with the cmd.
+  lang: {}, // the language object provided with the cmd.
+}
+```
 
 # templates
 
