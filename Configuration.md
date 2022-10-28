@@ -70,6 +70,8 @@ You can also provide a datasets array to the gazetteer object which will allow y
 * ```layer``` is the layer name used within the locale
 * ```table``` is the table you wish to search within (this is necessary as a layer can have multiple tables associated with it)
 * ```label``` is the field to search on.
+* By default this will search for your search term and a wildcard for anything following it ```search_term%```.
+* To search for the search term anywhere in the field, add ```leading_wildcard: true```. This will search for ```%search_term%```.
 
 ### Geographic Extent 
 ```extent``` is used to provide the limits to the map window (so a user cannot pan beyond this extent).
@@ -225,30 +227,236 @@ The infoj should be set up with all fields and a title given to each infoj objec
 There are a range of customisation options you can provide, however the minimum is a title and the field from the table.
 
 ```json 
-  {
+{
         "field": "id",
         "title": "ID"
-   }
+}
 ```
 
-### Type
-* ```type: key```  This will add the layer name as a label to the location when you click on a geometry. 
-* ```type: pin,``` This will create a labelled and coloured pin (A,B,C etc) when you click on a geometry. 
+### Field Types
+
+#### Key
+```type: key```  This will add the layer name as a label to the location in the top right of the infoj when you click on the geometry. 
+
+ ```json 
+{
+      "type": "key"
+} 
+```
+
+#### Pin
+```type: pin``` This will create a labelled and coloured pin (A,B,C etc) when you click on a geometry. 
 <br>Within an infoj object of ```type: pin``` you must provide a fieldfx of the X and Y coordinates of the geometry. 
-<br> ``` fieldfx: ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]```
-* ```type: integer``` This will remove decimal places and add a comma as a thousand separator (1000 becomes 1,000).
-* ```type: numeric``` This will keep the number as it exists on the database.`
-* ```type: streetview``` This will add a Google Streetview Object to the infoj for that location.
-* ```type: report``` This will add a hyperlink to the text and a report icon on the infoj entry. 
+<br> For Point (cluster) Geometries 
+<br>``` fieldfx: ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]```
+<br> For Polygon (mvt) Geometries   <br>```ARRAY[ST_X(ST_PointOnSurface(geom_4326)),ST_Y(ST_PointOnSurface(geom_4326))]```
+
+ ```json   
+{
+      "type": "pin",
+      "field": "pin",
+      "fieldfx": "ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]"
+} 
+```
+
+#### Integer
+```type: integer``` This will remove decimal places and add a comma as a thousand separator (1000 becomes 1,000).
+
+``` json 
+{
+        "field": "field_name",
+        "type": "integer"
+} 
+```
+
+#### Numeric
+```type: numeric``` This will keep the number as it exists on the database.
+
+``` json 
+{
+        "field": "field_name",
+        "type": "numeric"
+} 
+```
+
+#### Streetview
+```type: streetview``` This will add a Google Streetview object to the infoj for that location.
+
+``` json 
+{
+        "type": "streetview"
+} 
+```
+
+#### Report
+```type: report``` This will add a hyperlink to the text and a report icon on the infoj entry. 
 <br>Within an infoj object of ```type: report``` you must provide a template for the html report. ```template:'report_name'```
-* ```type: html``` This will allow you to output HTML directly into the infoj field. ```type: html```
-* ```type: textarea``` This will expand the output to ensure the whole data within that field is shown.
-* ```type: images``` This will allow you to display images in the infoj.
-* ```type: title``` This will allow you to generate a title within the infoj.
-* ```type: dataview``` This will allow you to output a chart or table to either the infoj or tabview. 
+
+``` json 
+{
+        "field": "field_name",
+        "type": "report",
+        "report": {
+          "template": "city_report"
+        }
+} 
+```
+
+#### HTML
+```type: html``` This will allow you to output HTML directly into the infoj field. 
+
+``` json 
+{
+        "field": "field_name",
+        "type": "html",
+        "fieldfx": "CONCAT('<a href=',field,'>Hyperlink</a></span>')"
+}
+```
+#### Textarea
+```type: textarea``` This will expand the output to ensure the whole data within that field is shown.
+
+``` json 
+{
+        "field": "field_name",
+        "type": "textarea"
+}
+```
+#### Images
+```type: images``` This will allow you to display images in the infoj.
+
+``` json 
+{
+        "field": "field_name",
+        "type": "images"
+}
+```
+
+#### Title
+```type: title``` This will allow you to generate a title within the infoj.
+
+``` json 
+{
+        "title": "Title",
+        "type": "title"
+}
+```
+
+#### Dataview
+```type: dataview``` This will allow you to output a chart or table to either the infoj or tabview. 
 <br> Please see the Dataviews section for more information.
-* ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. 
+
+#### Geometry
+```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. 
 <br>Within an infoj object of ```type: geometry``` you must provide a fieldfx of the geometry. ```fieldfx: ST_asGeoJSON(geom_4326)```
+
+``` json 
+{
+        "label": "Label",
+        "field": "field_name",
+        "fieldfx": "ST_asGeoJson(geom_4326)",
+        "type": "geometry",
+        "style": {
+          "strokeColor": "#e65100",
+          "fillColor": "#e65100",
+          "strokeWidth": 2,
+          "fillOpacity": 0.2
+        }
+}
+```
+
+#### Isoline HERE
+```type:isoline_here``` will call the HERE API to generate drivetime or walktime catchments around a point geometry, and store them to the db in the ```field``` provided.
+* ```label``` will provide a checkbox to toggle display of the catchment. 
+* ```fieldfx``` must be provided as ```ST_asGeoJSON(field_name)```.
+* ```params``` must be provided to call the API, ```minutes``` for the catchment size, and ```transportMode``` which can be either ```pedestrian``` or ```vehicle```.
+
+``` json 
+{
+        "label": "Label",
+        "field": "field_name",
+        "fieldfx": "ST_asGeoJson(field_name)",
+        "type": "isoline_here",
+        "params": {
+            "minutes": 10,
+            "transportMode": "pedestrian"
+        },
+        "style":
+        {
+            "strokeColor": "#f4511e",
+            "fillColor": "#fff",
+            "strokeWidth": 3,
+            "fillOpacity": 0
+        }
+}
+```
+#### Isoline Graphhopper
+```type:isoline_graphhopper``` will call the Geolytix Drivetime API to generate drivetime catchments around a point geometry, and store them to the db in the ```field``` provided.
+* ```label``` will provide a checkbox to toggle display of the catchment. 
+* ```fieldfx``` must be provided as ```ST_asGeoJSON(field_name)```.
+* ```params``` must be provided to call the API, ```minutes``` for the catchment size.
+``` json 
+{
+        "label": "Label",
+        "field": "field_name",
+        "fieldfx": "ST_asGeoJson(field_name)",
+        "type": "isoline_graphhopper",
+        "params": {
+            "minutes": 10,
+        },
+        "style":
+        {
+            "strokeColor": "#f4511e",
+            "fillColor": "#fff",
+            "strokeWidth": 3,
+            "fillOpacity": 0
+        }
+}
+```
+#### MVT Clone
+```type: mvt_clone``` allows you to create an infoj object from a different ```format: mvt``` layer. 
+<br>To use this, you must have a ```layer.json``` in the ```workspace.json``` that you wish to copy the thematic from. 
+<br>This infoj object will then create a tickbox and the thematic from the other ```layer.json``` when you select the location. 
+* ```zIndex``` (optional) - This allows control of the order of drawing. If the ```zIndex``` for the ```type: mvt_clone``` is higher than for the geometries on the location, then the ```type:mvt_clone``` thematic will be drawn on top. 
+* ```display``` (optional) - When set to ```true``` the thematic will load automatically when you click on a location.
+* ```layer``` - This is the layer that you wish to clone the thematic from.
+* ```label``` - This is the label associated with the checkbox in the infoj.
+* ```query``` - This is a query to select only the relevant geometries from the same table as is used in the layer to clone. <br> For instance if you click on a polygon and want to clone the thematic for hexagons that have a polygon_id associated to them, the query would be ```SELECT hexagons FROM table WHERE polygon_id=%{id}```.
+* ```queryparams``` - This is the parameters for the query.
+* ```theme``` - This is the theme you wish to clone from the layer, just copy it from the ```layer.json``` file directly. 
+``` json 
+{
+          "type": "mvt_clone",
+          "zIndex": 99,
+          "display": true,
+          "layer": "footfall_2021",
+          "label": "Footfall Count",
+          "query": "footfall_rp",
+          "queryparams": {
+            "id": true
+          },
+          "theme": {
+            "type": "graduated",
+            "field": "glx_ff_21",
+            "cat_arr": [
+              {
+                "value": "0",
+                "label": "0 - 5,000",
+                "style": {
+                  "fillColor": "#8BB9E4"
+                }
+              },
+              {
+                "value": "5000",
+                "label": "5,000 - 25,000",
+                "style": {
+                  "fillColor": "#a1ccbd"
+                }
+              }
+              ]
+              }
+}
+
+```
 
 ### Inline
 You can display infoj fields as inline using ```inline: true```, which means they will display in a 2x1 grid on the row in the infoj, with the title and field information on the same row. 
@@ -299,9 +507,11 @@ The default is ```skipNullValue: false``` meaning these fields with ```null``` o
 The default is ```skipFalsyValue: false``` meaning these fields with  ```0``` or ```false``` or empty fields will still be displayed.
 
 
-### Filters
+### Filter Types
 If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - make sure to apply an index to that field on the table on the database.
-* Numeric - creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values. For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+
+#### Numeric
+Creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values. For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
 ``` json
 "filter": {
         "type": "numeric",
@@ -309,7 +519,8 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
         "max": 123456.78
       }
 ```
-* Integer- creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values.Only works if the field to be filtered on is of ```type: integer```, For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+#### Integer
+Creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values. Only works if the field to be filtered on is of ```type: integer```, For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
 ``` json 
 "filter": {
         "type": "integer",
@@ -317,19 +528,28 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
         "max": 123456
       }
 ```
-* Match- creates a free text box that will filter on exactly what is provided in the text box with the database field value.
+#### Match
+Creates a free text box that will filter on exactly what is provided in the text box with the database field value.
+<br>By default this will search for your search term only ```search_term```.
+<br> To search for the search term and anything before it, add ```leading_wildcard: true```. This will search for ```%search_term```.
+
 ``` json  
 "filter": {
         "type": "match"
       }
 ```
-* Like- creates a free text box that will filter the database field value where the value contains the data provided in the free text box. 
+#### Like
+Creates a free text box that will filter the database field value where the value contains the data provided in the free text box. 
+<br>By default this will search for your search term and a wildcard for anything following it ```search_term%```.
+<br> To search for the search term anywhere in the field, add ```leading_wildcard: true```. This will search for ```%search_term%```.
 ``` json  
 "filter": {
         "type": "like"
       }
 ```
-* In- allows you to get all distinct values from the database field, removing the need to hard-code them in the configuration. You can also specify to use a dropdown here rather than checkboxes.
+#### In
+Returns all distinct values from the database field, removing the need to hard-code them in the configuration. 
+<br>You can also specify to use a dropdown here rather than checkboxes.
 ``` json  
 "filter": {
         "type": "in",
@@ -337,7 +557,8 @@ If a filter is taking a long time to load on the MAPP instance and it is a numer
         "dropdown": true
       }
 ```
-* Datetime- allows you to filter using a calendar which includes both the date calendar and date time.
+#### Datetime
+Provides a filter using a calendar which includes both the date calendar and date time.
 ``` json  
 "filter": {
         "type": "datetime"
@@ -647,7 +868,8 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
             "field": "field_name",
             "declutter": true,
             "overflow": true,
-            "display": false,
+            "display": true,
+            "count": true,
             "strokeColor": "#fff",
             "strokeWidth": 3,
             "minZoom": 9,
@@ -656,10 +878,12 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 ```
 * ```field: 'field_name'``` will provide a single field as the label.
 * ```template: 'template_name'``` will allow you to provide a custom query that can display multiple fields or change the display. 
-* ```display: true``` will set them to display automatically. 
+* ```display: true``` will set the label to display automatically. 
+* ```overflow: true``` for use on ```format: mvt``` layers, this will allow labels to expand beyond the polygon boundaries. 
 * ```minZoom``` will provide the minimum zoom of the map required to display labels.
 * ```maxZoom``` will provide the maximum zoom of the map required to display labels.
-* ```declutter: true``` will declutter the labels.
+* ```declutter: true``` for use on ```format: mvt``` layers, this will declutter the labels to prevent overlap.
+* ```count: true``` for use on ```format: cluster``` layers, this will add a count of the points within a cluster as the label.
 * ```strokeColor``` will provide the label colour.
 * ```strokeWidth``` will provide the stroke width around the label.
 
