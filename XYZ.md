@@ -203,14 +203,13 @@ The MongoDB provider expectst a params object to interface a Mongo database.coll
 params = {
   db: "workspace", // name of the mongo database. required
   collection: "dev", // name of the database collection. required
-  cmd: "findMany", // the function to be called from the collection. defaults to "findOne".
   query: {
     locales: {
       $exists:true
     }
-  }, // the query object provided with the cmd.
-  options: {}, // the options object provided with the cmd.
-  lang: {}, // the language object provided with the cmd.
+  }, // the query object provided with the findOne method.
+  options: {}, // the options object provided with the findOne method.
+  lang: {}, // the language object provided with the findOne method.
 }
 ```
 
