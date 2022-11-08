@@ -870,6 +870,7 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
             "overflow": true,
             "display": true,
             "count": true,
+            "fillColor": "#ee4b2b"
             "strokeColor": "#fff",
             "strokeWidth": 3,
             "minZoom": 9,
@@ -884,8 +885,9 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 * ```maxZoom``` will provide the maximum zoom of the map required to display labels.
 * ```declutter: true``` for use on ```format: mvt``` layers, this will declutter the labels to prevent overlap.
 * ```count: true``` for use on ```format: cluster``` layers, this will add a count of the points within a cluster as the label.
-* ```strokeColor``` will provide the label colour.
-* ```strokeWidth``` will provide the stroke width around the label.
+* ```fillColor``` will provide the label colour.
+* ```strokeColor``` will provide the label highlight colour.
+* ```strokeWidth``` will provide the stroke highlight width around the label.
 
 ### Themes
 The themes object allows us to provide a list of thematics to style on. 
