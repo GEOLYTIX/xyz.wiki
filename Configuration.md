@@ -870,7 +870,7 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
             "overflow": true,
             "display": true,
             "count": true,
-            "fillColor": "#ee4b2b"
+            "fillColor": "#ee4b2b",
             "strokeColor": "#fff",
             "strokeWidth": 3,
             "minZoom": 9,
