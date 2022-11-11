@@ -342,11 +342,11 @@ There are a range of customisation options you can provide, however the minimum 
 ```
 
 #### Dataview
-```type: dataview``` This will allow you to output a chart or table to either the infoj, tabview or a HTML location within a custom view (report).
+```type: dataview``` This will allow you to output a chart or table to the infoj, tabview or a HTML location within a custom view (report).
 
 ##### Table Infoj Dataview
 
-A Table Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
+A Table Dataview returns a table. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
 
 ``` json 
      {
