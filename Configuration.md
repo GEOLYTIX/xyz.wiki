@@ -343,7 +343,70 @@ There are a range of customisation options you can provide, however the minimum 
 
 #### Dataview
 ```type: dataview``` This will allow you to output a chart or table to either the infoj or tabview. 
-<br> Please see the Dataviews section for more information.
+
+##### Table Infoj Dataview
+``` json 
+     {
+      "label": "Table Infoj Dataview",
+      "type": "dataview",
+      "target": "location",
+      "query": "query_name",
+      "queryparams": {
+        "id": true
+      },
+      "table": {
+        "layout": "fitColumns",
+        "columns": [
+          {
+            "title": "Field",
+            "field": "field"
+          },
+          {
+            "title": "Value",
+            "field": "value"
+          }
+        ]
+      }
+    }
+```
+Here we can provide:
+
+* ```label```(optional) - This generates a checkbox with the name in the infoj, without the label the dataview cannot be toggled on/off.
+* ```target``` - This can be tabview (the tab at the bottom of the MAPP), location (the infoj), or a HTML location ('html-dataview'). <br> The HTML location is used when we wish to draw a chart directly into a report.
+* ```SkipEntry: true```(optional) - This is used when we wish to skip the drawing of the chart, this is used when we want to draw a dataview to a HTML location within a report. 
+* ```queryCheck: true```(optional) - This will check whether the query for the dataview returns data, and if not will disable the checkbox if one is provided, or hide the dataview from display. 
+* ```display: true```(optional) - This will set the dataview to automatically display, the default is false.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be id.
+ 
+#### Chart Infoj Dataview
+A Chart Dataview returns a table to the tabview. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
+
+``` json
+ {
+      "label": "Chart Infoj Dataview",
+      "type": "dataview",
+      "display": false,
+      "target": "location",
+      "query": "query_name",
+      "queryparams": {
+        "id": true
+      },
+      "chart": {
+        "options": {
+          "aspectRatio": 1.4,
+          "indexAxis": "x"
+        }
+      }
+ }
+```
+Here we can provide:
+
+* ```label```(optional) - This generates a checkbox with the name in the infoj, without the label the dataview cannot be toggled on/off.
+* ```target``` - This can be tabview (the tab at the bottom of the MAPP), location (the infoj), or a HTML location ('html-dataview'). <br> The HTML location is used when we wish to draw a chart directly into a report.
+* ```SkipEntry: true```(optional) - This is used when we wish to skip the drawing of the chart, this is used when we want to draw a dataview to a HTML location within a report. 
+* ```queryCheck: true```(optional) - This will check whether the query for the dataview returns data, and if not will disable the checkbox if one is provided, or hide the dataview from display. 
+* ```display: true```(optional) - This will set the dataview to automatically display, the default is false.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be id.
 
 #### Geometry
 ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. 
