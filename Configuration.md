@@ -342,9 +342,12 @@ There are a range of customisation options you can provide, however the minimum 
 ```
 
 #### Dataview
-```type: dataview``` This will allow you to output a chart or table to either the infoj or tabview. 
+```type: dataview``` This will allow you to output a chart or table to either the infoj, tabview or a HTML location within a custom view (report).
 
 ##### Table Infoj Dataview
+
+A Table Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
+
 ``` json 
      {
       "label": "Table Infoj Dataview",
@@ -378,8 +381,9 @@ Here we can provide:
 * ```display: true```(optional) - This will set the dataview to automatically display, the default is false.
 * ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be id.
  
-#### Chart Infoj Dataview
-A Chart Dataview returns a table to the tabview. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
+##### Chart Infoj Dataview
+
+A Chart Dataview returns a chart. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
 
 ``` json
  {
@@ -673,7 +677,7 @@ Here we can provide:
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
 #### Chart Dataview
-A Chart Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
+A Chart Dataview returns a chart to either the ```infoj``` or the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
 
 ```json 
   {
