@@ -935,6 +935,7 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 ``` json 
    "label": {
             "field": "field_name",
+            "title": "Display Labels",
             "overflow": true,
             "display": true,
             "count": true,
@@ -948,6 +949,7 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 * ```field: 'field_name'``` will provide a single field as the label.
 * ```template: 'template_name'``` will allow you to provide a custom query that can display multiple fields or change the display. 
 * ```display: true``` will set the label to display automatically. 
+* ```title``` will provide the label displayed on the checkbox, the default is 'Display Labels'.
 * ```overflow: true``` for use on ```format: mvt``` layers, this will allow labels to expand beyond the polygon boundaries. 
 * ```minZoom``` will provide the minimum zoom of the map required to display labels.
 * ```maxZoom``` will provide the maximum zoom of the map required to display labels.
