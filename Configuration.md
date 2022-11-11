@@ -707,7 +707,7 @@ It is also possible to edit field values within a location, and save these to th
     }
   ]
 ```
-If you wish to edit geometry, then we must specify this in the ```edit```` object. 
+If you wish to edit geometry, then we must specify this in the ```edit``` object. 
 ``` json 
   "infoj": [
      {
@@ -754,6 +754,7 @@ A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator 
               "target": "tabview",
               "display": true,
               "query": "query_name",
+              "placeholder": "No Data Available",
               "queryparams": {
                 "id": true
               },
@@ -778,6 +779,7 @@ Here we can provide:
 * ```Dataview Name``` - This generates a checkbox with the name provided in the Dataviews pane of the layer.
 * ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
+* ```placeholder```(optional) - This will display the text string to the user when no data is returned.
 * ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
