@@ -847,7 +847,7 @@ This is relevant only for ```cluster``` layers. You can provide a cluster style 
   "cluster":
         {
             "fillColor": "#0090C1",
-            "clusterScale": 1
+            "scale": 1
         }
 ```
 ### Fieldfx 
@@ -866,7 +866,6 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 ``` json 
    "label": {
             "field": "field_name",
-            "declutter": true,
             "overflow": true,
             "display": true,
             "count": true,
@@ -883,7 +882,6 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 * ```overflow: true``` for use on ```format: mvt``` layers, this will allow labels to expand beyond the polygon boundaries. 
 * ```minZoom``` will provide the minimum zoom of the map required to display labels.
 * ```maxZoom``` will provide the maximum zoom of the map required to display labels.
-* ```declutter: true``` for use on ```format: mvt``` layers, this will declutter the labels to prevent overlap.
 * ```count: true``` for use on ```format: cluster``` layers, this will add a count of the points within a cluster as the label.
 * ```fillColor``` will provide the label colour.
 * ```strokeColor``` will provide the label highlight colour.
