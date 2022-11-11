@@ -825,7 +825,10 @@ A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator 
               "queryparams": {
                 "id": true
               },
+              "viewport": true,
+              "mapChange": true,
               "table": {
+                "selectable": true,
                 "layout": "fitColumns",
                 "columns": [
                   {
@@ -847,6 +850,9 @@ Here we can provide:
 * ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
 * ```placeholder```(optional) - This will display the text string to the user when no data is returned.
+* ```selectable: true```(optional) - This will allow the rows to be selected and return the location in the left-hand panel. <br> This must be provided inside the ```tables``` object, and the query used must return an id column.
+* ```viewport: true```(optional) - This will only return locations within the viewport (the map window) display. <br> The query must contain `WHERE true ${viewport}' for this to work.
+* ```mapChange: true```(optional) - This will refresh the dataview each time you stop zooming or panning in the map display display.
 * ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
