@@ -362,11 +362,13 @@ A Table Dataview returns a table. This uses the [Tabulator Package](http://tabul
         "columns": [
           {
             "title": "Field",
-            "field": "field"
+            "field": "field",
+            "headerFilter": "like"
           },
           {
             "title": "Value",
-            "field": "value"
+            "field": "value",
+            "headerFilter": "like"
           }
         ]
       }
@@ -380,6 +382,7 @@ Here we can provide:
 * ```queryCheck: true```(optional) - This will check whether the query for the dataview returns data, and if not will disable the checkbox if one is provided, or hide the dataview from display. 
 * ```display: true```(optional) - This will set the dataview to automatically display, the default is false.
 * ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be id.
+* ```headerFilter``` - This must be either ```like``` or ```numeric```. This will add an input box to the column header allowing you to filter the data.
  
 ##### Chart Infoj Dataview
 
@@ -655,12 +658,12 @@ A Table Dataview returns a table to either the ```infoj``` or the ```tabview```.
                   {
                     "title": "Field",
                     "field": "field",
-                    "headerSort": false
+                    "headerFilter": "like"
                   },
                   {
                     "title": "Count",
                     "field": "value",
-                    "headerSort": false
+                    "headerFilter": "numeric"
                   }
                 ]
               }
@@ -675,6 +678,7 @@ Here we can provide:
 * ```display: false```(optional) - This generates the dataview and but hides it from display. By default this is ```true```.
 * ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+* ```headerFilter``` - This must be either ```like``` or ```numeric```. This will add an input box to the column header allowing you to filter the data.
 
 #### Chart Dataview
 A Chart Dataview returns a chart to either the ```infoj``` or the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
