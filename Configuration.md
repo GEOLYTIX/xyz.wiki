@@ -342,8 +342,78 @@ There are a range of customisation options you can provide, however the minimum 
 ```
 
 #### Dataview
-```type: dataview``` This will allow you to output a chart or table to either the infoj or tabview. 
-<br> Please see the Dataviews section for more information.
+```type: dataview``` This will allow you to output a chart or table to the infoj, tabview or a HTML location within a custom view (report).
+
+##### Table Infoj Dataview
+
+A Table Dataview returns a table. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
+
+``` json 
+     {
+      "label": "Table Infoj Dataview",
+      "type": "dataview",
+      "target": "location",
+      "query": "query_name",
+      "queryparams": {
+        "id": true
+      },
+      "table": {
+        "layout": "fitColumns",
+        "columns": [
+          {
+            "title": "Field",
+            "field": "field",
+            "headerFilter": "like"
+          },
+          {
+            "title": "Value",
+            "field": "value",
+            "headerFilter": "numeric"
+          }
+        ]
+      }
+    }
+```
+Here we can provide:
+
+* ```label```(optional) - This generates a checkbox with the name in the infoj, without the label the dataview cannot be toggled on/off.
+* ```target``` - This can be tabview (the tab at the bottom of the MAPP), location (the infoj), or a HTML location ('html-dataview'). <br> The HTML location is used when we wish to draw a chart directly into a report.
+* ```SkipEntry: true```(optional) - This is used when we wish to skip the drawing of the chart, this is used when we want to draw a dataview to a HTML location within a report. 
+* ```queryCheck: true```(optional) - This will check whether the query for the dataview returns data, and if not will disable the checkbox if one is provided, or hide the dataview from display. 
+* ```display: true```(optional) - This will set the dataview to automatically display, the default is false.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be id.
+* ```headerFilter``` - This must be either ```like``` or ```numeric```. This will add an input box to the column header allowing you to filter the data.
+ 
+##### Chart Infoj Dataview
+
+A Chart Dataview returns a chart. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
+
+``` json
+ {
+      "label": "Chart Infoj Dataview",
+      "type": "dataview",
+      "display": false,
+      "target": "location",
+      "query": "query_name",
+      "queryparams": {
+        "id": true
+      },
+      "chart": {
+        "options": {
+          "aspectRatio": 1.4,
+          "indexAxis": "x"
+        }
+      }
+ }
+```
+Here we can provide:
+
+* ```label```(optional) - This generates a checkbox with the name in the infoj, without the label the dataview cannot be toggled on/off.
+* ```target``` - This can be tabview (the tab at the bottom of the MAPP), location (the infoj), or a HTML location ('html-dataview'). <br> The HTML location is used when we wish to draw a chart directly into a report.
+* ```SkipEntry: true```(optional) - This is used when we wish to skip the drawing of the chart, this is used when we want to draw a dataview to a HTML location within a report. 
+* ```queryCheck: true```(optional) - This will check whether the query for the dataview returns data, and if not will disable the checkbox if one is provided, or hide the dataview from display. 
+* ```display: true```(optional) - This will set the dataview to automatically display, the default is false.
+* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be id.
 
 #### Geometry
 ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. 
@@ -588,12 +658,12 @@ A Table Dataview returns a table to either the ```infoj``` or the ```tabview```.
                   {
                     "title": "Field",
                     "field": "field",
-                    "headerSort": false
+                    "headerFilter": "like"
                   },
                   {
                     "title": "Count",
                     "field": "value",
-                    "headerSort": false
+                    "headerFilter": "numeric"
                   }
                 ]
               }
@@ -608,9 +678,10 @@ Here we can provide:
 * ```display: false```(optional) - This generates the dataview and but hides it from display. By default this is ```true```.
 * ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+* ```headerFilter``` - This must be either ```like``` or ```numeric```. This will add an input box to the column header allowing you to filter the data.
 
 #### Chart Dataview
-A Chart Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
+A Chart Dataview returns a chart to either the ```infoj``` or the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
 
 ```json 
   {
@@ -707,7 +778,7 @@ It is also possible to edit field values within a location, and save these to th
     }
   ]
 ```
-If you wish to edit geometry, then we must specify this in the ```edit```` object. 
+If you wish to edit geometry, then we must specify this in the ```edit``` object. 
 ``` json 
   "infoj": [
      {
@@ -754,10 +825,14 @@ A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator 
               "target": "tabview",
               "display": true,
               "query": "query_name",
+              "placeholder": "No Data Available",
               "queryparams": {
                 "id": true
               },
+              "viewport": true,
+              "mapChange": true,
               "table": {
+                "selectable": true,
                 "layout": "fitColumns",
                 "columns": [
                   {
@@ -778,6 +853,10 @@ Here we can provide:
 * ```Dataview Name``` - This generates a checkbox with the name provided in the Dataviews pane of the layer.
 * ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
+* ```placeholder```(optional) - This will display the text string to the user when no data is returned.
+* ```selectable: true```(optional) - This will allow the rows to be selected and return the location in the left-hand panel. <br> This must be provided inside the ```tables``` object, and the query used must return an id column.
+* ```viewport: true```(optional) - This will only return locations within the viewport (the map window) display. <br> The query must contain `WHERE true ${viewport}' for this to work.
+* ```mapChange: true```(optional) - This will refresh the dataview each time you stop zooming or panning in the map display display.
 * ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
@@ -842,12 +921,12 @@ For points we recommend using a ```scale```
 ```
 
 ### Cluster
-This is relevant only for ```cluster``` layers. You can provide a cluster style that is used when clustering points on the map.
+This is relevant only for ```cluster``` layers. You can provide a cluster style that is used when clustering points on the map.<br>If the default styling is an SVG and the cluster as a non-SVG, make sure to add ```svg: null``` to the ```cluster``` object to allow this.
 ``` json
   "cluster":
         {
             "fillColor": "#0090C1",
-            "clusterScale": 1
+            "scale": 1
         }
 ```
 ### Fieldfx 
@@ -866,10 +945,11 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 ``` json 
    "label": {
             "field": "field_name",
-            "declutter": true,
+            "title": "Display Labels",
             "overflow": true,
             "display": true,
             "count": true,
+            "fillColor": "#ee4b2b",
             "strokeColor": "#fff",
             "strokeWidth": 3,
             "minZoom": 9,
@@ -879,13 +959,14 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 * ```field: 'field_name'``` will provide a single field as the label.
 * ```template: 'template_name'``` will allow you to provide a custom query that can display multiple fields or change the display. 
 * ```display: true``` will set the label to display automatically. 
+* ```title``` will provide the label displayed on the checkbox, the default is 'Display Labels'.
 * ```overflow: true``` for use on ```format: mvt``` layers, this will allow labels to expand beyond the polygon boundaries. 
 * ```minZoom``` will provide the minimum zoom of the map required to display labels.
 * ```maxZoom``` will provide the maximum zoom of the map required to display labels.
-* ```declutter: true``` for use on ```format: mvt``` layers, this will declutter the labels to prevent overlap.
 * ```count: true``` for use on ```format: cluster``` layers, this will add a count of the points within a cluster as the label.
-* ```strokeColor``` will provide the label colour.
-* ```strokeWidth``` will provide the stroke width around the label.
+* ```fillColor``` will provide the label colour.
+* ```strokeColor``` will provide the label highlight colour.
+* ```strokeWidth``` will provide the stroke highlight width around the label.
 
 ### Themes
 The themes object allows us to provide a list of thematics to style on. 
