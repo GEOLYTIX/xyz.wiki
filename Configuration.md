@@ -368,7 +368,7 @@ A Table Dataview returns a table. This uses the [Tabulator Package](http://tabul
           {
             "title": "Value",
             "field": "value",
-            "headerFilter": "like"
+            "headerFilter": "numeric"
           }
         ]
       }
