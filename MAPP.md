@@ -143,56 +143,49 @@ The infotip method creates a `.popup` element with _params.content_ provided as 
 
 ## interactions
 
-The Mapview() decorator method binds interactions as `mapview.interactions:{}`. The current interaction is assigned as `mapview.interaction:{}`. An interaction must first complete the current interaction by calling `mapview.interaction?.finish()` before assigning itself as current. Any interaction pointer events must be unassigned in the execution of the **finish()** method.
+The [Mapview()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#mapviewmapview) decorator method binds interactions as `mapview.interactions:{}`.
 
-The params argument passed to an interaction will be assigned to the interaction object itself before the interaction is set as current `mapview.interaction:{}`.
+The current interaction is assigned as `mapview.interaction:{}`.
+
+Calling the default method exported from an interaction module will assign the params provided to the interaction defaults as `_this`.
+
+The interaction `_this` will be set as the current interaction `mapview.interaction` after calling the finish method of the current interaction `mapview.interaction.finish()`.
+
+Any event listener which are assigned to the mapview.Map and it's target element must be unset when an interaction is finished.
 
 ### [draw(params)](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/draw.mjs)
 
 The draw method provides an interface to assign an [OL draw interaction](https://openlayers.org/en/latest/apidoc/module-ol_interaction_Draw.html) to the mapview.Map{} element.
 
-The params argument will be assigned to the draw interaction object, allowing to override any of the default methods.
+The draw context menu will be assigned to the drawend event of the interaction.
 
-```js
-  const draw = Object.assign({
+A drawend method can be assigned as params to be executed before the context menu.
 
-    // Interaction methods are bound to the mapview.
-    mapview: this,
+An onchange event will be assigned to the draw geometry in the drawstart event of the interaction. The onchange event will execute a tooltip method assigned to the interaction.
 
-    // Type definition for the OL interaction.
-    type: 'draw',
+The default draw condition is listening for the button of the original event. A right click will remove the most recent vertex of the drawing geometry.
 
-    // Method to finish / cancel the interaction.
-    finish,
+An array of methods assigned as conditions[] will be executed by the draw condition method.
 
-    // Method to return draw geometry as geojson.
-    getFeature,
-  
-    // Interaction geometry format.
-    format: new ol.format.GeoJSON(),
-  
-    // Interaction draw layer.
-    Layer: new ol.layer.Vector(),
+A callback method assigned in the params will be executed by the finish() method.
 
-    // Bind context menu from mapp ui elements.
-    contextMenu: mapp.ui?.elements.contextMenu.draw.bind(mapview),
+A snap interaction will be assigned to the mapview if the snap flag is set in the params.
 
-    // Array to store vertices of draw geometry.
-    vertices: [],
-  
-    // OL Style for interaction layer / geometry.
-    style: new ol.style.Style()
+### [modify](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/modify.mjs)
 
-  }, params)
-```
+The modify method provides an interface to assign an [OL modify interaction](https://openlayers.org/en/latest/apidoc/module-ol_interaction_Modify-Modify.html) to the mapview.Map{} element.
 
-The current interaction mapview.interaction{} will be finished before the draw interaction is assigned to the mapview.Map{}.
+The modify context menu will be assigned to the modifyend event of the interaction.
 
-A draw.callback() method will be called from the draw.finish() method.
+Selecting a vertex during the modify interaction will create a popup with the option to remove this vertex.
 
-A draw.condition() method or an array of draw.conditions[] methods will executed from the OL geometry condition method.
+A callback method assigned in the params will be executed by the finish() method.
 
-A popup will be displayed if the draw.tooltip{} is configured.
+A snap interaction will be assigned to the mapview if the snap flag is set in the params.
+
+### [snap](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/snap.mjs)
+
+The [OL snap interaction](https://openlayers.org/en/latest/apidoc/module-ol_interaction_Snap-Snap.html) will be set on the mapview in addition to a draw or modify interaction if the params for either interaction has a `snap:true` flag. MVT layer have a snapSource in order for snapping to work with vector tile geometries. 
 
 ### [highlight](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/highlight.mjs)
 
@@ -205,23 +198,6 @@ The default **highlight()** method will assign the highlighted feature as `inter
 The **clear()** method removes the `interaction.current:{}` assignment and resets the styling of associated feature and layer.
 
 The **singleClick()** event method will emulate a pointerMove() event to determine which feature should be highlighted. The **getLocation()** method is called from the singleClick event. The default getLocation() method which is called from the singleClick will call [mapp.location.get()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#get) with properties from the current highlight feature. mapp.location.nnearest() will be called if the feature consists of multiple locations.
-
-```js
-const interaction = Object.assign({
- type: 'highlight',
- finish, // finish highlight interaction
- clear, // clears current highlight in map
- highlight, // callback for highlight event
- getLocation, // callback for getLocation event
- hitTolerance: 5, // in pixel
- candidateKeys: new Set(),
- layerFilter: L => Object.values(mapview.layers).some(layer => layer.qID && layer.L === L)
-}, params)
-```
-
-### [modify](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/modify.mjs)
-
-The modify interaction provides access to OL modify tools to modify a provided input geometry. 
 
 ### [zoom](https://github.com/GEOLYTIX/xyz/blob/v4/lib/mapview/interactions/zoom.mjs)
 
