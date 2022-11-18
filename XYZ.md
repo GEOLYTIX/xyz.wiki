@@ -119,7 +119,7 @@ Overwrites the default Regular Expression used to validate password complexity i
 
 A comma seperated string of terms for the [logger](https://github.com/GEOLYTIX/xyz/wiki/XYZ#logger) utility.
 
-# [api](https://github.com/GEOLYTIX/xyz/blob/v4/api/api.js)
+# [api](https://github.com/GEOLYTIX/xyz/blob/main/api/api.js)
 
 The API script requires all endpoint modules. All routed [http.ClientRequest](https://nodejs.org/api/http.html#class-httpclientrequest) (and [http.ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse)) must pass as arguments through the async method exported from this module.
 
@@ -141,15 +141,15 @@ All other modules require access to the workspace. The [workspace.cache](https:/
 
 A request which does not match any XYZ API is passed with the default view template to the [View API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#view).
 
-# [layer](https://github.com/GEOLYTIX/xyz/blob/v4/mod/layer/_layer.js)
+# [layer](https://github.com/GEOLYTIX/xyz/blob/main/mod/layer/_layer.js)
 
 Layer API modules will validate request parameter. No SQL may be sent as request parameter. Filter provided as a stringified JSON which will be transformed by the [sqlFilter](https://github.com/GEOLYTIX/xyz/wiki/XYZ#sqlfilter) module for requests to the data source. Roles assigned to the request params user object will be evaluated by the [roles](https://github.com/GEOLYTIX/xyz/wiki/XYZ#roles) module.
 
-## [cluster](https://github.com/GEOLYTIX/xyz/blob/v4/mod/layer/cluster.js)
+## [cluster](https://github.com/GEOLYTIX/xyz/blob/main/mod/layer/cluster.js)
 
 The layer.cluster module serves the cluster endpoint. The module will check for roles and filter params before building a query string to be sent to the layers database connection.
 
-## [geojson](https://github.com/GEOLYTIX/xyz/blob/v4/mod/layer/geojson.js)
+## [geojson](https://github.com/GEOLYTIX/xyz/blob/main/mod/layer/geojson.js)
 
 The Geojson API returns an array of geojson features.
 
@@ -159,43 +159,43 @@ The Geojson API returns an array of geojson features.
 
 `layer.properties` will assign feature properties.
 
-## [grid](https://github.com/GEOLYTIX/xyz/blob/v4/mod/layer/grid.js)
+## [grid](https://github.com/GEOLYTIX/xyz/blob/main/mod/layer/grid.js)
 
-## [mvt](https://github.com/GEOLYTIX/xyz/blob/v4/mod/layer/mvt.js)
+## [mvt](https://github.com/GEOLYTIX/xyz/blob/main/mod/layer/mvt.js)
 
-# [location](https://github.com/GEOLYTIX/xyz/blob/v4/mod/location/_location.js)
+# [location](https://github.com/GEOLYTIX/xyz/blob/main/mod/location/_location.js)
 
-## [delete](https://github.com/GEOLYTIX/xyz/blob/v4/mod/location/delete.js)
+## [delete](https://github.com/GEOLYTIX/xyz/blob/main/mod/location/delete.js)
 
-## [get](https://github.com/GEOLYTIX/xyz/blob/v4/mod/location/get.js)
+## [get](https://github.com/GEOLYTIX/xyz/blob/main/mod/location/get.js)
 
-## [new](https://github.com/GEOLYTIX/xyz/blob/v4/mod/location/new.js)
+## [new](https://github.com/GEOLYTIX/xyz/blob/main/mod/location/new.js)
 
 The Location API /new endpoint requires string parameter for the locale, layer, and table. The location's geometry must be provided as stringified JSON in POST request body.
 
 The new method will insert the new location into the specified layer table and returns an ID generated from a table constraint on the ID field specified in the layer configuration.
 
-## [update](https://github.com/GEOLYTIX/xyz/blob/v4/mod/location/update.js)
+## [update](https://github.com/GEOLYTIX/xyz/blob/main/mod/location/update.js)
 
 The update method will run an update query on location defined by it's locale, layer, table, and id parameter.
 
 The fields and their updated values must be provided as stringified JSON in the request's POST body.
 
-# [provider](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/_provider.js)
+# [provider](https://github.com/GEOLYTIX/xyz/blob/main/mod/provider/_provider.js)
 
 Provider modules allow redirection of requests from other modules to external APIs or the process file system.
 
-## [cloudfront](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/cloudfront.js)
+## [cloudfront](https://github.com/GEOLYTIX/xyz/blob/main/mod/provider/cloudfront.js)
 
 The cloudfront module provides an interface to the [AWS-SDK](https://www.npmjs.com/package/aws-sdk). The cloudfront module can either return a [signedURL](https://aws.amazon.com/blogs/developer/generate-presigned-url-modular-aws-sdk-javascript/) if the `signedURL=true` URL parameter is set in a request to the API. Otherwise the module will the fetch a file from the signed URL and return the file content as text or JSON. A private key file must be provided in the process root directory to provide access to private cloudfront resources. The name of the key file, excluding the .pem extension must be provided as the process.env.KEY_CLOUDFRONT environment variable.
 
-## [cloudinary](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/cloudinary.js)
+## [cloudinary](https://github.com/GEOLYTIX/xyz/blob/main/mod/provider/cloudinary.js)
 
-## [file](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/file.js)
+## [file](https://github.com/GEOLYTIX/xyz/blob/main/mod/provider/file.js)
 
 The File API allows access to the process file system. The root for file locator strings is set to the process / repository root. It is possible to step into the parent directory by prefixing the locator path with `..`.
 
-## [mongodb](https://github.com/GEOLYTIX/xyz/blob/v4/mod/provider/mongodb.js)
+## [mongodb](https://github.com/GEOLYTIX/xyz/blob/main/mod/provider/mongodb.js)
 
 The MongoDB provider expectst a params object to interface a Mongo database.collection. The db and collection parameter are required. The `MONGODB` environment variable must be defined as a connection string in order to establish a connection with the MongoDB.
 
@@ -223,13 +223,13 @@ params = {
 
 ## views
 
-# [user](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/_user.js)
+# [user](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/_user.js)
 
-## [acl](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/acl.js)
+## [acl](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/acl.js)
 
-## [admin](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/admin.js)
+## [admin](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/admin.js)
 
-## [auth](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/auth.js)
+## [auth](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/auth.js)
 
 The user.auth method checks for a token provided either as URL parameter or in a cookie. The async module method will attempt to verify the token signature with using the [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken) library. 
 
@@ -241,57 +241,57 @@ A cookie with a signed token is set on the response header once an URL parameter
 
 The user.auth method returns the user object once a token signature has been verified.
 
-## [cookie](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/cookie.js)
+## [cookie](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/cookie.js)
 
-## [delete](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/delete.js)
+## [delete](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/delete.js)
 
-## [key](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/key.js)
+## [key](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/key.js)
 
-## [list](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/list.js)
+## [list](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/list.js)
 
-## [log](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/log.js)
+## [log](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/log.js)
 
-## [login](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/login.js)
+## [login](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/login.js)
 
-## [register](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/register.js)
+## [register](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/register.js)
 
-## [saml](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/saml.js)
+## [saml](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/saml.js)
 
-## [token](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/token.js)
+## [token](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/token.js)
 
-## [update](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/update.js)
+## [update](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/update.js)
 
-## [verify](https://github.com/GEOLYTIX/xyz/blob/v4/mod/user/verify.js)
+## [verify](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/verify.js)
 
-# [workspace](https://github.com/GEOLYTIX/xyz/blob/v4/mod/workspace/_workspace.js)
+# [workspace](https://github.com/GEOLYTIX/xyz/blob/main/mod/workspace/_workspace.js)
 
-## [assignDefaults](https://github.com/GEOLYTIX/xyz/blob/v4/mod/workspace/assignDefaults.js)
+## [assignDefaults](https://github.com/GEOLYTIX/xyz/blob/main/mod/workspace/assignDefaults.js)
 
-## [assignTemplates](https://github.com/GEOLYTIX/xyz/blob/v4/mod/workspace/assignTemplates.js)
+## [assignTemplates](https://github.com/GEOLYTIX/xyz/blob/main/mod/workspace/assignTemplates.js)
 
-## [cache](https://github.com/GEOLYTIX/xyz/blob/v4/mod/workspace/cache.js)
+## [cache](https://github.com/GEOLYTIX/xyz/blob/main/mod/workspace/cache.js)
 
 The workspace will be cached by the Workspace API module. A timestamp is assigned to the workspace after the workspace object has been fetched from source, with defaults and templates being assigned. The workspace will be created if the time passed since the last caching exceeds the `WORKSPACE_AGE` environment variable in milliseconds. 
 
-## [defaults](https://github.com/GEOLYTIX/xyz/blob/v4/mod/workspace/defaults.js)
+## [defaults](https://github.com/GEOLYTIX/xyz/blob/main/mod/workspace/defaults.js)
 
-## [httpsAgent](https://github.com/GEOLYTIX/xyz/blob/v4/mod/workspace/httpsAgent.js)
+## [httpsAgent](https://github.com/GEOLYTIX/xyz/blob/main/mod/workspace/httpsAgent.js)
 
-# [gazetteer](https://github.com/GEOLYTIX/xyz/blob/v4/mod/gazetteer.js)
+# [gazetteer](https://github.com/GEOLYTIX/xyz/blob/main/mod/gazetteer.js)
 
-# [proxy](https://github.com/GEOLYTIX/xyz/blob/v4/mod/proxy.js)
+# [proxy](https://github.com/GEOLYTIX/xyz/blob/main/mod/proxy.js)
 
-# [query](https://github.com/GEOLYTIX/xyz/blob/v4/mod/query.js)
+# [query](https://github.com/GEOLYTIX/xyz/blob/main/mod/query.js)
 
-# [view](https://github.com/GEOLYTIX/xyz/blob/v4/mod/view.js)
+# [view](https://github.com/GEOLYTIX/xyz/blob/main/mod/view.js)
 
 # utils
 
-## [clone](https://github.com/GEOLYTIX/xyz/blob/v4/mod/utils/clone.js)
+## [clone](https://github.com/GEOLYTIX/xyz/blob/main/mod/utils/clone.js)
 
-## [dbs](https://github.com/GEOLYTIX/xyz/blob/v4/mod/utils/dbs.js)
+## [dbs](https://github.com/GEOLYTIX/xyz/blob/main/mod/utils/dbs.js)
 
-## [logger](https://github.com/GEOLYTIX/xyz/blob/v4/mod/utils/logger.js)
+## [logger](https://github.com/GEOLYTIX/xyz/blob/main/mod/utils/logger.js)
 
 The logger module receives a message `msg` and term `log` as arguments. The message will be logged if a set from the split [process.env.LOGS](https://github.com/GEOLYTIX/xyz/wiki/XYZ#logs) has the log term provided with the message. If not, the logger module will return.
 
@@ -299,12 +299,12 @@ Valid logger terms are `req`, `req_url`, `query`, `query_params`, `mvt`, `saml_r
 
 The message can be written to the Logflare API if a valid source and API key are defined in the process.env.KEY_LOGFLARE variable. Otherwise the message will be passed as argument to console.log().
 
-## [mailer](https://github.com/GEOLYTIX/xyz/blob/v4/mod/utils/mailer.js)
+## [mailer](https://github.com/GEOLYTIX/xyz/blob/main/mod/utils/mailer.js)
 
-## [merge](https://github.com/GEOLYTIX/xyz/blob/v4/mod/utils/merge.js)
+## [merge](https://github.com/GEOLYTIX/xyz/blob/main/mod/utils/merge.js)
 
-## [roles](https://github.com/GEOLYTIX/xyz/blob/v4/mod/utils/roles.js)
+## [roles](https://github.com/GEOLYTIX/xyz/blob/main/mod/utils/roles.js)
 
-## [sqlFilter](https://github.com/GEOLYTIX/xyz/blob/v4/mod/utils/sqlFilter.js)
+## [sqlFilter](https://github.com/GEOLYTIX/xyz/blob/main/mod/utils/sqlFilter.js)
 
-## [validateRequestParams](https://github.com/GEOLYTIX/xyz/blob/v4/mod/utils/validateRequestParams.js)
+## [validateRequestParams](https://github.com/GEOLYTIX/xyz/blob/main/mod/utils/validateRequestParams.js)
