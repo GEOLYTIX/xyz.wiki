@@ -355,7 +355,8 @@ A Table Dataview returns a table. This uses the [Tabulator Package](http://tabul
       "target": "location",
       "query": "query_name",
       "queryparams": {
-        "id": true
+        "id": true,
+        "table": true
       },
       "table": {
         "layout": "fitColumns",
@@ -381,7 +382,9 @@ Here we can provide:
 * ```SkipEntry: true```(optional) - This is used when we wish to skip the drawing of the chart, this is used when we want to draw a dataview to a HTML location within a report. 
 * ```queryCheck: true```(optional) - This will check whether the query for the dataview returns data, and if not will disable the checkbox if one is provided, or hide the dataview from display. 
 * ```display: true```(optional) - This will set the dataview to automatically display, the default is false.
-* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be id.
+* ```queryparams``` - This provides the parameters you wish to pass to a query. 
+<br> This is typically ```id: true``` to select just information for a particular location.
+<br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
 * ```headerFilter``` - This must be either ```like``` or ```numeric```. This will add an input box to the column header allowing you to filter the data.
  
 ##### Chart Infoj Dataview
@@ -396,7 +399,8 @@ A Chart Dataview returns a chart. This uses the [ChartJS Package](https://www.ch
       "target": "location",
       "query": "query_name",
       "queryparams": {
-        "id": true
+        "id": true,
+        "table": true
       },
       "chart": {
         "options": {
@@ -413,7 +417,9 @@ Here we can provide:
 * ```SkipEntry: true```(optional) - This is used when we wish to skip the drawing of the chart, this is used when we want to draw a dataview to a HTML location within a report. 
 * ```queryCheck: true```(optional) - This will check whether the query for the dataview returns data, and if not will disable the checkbox if one is provided, or hide the dataview from display. 
 * ```display: true```(optional) - This will set the dataview to automatically display, the default is false.
-* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be id.
+* ```queryparams``` - This provides the parameters you wish to pass to a query. 
+<br> This is typically ```id: true``` to select just information for a particular location.
+<br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
 
 #### Geometry
 ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. 
