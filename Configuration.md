@@ -356,7 +356,8 @@ A Table Dataview returns a table. This uses the [Tabulator Package](http://tabul
       "query": "query_name",
       "queryparams": {
         "id": true,
-        "table": true
+        "table": true,
+        "filter": true
       },
       "table": {
         "layout": "fitColumns",
@@ -385,6 +386,7 @@ Here we can provide:
 * ```queryparams``` - This provides the parameters you wish to pass to a query. 
 <br> This is typically ```id: true``` to select just information for a particular location.
 <br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
+<br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 * ```headerFilter``` - This must be either ```like``` or ```numeric```. This will add an input box to the column header allowing you to filter the data.
  
 ##### Chart Infoj Dataview
@@ -400,7 +402,8 @@ A Chart Dataview returns a chart. This uses the [ChartJS Package](https://www.ch
       "query": "query_name",
       "queryparams": {
         "id": true,
-        "table": true
+        "table": true, 
+        "filter": true
       },
       "chart": {
         "options": {
@@ -420,6 +423,7 @@ Here we can provide:
 * ```queryparams``` - This provides the parameters you wish to pass to a query. 
 <br> This is typically ```id: true``` to select just information for a particular location.
 <br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
+<br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the quer
 
 #### Geometry
 ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. 
@@ -656,7 +660,9 @@ A Table Dataview returns a table to either the ```infoj``` or the ```tabview```.
               "display": false,
               "query": "query_name",
               "queryparams": {
-                "id": true
+                "id": true,
+                "table": true,
+                "filter: true
               },
               "table": {
                 "layout": "fitColumns",
@@ -682,8 +688,10 @@ Here we can provide:
 * ```target: location``` - This generates the dataview in the ```infoj```. 
 * ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: false```(optional) - This generates the dataview and but hides it from display. By default this is ```true```.
-* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
-<br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+* ```queryparams``` - This provides the parameters you wish to pass to a query. 
+<br> This is typically ```id: true``` to select just information for a particular location.
+<br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
+<br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 * ```headerFilter``` - This must be either ```like``` or ```numeric```. This will add an input box to the column header allowing you to filter the data.
 
 #### Chart Dataview
@@ -697,7 +705,9 @@ A Chart Dataview returns a chart to either the ```infoj``` or the ```tabview```.
       "display": false,
       "query": "query_name",
       "queryparams": {
-        "id": true
+        "id": true,
+        "table": true,
+        "filter": true
       },
       "chart": {
         "options": {
@@ -714,8 +724,10 @@ Here we can provide:
 * ```target: location``` - This generates the dataview in the ```infoj```. 
 * ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: false```(optional) - This generates the dataview and but hides it from display. By default this is ```true```.
-* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
-<br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+* ```queryparams``` - This provides the parameters you wish to pass to a query. 
+<br> This is typically ```id: true``` to select just information for a particular location.
+<br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
+<br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 
 ### ObjectAssignFromField
 * This allows you to use a query to build a json_object that can then be passed into an object in the ```infoj```.
@@ -833,7 +845,8 @@ A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator 
               "query": "query_name",
               "placeholder": "No Data Available",
               "queryparams": {
-                "id": true
+                "table": true,
+                "filter": true
               },
               "viewport": true,
               "mapChange": true,
@@ -863,7 +876,9 @@ Here we can provide:
 * ```selectable: true```(optional) - This will allow the rows to be selected and return the location in the left-hand panel. <br> This must be provided inside the ```tables``` object, and the query used must return an id column.
 * ```viewport: true```(optional) - This will only return locations within the viewport (the map window) display. <br> The query must contain `WHERE true ${viewport}' for this to work.
 * ```mapChange: true```(optional) - This will refresh the dataview each time you stop zooming or panning in the map display display.
-* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
+* ```queryparams``` - This provides the parameters you wish to pass to a query. 
+<br> You can provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
+<br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
 ### Chart Dataview
@@ -875,7 +890,8 @@ A Chart Dataview returns a table to the ```tabview```. This uses the [ChartJS Pa
               "display": true,
               "query": "query_name",
               "queryparams": {
-                "id": true
+                "table": true,
+                "filter": true
               },
       "chart": {
         "options": {
@@ -889,8 +905,9 @@ Here we can provide:
 * ```Dataview Name``` - This generates a checkbox with the name provided in the Dataviews pane of the layer.
 * ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
-* ```queryparams``` - This provides the parameters you wish to pass to a query, often this will just be ```id```. 
-<br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
+* ```queryparams``` - This provides the parameters you wish to pass to a query. 
+<br> You can provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
+<br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 
 ## Style
 The style object allows us to provide thematics, geometry styling and labelling to the map geometry.
