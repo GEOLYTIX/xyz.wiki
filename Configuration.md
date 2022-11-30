@@ -538,6 +538,20 @@ Here we can provide:
 
 ```
 
+#### Update Entry
+```type: update_entry``` allows you to set the email address of the client who last edited a location to a field on the database. 
+``` json
+{
+            "type": "update_entry",
+            "params": {
+                "field": "last_change_user"
+            }
+}
+```
+
+You must provide: 
+* ```params``` which contains the ```field``` that you wish to store the email address into. 
+
 ### Inline
 You can display infoj fields as inline using ```inline: true```, which means they will display in a 2x1 grid on the row in the infoj, with the title and field information on the same row. 
 If you do not provide ```inline: true``` it will be set to ```false``` (default) which means they will display underneath the infoj field title. 
