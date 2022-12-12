@@ -85,11 +85,15 @@ You can also provide a datasets array to the gazetteer object which will allow y
 }
 ```
 
-```view``` is used to provide the centre of the map view.
+```view``` is used to provide the centre of the map view. 
+* ```lat``` is the latitude.
+* ```lng``` is the longitude.
+* ```z``` is the zoom level to which you wish the map view to initially load at. 
 ```json 
 "view": {
 	"lat": 91,
-	"lng": 91
+	"lng": 91,
+        "z": 15
 }
 
 ```
