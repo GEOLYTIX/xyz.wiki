@@ -662,91 +662,6 @@ Provides a filter using a calendar which includes both the date calendar and dat
         "type": "datetime"
       }
 ```
-### Location Dataview
-A location Dataview is linked to a particular geometry location. Here the query used to create the dataview would have a ```WHERE``` clause, such as ```WHERE id=%{id}```. Which means we take the ```id``` of the location that has been clicked.
-
-These Location Dataviews are created within the ```infoj``` object in the layer.json file.
-
-#### Table Dataview
-A Table Dataview returns a table to either the ```infoj``` or the ```tabview```. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
-
-```json 
- {
-              "label": "Label",
-              "type": "dataview",
-              "target": "location",
-              "display": false,
-              "query": "query_name",
-              "queryparams": {
-                "id": true,
-                "table": true,
-                "filter: true
-              },
-              "table": {
-                "layout": "fitColumns",
-                "columns": [
-                  {
-                    "title": "Field",
-                    "field": "field",
-                    "headerFilter": "like"
-                  },
-                  {
-                    "title": "Count",
-                    "field": "value",
-                    "headerFilter": "numeric"
-                  }
-                ]
-              }
-   }
-```
-Here we can provide: 
-* ```label``` (optional) - This generates a checkbox with the label for the user to toggle display of this dataview. 
-<br>Without it the dataview will just automatically display.
-* ```type: dataview``` - This provides the type of the ```infoj``` object.
-* ```target: location``` - This generates the dataview in the ```infoj```. 
-* ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
-* ```display: false```(optional) - This generates the dataview and but hides it from display. By default this is ```true```.
-* ```queryparams``` - This provides the parameters you wish to pass to a query. 
-<br> This is typically ```id: true``` to select just information for a particular location.
-<br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
-<br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
-* ```headerFilter``` - This must be either ```like``` or ```numeric```. This will add an input box to the column header allowing you to filter the data.
-
-#### Chart Dataview
-A Chart Dataview returns a chart to either the ```infoj``` or the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
-
-```json 
-  {
-      "label": "Label Name",
-      "type": "dataview",
-      "target": "location",
-      "display": false,
-      "query": "query_name",
-      "queryparams": {
-        "id": true,
-        "table": true,
-        "filter": true
-      },
-      "chart": {
-        "options": {
-          "aspectRatio": 1.4,
-          "indexAxis": "x"
-        }
-      }
-    }
-```
-Here we can provide: 
-* ```label``` (optional) - This generates a checkbox with the label for the user to toggle display of this dataview. 
-<br>Without it the dataview will just automatically display.
-* ```type: dataview``` - This provides the type of the ```infoj``` object.
-* ```target: location``` - This generates the dataview in the ```infoj```. 
-* ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
-* ```display: false```(optional) - This generates the dataview and but hides it from display. By default this is ```true```.
-* ```queryparams``` - This provides the parameters you wish to pass to a query. 
-<br> This is typically ```id: true``` to select just information for a particular location.
-<br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
-<br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
-
 ### ObjectAssignFromField
 * This allows you to use a query to build a json_object that can then be passed into an object in the ```infoj```.
 * This is particularly useful if you wish to define the title using values that may change (ie you wish to display the year from a year field that can be updated). 
@@ -868,6 +783,13 @@ A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator 
               },
               "viewport": true,
               "mapChange": true,
+              "events": {
+                  "rowClick": "select",
+                  "rowDblClick": {
+                     "util": "select",
+                     "zoomToLocation": true
+                  }
+              },
               "table": {
                 "selectable": true,
                 "layout": "fitColumns",
@@ -891,7 +813,9 @@ Here we can provide:
 * ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
 * ```placeholder```(optional) - This will display the text string to the user when no data is returned.
-* ```selectable: true```(optional) - This will allow the rows to be selected and return the location in the left-hand panel. <br> This must be provided inside the ```tables``` object, and the query used must return an id column.
+* ```selectable: true```(optional) - This will allow the rows to be highlighted on hover <br> This must be provided inside the ```tables``` object, and the query used must return an id column.
+* AS OF V4.1.0 - ```selectable: true``` must also be paired with the ```events``` object. 
+* ```events``` - This allows you to provide any Tabulator event and a function to run when that event occurs. <br> Typically we would want to provide ```rowClick: select``` but extending this to provide on double click, select and also zoom to that location is possible. 
 * ```viewport: true```(optional) - This will only return locations within the viewport (the map window) display. <br> The query must contain `WHERE true ${viewport}' for this to work.
 * ```mapChange: true```(optional) - This will refresh the dataview each time you stop zooming or panning in the map display display.
 * ```queryparams``` - This provides the parameters you wish to pass to a query. 
