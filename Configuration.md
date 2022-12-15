@@ -389,7 +389,7 @@ Here we can provide:
 * ```display: true```(optional) - This will set the dataview to automatically display, the default is false.
 * ```queryparams``` - This provides the parameters you wish to pass to a query. 
 <br> This is typically ```id: true``` to select just information for a particular location.
-<br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
+<br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. <br> This requires the SQL query to contain ```FROM ${table}``` to ensure it only returns information from the relevant table location.
 <br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 * ```headerFilter``` - This must be either ```like``` or ```numeric```. This will add an input box to the column header allowing you to filter the data.
  
@@ -426,8 +426,8 @@ Here we can provide:
 * ```display: true```(optional) - This will set the dataview to automatically display, the default is false.
 * ```queryparams``` - This provides the parameters you wish to pass to a query. 
 <br> This is typically ```id: true``` to select just information for a particular location.
-<br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
-<br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the quer
+<br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. <br> This requires the SQL query to contain ```FROM ${table}``` to ensure it only returns information from the relevant table location.
+<br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 
 #### Geometry
 ```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. 
@@ -819,7 +819,7 @@ Here we can provide:
 * ```viewport: true```(optional) - This will only return locations within the viewport (the map window) display. <br> The query must contain `WHERE true ${viewport}' for this to work.
 * ```mapChange: true```(optional) - This will refresh the dataview each time you stop zooming or panning in the map display display.
 * ```queryparams``` - This provides the parameters you wish to pass to a query. 
-<br> You can provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
+<br> You can provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. <br> This requires the SQL query to contain ```FROM ${table}``` to ensure it only returns information from the relevant table location.
 <br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 
@@ -848,7 +848,7 @@ Here we can provide:
 * ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
 * ```queryparams``` - This provides the parameters you wish to pass to a query. 
-<br> You can provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. 
+<br> You can provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. <br> This requires the SQL query to contain ```FROM ${table}``` to ensure it only returns information from the relevant table location.
 <br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 
 ## Style
