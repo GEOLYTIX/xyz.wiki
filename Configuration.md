@@ -891,7 +891,7 @@ This is relevant only for ```cluster``` layers. You can provide a cluster style 
   "cluster":
         {
             "fillColor": "#0090C1",
-            "scale": 1
+            "clusterScale": 0.8
         }
 ```
 ### Fieldfx 
