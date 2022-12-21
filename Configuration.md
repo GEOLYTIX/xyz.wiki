@@ -957,6 +957,12 @@ Categorized themes are used for categoric data, often this will be a list of dis
                         "style": {
                             "fillColor": "#ffffb3"
                         }
+                    },
+                     "Text 2 %26 3": {
+                        "label": "Text 2 & 3",
+                        "style": {
+                            "fillColor": "#ffffb3"
+                        }
                     }
                 }
             }
@@ -968,7 +974,7 @@ Here we provide:
 * ```cat``` which is an object of distinct categoric themes. 
 * Within ```cat``` we provide distinct categoric themes, and a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth``` and a ```label```. 
 
-Please remember categoric values CANNOT have ```&``` within them, so replace this within the field on the database with ```and``` and use a label to display the ```&```.
+Please remember categoric values CANNOT have ```&``` within them, however we can replace this with ```%26``` and then use a label to display the ```&```.
 
 #### Graduated Themes
 Graduated themes are used for numeric data, where we provide the numeric breaks for the thematic.
