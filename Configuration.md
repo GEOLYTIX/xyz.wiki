@@ -899,11 +899,52 @@ Within the style object we can also provide a ```fieldfx``` which will allow us 
 
 ### Style Types
 There is a range of types we can provide to ```cluster``` layers, that will alter the shape displayed on the map.
-* ```type: target``` - This will draw a circle onto the map.
-* ```type: diamond``` - This will draw a diamond onto the map.
-* ```type: dot``` - This will draw a dot onto the map.
-* ```type: svg``` - This will allow you to draw an svg onto the map. To use this ```"svg": "file_path"```
 
+#### Target
+* ```type: target``` - This will draw a circle onto the map.
+
+#### Diamond
+* ```type: diamond``` - This will draw a diamond onto the map.
+
+### Dot
+* ```type: dot``` - This will draw a dot onto the map.
+
+### SVG
+* ```type: svg``` - This will allow you to draw an svg onto the map. 
+```  json 
+    "style": {
+              "svg": "https://geolytix.github.io/MapIcons/brands_2023/brands/brand.svg"
+            }
+```
+* You can also stack multiple SVG icons, so you can provide a background and foreground SVG. 
+```  json 
+    "style": {
+              "icon": [
+                {
+                  "svg": "https://geolytix.github.io/MapIcons/background.svg"
+                },
+                {
+                  "svg": "https://geolytix.github.io/MapIcons/foreground.svg"
+                }
+              ]
+            }
+```
+
+### Template
+* ```type: template``` - This will allow you to substitute the properties of an SVG defined in the ```svg_templates``` section of the ```workspace.json``` file.
+``` json 
+     "style": {
+              "type": "template",
+              "template": "pin",
+              "substitute": {
+                "#FF69B4": "#006BFF"
+              }
+            }
+```
+Here we provide: 
+* ```type: template``` 
+* ```"template": "pin"``` - Which will point at the pin entry in the ```svg_templates``` section of the ```workspace.json``` 
+* ```"substitute"``` - Which we say the hex colour we want to substitute, and then what we want to change it to. <br> This is useful as it allows us to have one SVG that can be edited in the configuration. 
 
 ### Labels
 You can provide a label for a geometry on a layer (which is accessed via ‘display label’ in the style pane).
