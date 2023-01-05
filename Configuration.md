@@ -935,10 +935,11 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 
 ### Themes
 The themes object allows us to provide a list of thematics to style on. 
-There are three theme types available for use: 
+Theme types available for use: 
 * ```type: categorized``` - For categoric (text) breaks in the data
 * ```type: graduated``` - For graduated (numeric) breaks in the data
-* ```type: distributed``` - For styling neighbouring geometries in different colours. 
+* ```type: distributed``` - For styling neighbouring geometries in different colours
+* ```type: split_variable_theme``` - For styling based on N variables within the data, with each variable providing a different thematic icon.
 
 #### Categorized Themes
 Categorized themes are used for categoric data, often this will be a list of distinct text values from a field on the database. 
@@ -1039,3 +1040,52 @@ Here we provide:
 * ```field:'field_name'``` which is the field we wish to theme on (this doesn't actually do anything here as it uses the geometries instead of a field).
 * ```cat_arr``` which is an array of ```style``` for each geometry.
 * Within ```cat_arr``` we provide a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth```. 
+
+#### Split Variable Themes
+A split variable theme allows us to use any number of fields concatentated together to create a thematic icon for each. <br> So if we had two fields, brand and stage, we can have icons for all the brands, and icons for all the stages within this theme.
+
+IMPORTANT - To use this theme type we have to provide ````"${PLUGINS}/plugins/split_variable_theme.js"```` in the ````plugins```` section of the ````workspace.json```` file.
+
+``` json
+	"themes": {
+      "Development Stage": {
+        "type": "split_variable_theme",
+        "field": "field_name",
+        "cat_template": "cat_template",
+        "aggregate": "array_agg",
+        "cat": {
+          "Brand One": {
+            "style": {
+              "svg": "https://geolytix.github.io/MapIcons/brands_2023/brands/brand.svg",
+              "backgroundLegendIcon": {
+                "type":"square",
+                "fillColor": "#7d7675"
+              }
+            }
+          },
+          "Brand Two": {
+            "style": {
+              "svg": "https://geolytix.github.io/MapIcons/brands_2023/brands/brand_white.svg",
+              "svgLegend": "https://geolytix.github.io/MapIcons/brands_2023/brands/brand_black.svg",
+          },
+```
+Here we provide: 
+* ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
+* ````field:'field_name'```` which is the field we wish to theme on (this doesn't actually do anything here as it uses the cat_template instead of a field).
+* ````cat_template: 'cat_template'```` which is a template in the ````workspace.json```` file that concatenates all the fields needed together. <br> 
+Example: ````  "cat_template": {
+      "template": "CONCAT(field_one, '|', field_two)"
+    }````.
+* ````aggregate: array_agg```` which must be provided to aggregate the themes.
+* ````cat```` which is an array of ````style```` for each category in the N fields used in the ````cat_template````.
+
+Within the ````style```` for this thematic we have multiple options:
+* We can provide just an ````svg```` or a ````type:target```` as we normally would. 
+* We can also provide ````svgLegend```` which allows us to assign a different ````svg```` to the legend than is displayed on the map. <br> This is useful if the SVG is all white on the white legend, so we can provide a black icon here instead. 
+* We can also provide ````backgroundLegendIcon```` which allows us to assign a background behind the ````svg```` in the legend. <br> ````backgroundLegendIcon```` allows a few parameters: 
+* ````type: square```` or ````type: circle```` for the shape of the background image. 
+* ````type: square```` allows you to provide ````fillColor```` to the shape. 
+* ````type: circle```` allows you to provide ````fillColor````, ````strokeColor````, ````strokeWidth```` to the shape.
+
+
+
