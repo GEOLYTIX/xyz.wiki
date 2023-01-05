@@ -906,10 +906,10 @@ There is a range of types we can provide to ```cluster``` layers, that will alte
 #### Diamond
 * ```type: diamond``` - This will draw a diamond onto the map.
 
-### Dot
+#### Dot
 * ```type: dot``` - This will draw a dot onto the map.
 
-### SVG
+#### SVG
 * ```type: svg``` - This will allow you to draw an svg onto the map. 
 ```  json 
     "style": {
@@ -930,7 +930,7 @@ There is a range of types we can provide to ```cluster``` layers, that will alte
             }
 ```
 
-### Template
+#### Template
 * ```type: template``` - This will allow you to substitute the properties of an SVG defined in the ```svg_templates``` section of the ```workspace.json``` file.
 ``` json 
      "style": {
