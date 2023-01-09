@@ -393,7 +393,7 @@ Here we can provide:
 <br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. <br> This requires the SQL query to contain ```FROM ${table}``` to ensure it only returns information from the relevant table location.
 <br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 * ```headerFilter``` - This must be either ```like``` or ```numeric```. This will add an input box to the column header allowing you to filter the data.
-* ```formatter: "toLocalString"```- This will add thousand separators to the numbers.
+* ```formatter: toLocalString```- This will add thousand separators to the number (1000 becomes 1,000).
 
 ##### Chart Infoj Dataview
 
@@ -825,7 +825,7 @@ Here we can provide:
 <br> You can provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. <br> This requires the SQL query to contain ```FROM ${table}``` to ensure it only returns information from the relevant table location.
 <br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
-* ```formatter: "toLocalString"```- This will add thousand separators to the numbers.
+* ```formatter: toLocalString```- This will add thousand separators to the number (1000 becomes 1,000).
 
 ### Chart Dataview
 A Chart Dataview returns a table to the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
