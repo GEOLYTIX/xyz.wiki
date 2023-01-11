@@ -786,7 +786,11 @@ A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator 
               "viewport": true,
               "mapChange": true,
               "events": {
-                  "rowClick": "select",
+                  "rowClick": {
+                        "util": "select",
+                        "layer": "uk_health",
+                        "zoomToLocation": true
+                  },
                   "rowDblClick": {
                      "util": "select",
                      "zoomToLocation": true
@@ -818,7 +822,10 @@ Here we can provide:
 * ```placeholder```(optional) - This will display the text string to the user when no data is returned.
 * ```selectable: true```(optional) - This will allow the rows to be highlighted on hover <br> This must be provided inside the ```tables``` object, and the query used must return an id column.
 * AS OF V4.1.0 - ```selectable: true``` must also be paired with the ```events``` object. 
-* ```events``` - This allows you to provide any Tabulator event and a function to run when that event occurs. <br> Typically we would want to provide ```rowClick: select``` but extending this to provide on double click, select and also zoom to that location is possible. 
+* ```events``` - This allows you to provide any Tabulator event and a function to run when that event occurs.
+ <br> Typically we would want to provide ```rowClick: select``` which would perform a function on a single click.
+ <br> If we wish to return a location from a different layer (cross-layer selection), then within the event we need to provide the key of that layer (uk_health in the example above), otherwise it will just return the location within the current layer. 
+<br> We can also provide on double click to select and also zoom to that location. 
 * ```viewport: true```(optional) - This will only return locations within the viewport (the map window) display. <br> The query must contain `WHERE true ${viewport}' for this to work.
 * ```mapChange: true```(optional) - This will refresh the dataview each time you stop zooming or panning in the map display display.
 * ```queryparams``` - This provides the parameters you wish to pass to a query. 
