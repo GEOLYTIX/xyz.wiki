@@ -993,6 +993,35 @@ Theme types available for use:
 * ```type: distributed``` - For styling neighbouring geometries in different colours
 * ```type: split_variable_theme``` - For styling based on N variables within the data, with each variable providing a different thematic icon.
 
+#### Meta Tag 
+Within each thematic option we can provide a ````meta: "Text to Display"````. <br> This will provide a description to the user of the thematic style, and allows extra information to be given. 
+``` json 
+  "themes": {
+              "Retail - Simple": {
+                "type": "categorized",
+                "meta": "Text to Display",
+                "field": "retailer",
+                "cat": {
+                  "A%26B": {
+                    "label": "A&B",
+                    "style": {
+                      "svg": null,
+                      "type": "target",
+                      "fillColor": "#ffbf45",
+                      "layers": {
+                        "0.875": "#fa6f08",
+                        "0.75": "#ef3c11",
+                        "0.625": "#001f79",
+                        "0.5": "#02bee3",
+                        "0.25": "ffffff"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+```
+
 #### Categorized Themes
 Categorized themes are used for categoric data, often this will be a list of distinct text values from a field on the database. 
 ``` json
