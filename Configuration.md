@@ -958,11 +958,11 @@ Here we provide:
 * ```"substitute"``` - Which we say the hex colour we want to substitute, and then what we want to change it to. <br> This is useful as it allows us to have one SVG that can be edited in the configuration. 
 
 ### Labels
-You can provide a label for a geometry on a layer (which is accessed via ‘display label’ in the style pane).
+You can provide a label for geometries on a layer, which is accessed via the checkbox in the style panel.
 ``` json 
    "label": {
             "field": "field_name",
-            "title": "Display Labels",
+            "title": "Toggle Label Display",
             "overflow": true,
             "display": true,
             "count": true,
@@ -970,13 +970,15 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
             "strokeColor": "#fff",
             "strokeWidth": 3,
             "minZoom": 9,
-            "maxZoom": 15
+            "maxZoom": 15,
+            "offsetX": -10,
+            "offsetY": 10
         },
 ```
 * ```field: 'field_name'``` will provide a single field as the label.
 * ```template: 'template_name'``` will allow you to provide a custom query that can display multiple fields or change the display. 
 * ```display: true``` will set the label to display automatically. 
-* ```title``` will provide the label displayed on the checkbox, the default is 'Display Labels'.
+* ```title``` will provide the label displayed on the checkbox, if not provided then the default is 'Display labels'.
 * ```overflow: true``` for use on ```format: mvt``` layers, this will allow labels to expand beyond the polygon boundaries. 
 * ```minZoom``` will provide the minimum zoom of the map required to display labels.
 * ```maxZoom``` will provide the maximum zoom of the map required to display labels.
@@ -984,6 +986,8 @@ You can provide a label for a geometry on a layer (which is accessed via ‘disp
 * ```fillColor``` will provide the label colour.
 * ```strokeColor``` will provide the label highlight colour.
 * ```strokeWidth``` will provide the stroke highlight width around the label.
+* ```offsetY``` will move the label on the Y axis. <br>A negative value will move the label up from the centre of the geometry. <br>A positive value will move the label down from the centre of the geometry.
+* ```offsetX``` will move the label on the X axis. <br>A negative value will move the label left from the centre of the geometry. <br>A positive value will move the label right from the centre of the geometry.
 
 ### Themes
 The themes object allows us to provide a list of thematics to style on. 
