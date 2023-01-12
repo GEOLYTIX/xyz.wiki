@@ -1094,7 +1094,8 @@ Here we provide:
 * Within ```cat_arr``` we provide a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth```. 
 
 #### Split Variable Themes
-A split variable theme allows us to use any number of fields concatentated together to create a thematic icon for each. <br> So if we had two fields, brand and stage, we can have icons for all the brands, and icons for all the stages within this theme.
+A split variable theme allows us to use any number of fields concatenated together to create a thematic icon for each. 
+<br> So if we had two fields, brand and stage, we can have icons for all the brands, and icons for all the stages within this theme, displayed together on the map.
 
 IMPORTANT - To use this theme type we have to provide ````"${PLUGINS}/plugins/split_variable_theme.js"```` in the ````plugins```` section of the ````workspace.json```` file.
 
@@ -1102,11 +1103,13 @@ IMPORTANT - To use this theme type we have to provide ````"${PLUGINS}/plugins/sp
 	"themes": {
       "Development Stage": {
         "type": "split_variable_theme",
+        "reverse": true,
         "field": "field_name",
         "cat_template": "cat_template",
         "aggregate": "array_agg",
         "cat": {
           "Brand One": {
+            "filterField":"brand",
             "style": {
               "svg": "https://geolytix.github.io/MapIcons/brands_2023/brands/brand.svg",
               "backgroundLegendIcon": {
@@ -1121,7 +1124,7 @@ IMPORTANT - To use this theme type we have to provide ````"${PLUGINS}/plugins/sp
               "svgLegend": "https://geolytix.github.io/MapIcons/brands_2023/brands/brand_black.svg",
           },
 ```
-Here we provide: 
+Here we can provide: 
 * ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
 * ````field:'field_name'```` which is the field we wish to theme on (this doesn't actually do anything here as it uses the cat_template instead of a field).
 * ````cat_template: 'cat_template'```` which is a template in the ````workspace.json```` file that concatenates all the fields needed together. <br> 
@@ -1130,6 +1133,8 @@ Example: ````  "cat_template": {
     }````.
 * ````aggregate: array_agg```` which must be provided to aggregate the themes.
 * ````cat```` which is an array of ````style```` for each category in the N fields used in the ````cat_template````.
+* ````reverse:true```` which will swap the style config around - so if you put stage at the bottom and brand at the top of the configuration, but wished for them to be drawn with stage behind the brand logo, then reverse:true reorders them. 
+* ````filterField: field_name```` providing the field_name in which that particular thematic style option comes from. <br>This will then allow the user to filter out that thematic style option by clicking on the label of the style. <br> This will then disable that thematic style option by greying it out and removing it from display on the map.
 
 Within the ````style```` for this thematic we have multiple options:
 * We can provide just an ````svg```` or a ````type:target```` as we normally would. 
