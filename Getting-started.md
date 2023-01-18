@@ -50,7 +50,7 @@ The [dotenv](https://www.npmjs.com/package/dotenv) package is installed as a dev
 
 ## VSCODE
 
-Personally I work almost exclusively with [VSCODE](https://code.visualstudio.com/). You can open the cloned repository folder in VSCODE and create a launch file to customize run and debug.
+Personally I work almost exclusively with [VSCODE](https://code.visualstudio.com/). You can open the cloned repository folder in VSCODE and create a launch file to customize run and debug. Chose the node.js debugger for your launch.json.
 
 ![image](https://user-images.githubusercontent.com/22201617/213176022-a0f72c31-66eb-4217-a439-727530d58435.png)
 
