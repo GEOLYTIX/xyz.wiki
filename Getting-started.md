@@ -82,6 +82,10 @@ CREATE INDEX IF NOT EXISTS scratch_geom_3857
    ON scratch USING gist (geom_3857);
 ```
 
+## Deploy your instance to Vercel
+
+https://github.com/GEOLYTIX/xyz/wiki/VERCEL
+
 ## Providing a login
 
 https://github.com/GEOLYTIX/xyz/wiki/Security#acl
