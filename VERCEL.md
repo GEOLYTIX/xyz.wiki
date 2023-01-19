@@ -115,7 +115,20 @@ The sample vercel.json provides some common CSP directives used to access common
 
 Source paths for XYZ endpoints can be amended with a directory string in order to access the XYZ api on a path from the application domain assigned by vercel.
 
+### DIR
+
 The `DIR` environment variable must be set with the URL path used to prefix source rewrites.
+
+### SAML
+
+A rewrite for the SAML endpoint must be added if [SAML is made available for the instance](https://github.com/GEOLYTIX/xyz/wiki/Security#saml-sso).
+
+```json
+{
+  "source": "/saml/(.*)",
+  "destination": "/api/api.js"
+},
+```
 
 ## .vercel
 
