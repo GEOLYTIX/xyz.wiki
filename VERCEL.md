@@ -53,8 +53,8 @@ The config json defines [security] headers, rewrites for [XYZ endpoints](https:/
   ],
   "rewrites": [
     {
-      "source": "/(workspaces|views|css|js|icons)/(.*)",
-      "destination": "/$1/$2"
+      "source": "/public/(.*)",
+      "destination": "/$1"
     },
     {
       "source": "/api/query/:_template?",
@@ -110,6 +110,12 @@ The config json defines [security] headers, rewrites for [XYZ endpoints](https:/
 [The HTTP Content-Security-Policy response header allows web site administrators to control resources the user agent is allowed to load for a given page.](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy)
 
 The sample vercel.json provides some common CSP directives used to access common services and resources for GEOLYTIX hosted production deployments to Vercel. The browser development console will prompt an exception if a CSP policy is missing.
+
+## Public resources
+
+All folders and files in the /public folder are made available to api [serverless] function through the `includeFiles` config.
+
+A rewrite can be added to access these files through the host.
 
 ## Rewrites
 
