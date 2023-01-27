@@ -331,7 +331,8 @@ There are a range of customisation options you can provide, however the minimum 
 ``` json 
 {
         "field": "field_name",
-        "type": "images"
+        "type": "images",
+        "cloudinary_folder": "folder_name"
 }
 ```
 
