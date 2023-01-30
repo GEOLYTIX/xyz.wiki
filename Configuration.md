@@ -59,7 +59,7 @@ We can provide Google Search using:
 #### Client Data Gazetteer 
 You can also provide a datasets array to the gazetteer object which will allow you to select fields that the user can search on from configurable layers within the instance. 
 ``` json 
-"Datasets": [
+"datasets": [
 {
 	"layer": "layer_name",
 	"table": "schema.table_name",
