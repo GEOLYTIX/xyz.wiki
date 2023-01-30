@@ -189,11 +189,84 @@ Within each locale in the ```workspace.json``` file we must call each template t
 # Layer Configuration
 Here we are referring to the configuration you apply within a ```layer.json``` file. 
 
+## Layer Types 
+
+### MVT
+MVT layers are typically used for polygon geometries, but can also be used for point geometries (remember NO clustering will occur so this is NOT suitable for large datasets).<br>We can also provide an mvt_cache here to speed up data load as the information can be cached.<br>IMPORTANT - If a layer has an mvt_cache please remember to TRUNCATE this table on the db after making any changes to the styling of the layer, as the style is stored in the cache.
+
+``` json 
+  "name": "Layer Name",
+    "format": "mvt",
+    "mvt_cache": "table_name_cache",
+    "table":"table_name",
+    "qID": "id",
+    "geom": "geom_4326",
+    "srid": "4326"
+```
+Here we can provide: 
+* ```name```(optional) - The name displayed on MAPP, default will be the layer_key
+* ```format``` - Which must be MVT
+* ```mvt_cache```(optional)- The cache table for the information
+* ```table``` - The table on the db holding the information for the layer
+* ```qID``` - The unique identifier for each location in the table
+* ```geom``` - The geometry to display on MAPP
+* ```srid``` - The coordinate system of the layer
+
+### Cluster
+Cluster layers are typically used for point data, as clustering means that they will cluster together to reduce the number of points shown on MAPP.
+``` json 
+  "name": "Layer Name",
+    "format": "cluster",
+    "table":"table_name",
+    "qID": "id",
+    "geom": "geom_4326",
+    "srid": "4326",
+    "cluster_resolution":0.1,
+    "cluster_cat":"field",
+    "cluster_label": "field"
+```
+Here we can provide: 
+* ```name```(optional) - The name displayed on MAPP, default will be the layer_key
+* ```format``` - Which must be cluster
+* ```table``` - The table on the db holding the information for the layer
+* ```qID``` - The unique identifier for each location in the table
+* ```geom``` - The geometry to display on MAPP
+* ```srid``` - The coordinate system of the layer
+* ```cluster_resolution``` - This controls the amount of clustering, with a higher value meaning more clusters, and a lower value meaning more points shown
+* ```cluster_cat``` - This is a field provided to control clustering into this category
+* ```cluster_label``` - This is the field used for labelling when clicking on a cluster
+
+### GeoJSON
+GeoJSON layers are able to handle both polygon and point geometries. <br>They are appropriate for us when you want to prevent clustering on a point layer with a larger dataset. 
+``` json 
+  "name": "Layer Name",
+    "format": "geojson",
+    "table":"table_name",
+    "qID": "id",
+    "geom": "geom_4326",
+    "srid": "4326",
+    "cluster": {
+       "distance": 50
+    },
+    "properties":{"field":"field"},
+    "cluster_label": "field"
+```
+Here we can provide: 
+* ```name```(optional) - The name displayed on MAPP, default will be the layer_key
+* ```format``` - Which must be cluster
+* ```table``` - The table on the db holding the information for the layer
+* ```qID``` - The unique identifier for each location in the table
+* ```geom``` - The geometry to display on MAPP
+* ```srid``` - The coordinate system of the layer
+* ```cluster``` - This controls the amount of clustering, with a higher value meaning more clusters, and a lower value meaning more points shown
+* ```properties``` - This is an object in which you provide the fields used for styling the data. This much match the value provided in any style thematics.
+* ```cluster_label``` - This is the field used for labelling when clicking on a cluster
+
 ## Initial Layer Configuration
 At the beginning of the ```layer.json``` file we provide a few values: 
 * ```name``` this is the name that will be displayed in the left-hand panel (this can also be provided in the layers array)
 * ```meta```(optional) this will add a description to the layer
-* ```format``` this can be either ```mvt``` (polygon) or ```cluster``` (point) data
+* ```format``` this can be either ```mvt```, ```cluster``` or ```geojson```.
 * ```qID``` this is the unique identifier for the geometry, that will allow return of information in the left-hand panel just for that geometry
 * ```geom``` this is the geometry to display on the map. This can be set to ```geoms``` if you wish the geometry to change with the zoom level 
 * ```srid``` this is the projected coordination system of the layer. This is most probably ```4326``` or ```3857```
@@ -203,7 +276,7 @@ At the beginning of the ```layer.json``` file we provide a few values:
 
 ```js 
     "name": "Layer Name",
-    "format": "mvt", // or "format": "cluster"
+    "format": "mvt", // "format": "cluster", "format":"geojson"
     "qID": "id",
     "geom": "geom_3857",
     "srid": "3857",
