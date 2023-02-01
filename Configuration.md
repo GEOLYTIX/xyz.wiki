@@ -140,13 +140,6 @@ You can provide a range of configuration options for the Measure Distance.
         ]
       }
 ```
- 
-## Plugins
-The ```plugins``` array is used to provide an array of core or custom plugins to the locale. 
-* Core plugins are provided using ``` “${DIR}/js/plugins/plugin_name.js” ```
-* Custom plugins are provided using ``` “${PLUGINS}/folder/plugins_folder/plugin_name.js” ```
-
-
 ## Templates
 We must provide a templates array within the ```workspace.json``` file which contains the file paths and database connection we require for every layer used within the mapp instance. The ```dbs``` name comes from the ```DBS_connectionname```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
 
@@ -1252,6 +1245,61 @@ Within the ````style```` for this thematic we have multiple options:
 * ````type: square```` or ````type: circle```` for the shape of the background image. 
 * ````type: square```` allows you to provide ````fillColor```` to the shape. 
 * ````type: circle```` allows you to provide ````fillColor````, ````strokeColor````, ````strokeWidth```` to the shape.
+
+
+## Plugins
+Plugins are additional functionality we can provide to MAPP to produce different outputs.
+<br>'Core' plugins are those that we deem useful for multiple instances, so provide them in a central location. 
+<br>Custom plugins will be context-specific and should live in client directory.
+<br>All 'core' plugins will live within this repository https://geolytix.github.io/mapp/plugins/ - and a list of plugins, their configuration and functionality will be provided here.
+<br>
+### Plugin Types
+There are 3 main types of plugins: 
+* Mapview Plugins - these plugins work on the initial load of MAPP (for example adding a new button to the button drawer on the main MAPP display).<br>They can be signified by the reference to mapview in the parameters of the plugin.
+``` js
+ mapp.plugins.plugin_name= (options, mapview) => {}
+```
+* Layer Plugins - these plugins work on a layer on MAPP (for example adding an icon scale slider to the layer panel on MAPP).
+<br>They can be signified by the reference to entry in the parameters of the plugin.
+``` js
+  mapp.ui.layers.panels.plugin_name= (layer) => {}
+```
+* Entry Plugins - thse plugins work on individual location entries, so when you click on a location and open up the infoj (for example adding a 'Run Model' button to an entry).
+<br>They can be signified by the reference to entry in the parameters of the plugin.
+``` js
+ mapp.ui.locations.entries.plugin_name= (entry) => {}
+```
+### How to Call Plugins
+The ```plugins``` array is used to provide an array of core or custom plugins to the locale.
+<br>This must be provided inside the ```workspace.json``` file within every locale you are creating.
+* Core plugins are provided using ``` “${DIR}/js/plugins/plugin_name.js” ```
+* Custom plugins are provided using ``` “${PLUGINS}/folder/plugins_folder/plugin_name.js” ```
+
+#### Mapview Plugins
+Mapview plugins are called directly within the locale of that instance. These may require parameters to be provided too, or may just need an empty object. 
+``` json 
+   "user_guide": {
+        "title": "User Guide",
+        "href": "https://geolytix.com/"
+      }
+```
+The example provided above generates a User Guide Button on the buttons panel in which the title, and the URL of the User Guide are provided.
+
+#### Layer Plugins
+Layer plugins are called within the layer object within the locale of that instance. These may require parameters to be provided too, or may just need an empty object. 
+``` json
+ "icon_scaling": {}
+```
+The example provided above generates a panel on the layer for scaling the icons shown on MAPP.
+
+#### Entry Plugins
+Entry plugins are called within the ```layer.json``` file within the ```infoj```. Entry plugins are called using the ```type``` key, with the value being set as the name of the plugin. Any parameters can also be provided here.
+``` json
+ {
+          "group": "Infoj Group",
+          "type": "plugin_name"
+ }
+```
 
 
 
