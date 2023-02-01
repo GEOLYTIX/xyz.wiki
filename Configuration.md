@@ -1301,5 +1301,13 @@ Entry plugins are called within the ```layer.json``` file within the ```infoj```
  }
 ```
 
+### Available Plugins 
+This section will provide the functionality and parameters required to use the plugins within https://geolytix.github.io/mapp/plugins/
+#### Mapview Plugins
+
+#### Layer Plugins
+
+#### Entry Plugins
+
 
 
