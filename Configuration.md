@@ -1309,5 +1309,83 @@ This section will provide the functionality and parameters required to use the p
 
 #### Entry Plugins
 
+##### Analogues
+<img src="https://user-images.githubusercontent.com/56163132/216649458-051df137-ebeb-4346-9585-2b689272cd32.png"  width="400" height="600">
+
+This plugin will return two tabview dataviews to the user on the entry (adding two tickboxes for the user to toggle them on). 
+<br> In the first tableview, the user is able to select rows they wish to store as selected ones (by ticking the selected field value). 
+<br> In the second tableview, the user selected fields are returned - and a download to CSV button is provided. 
+```json 
+ {
+      "type": "analogues",
+      "store_candidates": {
+        "label": "Select Comparison Sites",
+        "query": "analogues",
+        "table": {
+          "layout": "fitData",
+          "columns": [
+            {
+              "field": "store_name",
+              "title": "Store Name",
+              "headerFilter": "like",
+              "formatter": "money",
+              "formatterParams": {
+                "precision": 0
+              }
+            },
+            {
+              "field": "sales",
+              "title": "Sales",
+              "headerFilter": "numeric",
+              "formatter": "money",
+              "formatterParams": {
+                "precision": 0
+              }
+            }
+          ]
+        }
+      },
+      "benchmarks": {
+        "label": "Selected Analogues",
+        "query": "analogues_benchmarks",
+        "table": {
+          "layout": "fitData",
+          "columns": [
+            {
+              "field": "store_name",
+              "title": "Store Name",
+              "headerFilter": "like",
+              "formatter": "money",
+              "formatterParams": {
+                "precision": 0
+              }
+            },
+            {
+              "field": "sales",
+              "title": "Sales",
+              "headerFilter": "numeric",
+              "formatter": "money",
+              "formatterParams": {
+                "precision": 0
+              }
+            }
+          ]
+        }
+      },
+      "params": {
+        "analogue_table_id": "id",
+        "insert_analogue": "insert_analogues",
+        "delete_analogue": "delete_analogues"
+      }
+    }
+```
+To configure this plugin, you must provide: 
+* ```type:analogues``` - As this is the plugin name
+* ```store_candidates``` - A table object for the initial table that the user can select from. <br> You do NOT need to provide a selected field in this table object, but you will need to provide a selected field in the query used for this table. 
+* ```benchmarks``` - A table object for the second table that contains selected rows only.
+* ```params``` - The parameters needed for the plugin. 
+<br>```analogue_table_id``` - This is the unique ID of the rows returned in the store_candidates table.
+<br>```insert_analogue``` - This is the query used to insert the selected row into a location on the database so it is stored.
+<br>```delete_analogue``` - This is the query used to remove the selected row from a location on the database.
 
 
