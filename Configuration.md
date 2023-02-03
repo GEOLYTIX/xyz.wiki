@@ -1278,12 +1278,10 @@ The ```plugins``` array is used to provide an array of core or custom plugins to
 #### Mapview Plugins
 Mapview plugins are called directly within the locale of that instance. These may require parameters to be provided too, or may just need an empty object. 
 ``` json 
-   "user_guide": {
-        "title": "User Guide",
-        "href": "https://geolytix.com/"
+   "plugin_name": {
+        "title": "Plugin"
       }
 ```
-The example provided above generates a User Guide Button on the buttons panel in which the title, and the URL of the User Guide are provided.
 
 #### Layer Plugins
 Layer plugins are called within the layer object within the locale of that instance. These may require parameters to be provided too, or may just need an empty object. 
@@ -1305,6 +1303,29 @@ Entry plugins are called within the ```layer.json``` file within the ```infoj```
 This section will provide the functionality and parameters required to use the plugins within https://geolytix.github.io/mapp/plugins/
 #### Mapview Plugins
 
+##### User Guide
+<img src="https://user-images.githubusercontent.com/56163132/216659086-a9f6ddf6-9f44-4168-80e0-997a8557917d.png"  width="400" height="600">
+
+This plugin will add a button to the top of the button panel on MAPP with the icon chosen by the configuration and add a hyperlink when clicked on.<br> 
+``` json
+ "user_guide": {
+        "title": "User Guide",
+        "href": "www.google.co.uk",
+        "icon": "question-mark"
+      }
+```
+If you provide an empty object
+ ``` json 
+"user_guide:{}"
+``` 
+<br>then the defaults will be used.
+<br>To configure this plugin, you can provide: 
+* ```title```- This is the label displayed to the user when you hover over the button. The default is 'User Guide'.
+* ```href``` - This is the hyperlink that will open when the button is clicked. The default is [MAPP - Getting Started](https://drive.google.com/file/d/1xmP8-1ptsfqwQtxUE0v9N_a48HqF88ER/view?usp=sharing)
+* ```icon``` - This is the icon shown to the user. The default is 
+<img src="https://github.com/GEOLYTIX/xyz/blob/main/public/icons/icon-question-mark.svg">.
+<br>You can choose any icon from this [MAPP Icons Repository](https://github.com/GEOLYTIX/xyz/tree/main/public/icons).
+<br>The name of the icon to provide if the icon is called icon-question-mark.svg would be "question-mark".
 #### Layer Plugins
 
 #### Entry Plugins
