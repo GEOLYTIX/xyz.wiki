@@ -1413,6 +1413,65 @@ To configure this plugin, you must provide:
 ## Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases). 
+### V4.2.0
+**03/02/2023**
 
+### V4.1.1 
+**13/01/2023**
+#### tabulator - formatter: toLocaleString
+* This will add thousand separators to the number (1000 becomes 1,000).
+
+#### Meta tag for style thematics 
+* You are able to provide a meta tag within style thematics to give more information.
+* More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration#meta-tag)
+
+#### offsetY and offsetX for style labels
+* This means that you can move the location of labels - which is useful if they hide the icons in their current position. 
+* offsetY will move the label on the Y axis.
+<br>A negative value will move the label up from the centre of the geometry.
+<br>A positive value will move the label down from the centre of the geometry.
+* offsetX will move the label on the X axis.
+<br>A negative value will move the label left from the centre of the geometry.
+<br>A positive value will move the label right from the centre of the geometry.
+* More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration#labels)
+
+### V4.1.0 
+**19/12/2022**
+#### longClick functionality as default.
+* This mean that if you longClick (hold left-mouse click over overlapping geometries) then a new custom popup will appear that will return the Layer Key and the ID of any overlapping geometries.
+![image](https://user-images.githubusercontent.com/56163132/217215092-20c5c140-356c-4cbc-a5e5-200751c752a6.png)
+
+#### table:true queryparam.
+* This now allows you to assign ```table:true``` as a ```queryparams``` entry, which will be passed to a query. 
+``` json 
+      "queryparams": {
+        "id": true,
+        "table": true,
+        "filter": true
+      },
+```
+* This means that queries can be more flexible - written as ```select * from ${table}``` rather than hard-coding the table name and needing a different query for each different table name. 
+* More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration#table-infoj-dataview)
+
+#### Update Entry Plugin
+* This allows you to add an infoj entry that will set the email address of the client who last edited a subset of fields of a location on the database. 
+``` json 
+{
+            "type": "update_entry",
+            "params": {
+                "update_field": "last_change_user",
+                "include_if_updated": ["site_name","comments"]
+            }
+}
+```
+* More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration/#update-entry)
+
+#### Removed build files 
+* Build files were removed from the directory to reduce conflicts in Pull Requests.
+* This means when you pull any changes from the xyz main branch, you MUST always run ```npm run _build``` afterwards to build the most recent changes. 
+
+### V4.0.0 
+**18/11/2022**
+This is the new framework version we will build all new instances on - V1,V2,V3 of the framework are no longer maintained.
 
 
