@@ -1412,6 +1412,7 @@ To configure this plugin, you must provide:
 
 ## Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
+The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases). 
 
 
 
