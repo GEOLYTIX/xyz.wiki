@@ -1412,9 +1412,67 @@ To configure this plugin, you must provide:
 
 ## Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
-The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases). 
+The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
+ 
 ### V4.2.0
 **03/02/2023**
+
+#### Cloudinary Folder
+* You must now provide the ```cloudinary_folder``` on any infoj entries that wish to store information to Cloudinary.
+``` json 
+{
+  "field": "images",
+  "type": "images",
+  "edit": true,
+  "cloudinary_folder": "dev"
+}
+```
+
+#### edit:isoline_here parameters
+* On layers that have the ability to add ```isoline_here``` polygons, parameters you provide will override the defaults. 
+``` json 
+"edit": {
+    "polygon": true,
+    "circle": true,
+    "isoline_here": {
+           "transportMode": "pedestrian",
+           "optimizeFor": "balanced"
+    },
+    "delete": true
+    }
+```
+#### Provide default theme from the workspace
+* If you are using a templated layer but want to merge a style to the layer, you are now able to force this merged style to be the default style drawn on the layer.
+* This is very useful as it allows you more flexibility when using templates.
+* To do this, you just provide a ```theme``` value inside the style you are merging onto a templated layer.
+``` json 
+"regions_style": {
+  "style": {
+    "theme": "regions",
+    "themes": {
+      "regions": {
+        "title": "Regions",
+        "type": "categorized",
+        "field": "regionname",
+        "cat": {
+          "East Midlands": {
+            "style": {
+              "fillColor": "#87C38F",
+              "fillOpacity": 0.5
+            }
+          },
+          "Eastern": {
+            "style": {
+              "fillColor": "#006666",
+              "fillOpacity": 0.2
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
 
 ### V4.1.1 
 **13/01/2023**
@@ -1439,6 +1497,7 @@ The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/
 **19/12/2022**
 #### longClick functionality as default.
 * This mean that if you longClick (hold left-mouse click over overlapping geometries) then a new custom popup will appear that will return the Layer Key and the ID of any overlapping geometries.
+
 ![image](https://user-images.githubusercontent.com/56163132/217215092-20c5c140-356c-4cbc-a5e5-200751c752a6.png)
 
 #### table:true queryparam.
