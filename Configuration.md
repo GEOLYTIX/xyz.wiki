@@ -1410,3 +1410,8 @@ To configure this plugin, you must provide:
 <br>```delete_analogue``` - This is the query used to remove the selected row from a location on the database.
 
 
+## Configuration Changes in Releases
+This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
+
+
+
