@@ -1,6 +1,6 @@
 # public
 
-All ressources to be hosted with the process should be stored in the public folder and its subdirectories. With express as web framework the public folder is served as [static files](https://expressjs.com/en/starter/static-files.html). The public directory itself must not be referenced in the URL path.
+All resources to be hosted with the process should be stored in the public folder and its subdirectories. With express as web framework the public folder is served as [static files](https://expressjs.com/en/starter/static-files.html). The public directory itself must not be referenced in the URL path.
 
 ## [workspaces](https://github.com/GEOLYTIX/xyz/tree/v4/public/workspaces)
 

@@ -307,4 +307,68 @@ The message can be written to the Logflare API if a valid source and API key are
 
 ## [sqlFilter](https://github.com/GEOLYTIX/xyz/blob/main/mod/utils/sqlFilter.js)
 
+The sqlFilter module turns a JSON filter object into a SQL filter string to be passed into a SQL query. The ${filter} substitution parameter is reserved for this use case. The sqlFilter module is only triggered when the layer parameter is provided.
+
+The filter object consists of one or more keys which represent the table field to be filtered. The keyed object has a type key which identifies the filter type. Supported filter types are:
+
+* eq: equal
+* match: exact match
+* like: ilike
+* gt: greater than
+* gte: greater or equal to
+* lt: lesser than
+* lte: lesser or equal to
+* boolean: true or false
+* in: in array
+* ni: not in array
+
+The `or` type instead of field key will create an OR filter condition of the filter inside the `'or':[]` array.
+
+```js
+{
+  "is_equal_to": {
+    "eq": "foo"
+  },
+  "is_empty": {
+  },
+  "matches_and_gt": {
+    "match": "bar",
+    "gr": 12
+  },
+  "is_like": {
+    "like": "foo, bar"
+  },
+  "greater_than": {
+    "gt": 123
+  },
+  "lesser_than": {
+    "lt": 123
+  },
+  "greater_or_equal_than": {
+    "gte": 123.45
+  },
+  "lesser_or_equal_than": {
+    "lte": 123.45
+  },
+  "or": [
+    {
+      "boolean_true": {
+        "boolean": true
+      }
+    },
+    {
+      "boolean_false": {
+        "boolean": false
+      }
+    }
+  ],
+  "not_in_array": {
+    "ni": ["foo", "bar"]
+  },
+  "in_array": {
+    "in": ["foo", "bar"]
+  }
+}
+```
+
 ## [validateRequestParams](https://github.com/GEOLYTIX/xyz/blob/main/mod/utils/validateRequestParams.js)
