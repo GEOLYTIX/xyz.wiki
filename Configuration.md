@@ -10,7 +10,7 @@ The workspace file in its simplest form will look like this (assuming you wish t
 "locales": { 
     "locale_one": {}, 
     "locale_two": {} 
-}
+  }
 }
 ```
 
@@ -44,11 +44,11 @@ The Gazetteer is the location in which you search (the magnifying glass on the l
 We can provide Google Search using: 
 ``` json
 "gazetteer": {
-"Provider": "GOOGLE",
-"country": "GB",
-"placeholder": "e.g. London",
-"label": true,
-"streetview": true
+  "Provider": "GOOGLE",
+  "country": "GB",
+  "placeholder": "e.g. London",
+  "label": true,
+  "streetview": true
 }
 ```
 * Country should refer to the Google two-letter country code
@@ -60,11 +60,11 @@ We can provide Google Search using:
 You can also provide a datasets array to the gazetteer object which will allow you to select fields that the user can search on from configurable layers within the instance. 
 ``` json 
 "datasets": [
-{
-	"layer": "layer_name",
-	"table": "schema.table_name",
-	"label": "id"
-}
+  {
+    "layer": "layer_name",
+    "table": "schema.table_name",
+    "label": "id"
+  }
 ]
 ```
 * ```layer``` is the layer name used within the locale
@@ -92,8 +92,8 @@ You can also provide a datasets array to the gazetteer object which will allow y
 ```json 
 "view": {
 	"lat": 91,
-	"lng": 91,
-        "z": 15
+  "lng": 91,
+  "z": 15
 }
 
 ```
@@ -298,8 +298,8 @@ There are a range of customisation options you can provide, however the minimum 
 
 ```json 
 {
-        "field": "id",
-        "title": "ID"
+  "field": "id",
+  "title": "ID"
 }
 ```
 
@@ -310,7 +310,7 @@ There are a range of customisation options you can provide, however the minimum 
 
  ```json 
 {
-      "type": "key"
+  "type": "key"
 } 
 ```
 
@@ -323,9 +323,9 @@ There are a range of customisation options you can provide, however the minimum 
 
  ```json   
 {
-      "type": "pin",
-      "field": "pin",
-      "fieldfx": "ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]"
+  "type": "pin",
+  "field": "pin",
+  "fieldfx": "ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]"
 } 
 ```
 
@@ -334,8 +334,8 @@ There are a range of customisation options you can provide, however the minimum 
 
 ``` json 
 {
-        "field": "field_name",
-        "type": "integer"
+  "field": "field_name",
+  "type": "integer"
 } 
 ```
 
@@ -344,8 +344,8 @@ There are a range of customisation options you can provide, however the minimum 
 
 ``` json 
 {
-        "field": "field_name",
-        "type": "numeric"
+  "field": "field_name",
+  "type": "numeric"
 } 
 ```
 
@@ -354,7 +354,7 @@ There are a range of customisation options you can provide, however the minimum 
 
 ``` json 
 {
-        "type": "streetview"
+  "type": "streetview"
 } 
 ```
 
@@ -364,11 +364,11 @@ There are a range of customisation options you can provide, however the minimum 
 
 ``` json 
 {
-        "field": "field_name",
-        "type": "report",
-        "report": {
-          "template": "city_report"
-        }
+  "field": "field_name",
+  "type": "report",
+  "report": {
+    "template": "city_report"
+  }
 } 
 ```
 
@@ -377,9 +377,9 @@ There are a range of customisation options you can provide, however the minimum 
 
 ``` json 
 {
-        "field": "field_name",
-        "type": "html",
-        "fieldfx": "CONCAT('<a href=',field,'>Hyperlink</a></span>')"
+  "field": "field_name",
+  "type": "html",
+  "fieldfx": "CONCAT('<a href=',field,'>Hyperlink</a></span>')"
 }
 ```
 #### Textarea
@@ -387,8 +387,8 @@ There are a range of customisation options you can provide, however the minimum 
 
 ``` json 
 {
-        "field": "field_name",
-        "type": "textarea"
+  "field": "field_name",
+  "type": "textarea"
 }
 ```
 #### Images
@@ -396,9 +396,9 @@ There are a range of customisation options you can provide, however the minimum 
 
 ``` json 
 {
-        "field": "field_name",
-        "type": "images",
-        "cloudinary_folder": "folder_name"
+  "field": "field_name",
+  "type": "images",
+  "cloudinary_folder": "folder_name"
 }
 ```
 
@@ -407,8 +407,8 @@ There are a range of customisation options you can provide, however the minimum 
 
 ``` json 
 {
-        "title": "Title",
-        "type": "title"
+  "title": "Title",
+  "type": "title"
 }
 ```
 
@@ -468,22 +468,22 @@ A Chart Dataview returns a chart. This uses the [ChartJS Package](https://www.ch
 
 ``` json
  {
-      "label": "Chart Infoj Dataview",
-      "type": "dataview",
-      "display": false,
-      "target": "location",
-      "query": "query_name",
-      "queryparams": {
-        "id": true,
-        "table": true, 
-        "filter": true
-      },
-      "chart": {
-        "options": {
-          "aspectRatio": 1.4,
-          "indexAxis": "x"
-        }
+    "label": "Chart Infoj Dataview",
+    "type": "dataview",
+    "display": false,
+    "target": "location",
+    "query": "query_name",
+    "queryparams": {
+      "id": true,
+      "table": true, 
+      "filter": true
+    },
+    "chart": {
+      "options": {
+        "aspectRatio": 1.4,
+        "indexAxis": "x"
       }
+    }
  }
 ```
 Here we can provide:
@@ -504,16 +504,16 @@ Here we can provide:
 
 ``` json 
 {
-        "label": "Label",
-        "field": "field_name",
-        "fieldfx": "ST_asGeoJson(geom_4326)",
-        "type": "geometry",
-        "style": {
-          "strokeColor": "#e65100",
-          "fillColor": "#e65100",
-          "strokeWidth": 2,
-          "fillOpacity": 0.2
-        }
+  "label": "Label",
+  "field": "field_name",
+  "fieldfx": "ST_asGeoJson(geom_4326)",
+  "type": "geometry",
+  "style": {
+    "strokeColor": "#e65100",
+    "fillColor": "#e65100",
+    "strokeWidth": 2,
+    "fillOpacity": 0.2
+  }
 }
 ```
 
@@ -525,21 +525,20 @@ Here we can provide:
 
 ``` json 
 {
-        "label": "Label",
-        "field": "field_name",
-        "fieldfx": "ST_asGeoJson(field_name)",
-        "type": "isoline_here",
-        "params": {
-            "minutes": 10,
-            "transportMode": "pedestrian"
-        },
-        "style":
-        {
-            "strokeColor": "#f4511e",
-            "fillColor": "#fff",
-            "strokeWidth": 3,
-            "fillOpacity": 0
-        }
+  "label": "Label",
+  "field": "field_name",
+  "fieldfx": "ST_asGeoJson(field_name)",
+  "type": "isoline_here",
+  "params": {
+      "minutes": 10,
+      "transportMode": "pedestrian"
+  },
+  "style":{
+      "strokeColor": "#f4511e",
+      "fillColor": "#fff",
+      "strokeWidth": 3,
+      "fillOpacity": 0
+  }
 }
 ```
 #### Isoline Graphhopper
@@ -549,77 +548,78 @@ Here we can provide:
 * ```params``` must be provided to call the API, ```minutes``` for the catchment size.
 ``` json 
 {
-        "label": "Label",
-        "field": "field_name",
-        "fieldfx": "ST_asGeoJson(field_name)",
-        "type": "isoline_graphhopper",
-        "params": {
-            "minutes": 10,
-        },
-        "style":
-        {
-            "strokeColor": "#f4511e",
-            "fillColor": "#fff",
-            "strokeWidth": 3,
-            "fillOpacity": 0
-        }
+  "label": "Label",
+  "field": "field_name",
+  "fieldfx": "ST_asGeoJson(field_name)",
+  "type": "isoline_graphhopper",
+  "params": {
+      "minutes": 10,
+  },
+  "style":{
+      "strokeColor": "#f4511e",
+      "fillColor": "#fff",
+      "strokeWidth": 3,
+      "fillOpacity": 0
+  }
 }
 ```
 #### MVT Clone
-```type: mvt_clone``` allows you to create an infoj object from a different ```format: mvt``` layer. 
-<br>To use this, you must have a ```layer.json``` in the ```workspace.json``` that you wish to copy the thematic from. 
-<br>This infoj object will then create a tickbox and the thematic from the other ```layer.json``` when you select the location. 
-* ```zIndex``` (optional) - This allows control of the order of drawing. If the ```zIndex``` for the ```type: mvt_clone``` is higher than for the geometries on the location, then the ```type:mvt_clone``` thematic will be drawn on top. 
-* ```display``` (optional) - When set to ```true``` the thematic will load automatically when you click on a location.
-* ```layer``` - This is the layer that you wish to clone the thematic from.
-* ```label``` - This is the label associated with the checkbox in the infoj.
-* ```query``` - This is a query to select only the relevant geometries from the same table as is used in the layer to clone. <br> For instance if you click on a polygon and want to clone the thematic for hexagons that have a polygon_id associated to them, the query would be ```SELECT hexagons FROM table WHERE polygon_id=%{id}```.
-* ```queryparams``` - This is the parameters for the query.
-* ```theme``` - This is the theme you wish to clone from the layer, just copy it from the ```layer.json``` file directly. 
+`type: mvt_clone` allows you to create an infoj object from a different `format: mvt` layer. 
+<br>To use this, you must have a `layer.json` in the `workspace.json` that you wish to copy the thematic from. 
+<br>This infoj object will then create a tickbox and the thematic from the other `layer.json` when you select the location. 
+* `zIndex` (optional) - This allows control of the order of drawing. If the `zIndex` for the `type: mvt_clone` is higher than for the geometries on the location, then the `type:mvt_clone` thematic will be drawn on top. 
+* `display` (optional) - When set to `true` the thematic will load automatically when you click on a location.
+* `layer` - This is the layer that you wish to clone the thematic from.
+* `label` - This is the label associated with the checkbox in the infoj.
+* `query` - This is a query to select only the relevant geometries from the same table as is used in the layer to clone. <br> For instance if you click on a polygon and want to clone the thematic for hexagons that have a polygon_id associated to them, the query would be `SELECT hexagons FROM table WHERE polygon_id=%{id}`.
+* `queryparams` - This is the parameters for the query.
+* `theme` - This is the theme you wish to clone from the layer, just copy it from the `layer.json` file directly. 
+
 ``` json 
 {
-          "type": "mvt_clone",
-          "zIndex": 99,
-          "display": true,
-          "layer": "footfall_2021",
-          "label": "Footfall Count",
-          "query": "footfall_rp",
-          "queryparams": {
-            "id": true
-          },
-          "theme": {
-            "type": "graduated",
-            "field": "glx_ff_21",
-            "cat_arr": [
-              {
-                "value": "0",
-                "label": "0 - 5,000",
-                "style": {
-                  "fillColor": "#8BB9E4"
-                }
-              },
-              {
-                "value": "5000",
-                "label": "5,000 - 25,000",
-                "style": {
-                  "fillColor": "#a1ccbd"
-                }
-              }
-              ]
-              }
+  "type": "mvt_clone",
+  "zIndex": 99,
+  "display": true,
+  "layer": "footfall_2021",
+  "label": "Footfall Count",
+  "query": "footfall_rp",
+  "queryparams": {
+    "id": true
+  },
+  "theme": {
+    "type": "graduated",
+    "field": "glx_ff_21",
+    "cat_arr": [
+      {
+        "value": "0",
+        "label": "0 - 5,000",
+        "style": {
+          "fillColor": "#8BB9E4"
+        }
+      },
+      {
+        "value": "5000",
+        "label": "5,000 - 25,000",
+        "style": {
+          "fillColor": "#a1ccbd"
+        }
+      }
+    ]
+  }
 }
 
 ```
 
 #### Update Entry
-```type: update_entry``` allows you to set the email address of the client who last edited a subset of fields of a location on the database.
+`type: update_entry` allows you to set the email address of the client who last edited a subset of fields of a location on the database.
+
 ``` json
 {
-            "type": "update_entry",
-            "params": {
-                "update_field": "last_change_user",
-                "include_if_updated": ["site_name","comments"]
-            }
+  "type": "update_entry",
+  "params": {
+      "update_field": "last_change_user",
+      "include_if_updated": ["site_name","comments"]
+  }
 }
 ```
 
