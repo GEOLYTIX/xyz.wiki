@@ -1331,7 +1331,7 @@ If you provide an empty object
 #### Entry Plugins
 
 ##### Analogues
-<img src="https://user-images.githubusercontent.com/56163132/216649458-051df137-ebeb-4346-9585-2b689272cd32.png"  width="400" height="600">
+<img src="(https://user-images.githubusercontent.com/56163132/217602720-77417822-4139-4d27-9351-862738d11fe3.png)" width="400" height="600">
 
 This plugin will return two tabview dataviews to the user on the entry (adding two tickboxes for the user to toggle them on). 
 <br> In the first tableview, the user is able to select rows they wish to store as selected ones (by ticking the selected field value). 
