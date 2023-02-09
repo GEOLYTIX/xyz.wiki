@@ -1421,7 +1421,23 @@ To configure this plugin, you can provide:
 ## Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
- 
+### V4.2.1
+** TBC **
+#### Core Plugins Location Change
+* The location of core plugins has changed to https://geolytix.github.io/mapp. This requires a few configuration changes - please be careful and do these slowly! 
+<br>1. Any plugins that point to `"plugins": ["${DIR}/plugins/js/whatever.js"]` need to change to `"plugins": ["${DIR}/plugins/whatever.js"]`
+<br>2. You will need to update the `SRC_DIR: "/instance"` to `SRC_DIR: "https://geolytix.github.io/mapp"` in the environment settings.
+<br>3. You will need to update the CSP search for `script-src` and before the first reference to `blob:;` after `script-src`, add 'geolytix.github.io' in  the environment settings.
+<br>4. You will need to re-deploy the DEV and LIVE sites.
+
+#### Tabulator Clear Filters
+* A button has been added that you can configure to display on Tabulator tableviews that allows headerfilters to be cleared. 
+``` json 
+"toolbar": {
+   "clear_table_filters": true
+}
+```
+
 ### V4.2.0
 **03/02/2023**
 
