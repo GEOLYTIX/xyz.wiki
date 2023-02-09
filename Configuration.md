@@ -1408,7 +1408,7 @@ To configure this plugin, you can provide:
 * `benchmarks` - A table object for the second table that contains selected rows only.
 * `params` - The parameters needed for the plugin. 
 <br>`analogue_table_id` - This is the unique ID of the rows returned in the store_candidates table.
-<br>```insert_analogue` - This is the query used to insert the selected row into a location on the database so it is stored.
+<br>`insert_analogue` - This is the query used to insert the selected row into a location on the database so it is stored.
 <br>`delete_analogue` - This is the query used to remove the selected row from a location on the database.
 
 
