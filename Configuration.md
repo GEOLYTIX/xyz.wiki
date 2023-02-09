@@ -1075,8 +1075,7 @@ Within each thematic option we can provide a ````meta: "Text to Display"````. <b
                 "meta": "Text to Display",
                 "field": "retailer",
                 "cat": {
-                  "A%26B": {
-                    "label": "A&B",
+                  "A": {
                     "style": {
                       "svg": null,
                       "type": "target",
@@ -1113,7 +1112,12 @@ Categorized themes are used for categoric data, often this will be a list of dis
                             "fillColor": "#ffffb3"
                         }
                     },
-                     "Text 2 %26 3": {
+  "Text 2": {
+                        "style": {
+                            "fillColor": "#ffffb3"
+                        }
+                    },
+                     "Text 2%20%26%203": {
                         "label": "Text 2 & 3",
                         "style": {
                             "fillColor": "#ffffb3"
@@ -1129,7 +1133,9 @@ Here we provide:
 * ```cat``` which is an object of distinct categoric themes. 
 * Within ```cat``` we provide distinct categoric themes, and a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth``` and a ```label```. 
 
-Please remember categoric values CANNOT have ```&``` within them, however we can replace this with ```%26``` and then use a label to display the ```&```.
+Please remember categoric values CANNOT have `&` within them, however we can replace this with `%26` and then use a label to display the `&`.
+<br>If the categoric values contains ' & ', this must be fully encoded using `%20` for spaces, and `%26` for the `&`. 
+<br>So, 'Hello & Goodbye' would need to 'Hello%20%26%20Goodbye'.
 
 #### Graduated Themes
 Graduated themes are used for numeric data, where we provide the numeric breaks for the thematic.
