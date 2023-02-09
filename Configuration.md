@@ -1339,7 +1339,7 @@ This plugin will return two tabview dataviews to the user on the entry (adding t
 ```json 
  {
       "type": "analogues",
-      "field": "analogue_weights",
+      "field": "field_name",
       "store_candidates": {
         "label": "Select Comparison Sites",
         "query": "analogues",
@@ -1403,7 +1403,7 @@ This plugin will return two tabview dataviews to the user on the entry (adding t
 ```
 To configure this plugin, you can provide: 
 * `type:analogues` - As this is the plugin name
-* `field:field_name` (optional) - This is the name of the analogue weights field on the database. <br>This MUST be in the form of a JSON Array with key-value pairs indicating each Analogue Weight and it's value. <br>This will allow you to edit each value in the array and save it.
+* `field:field_name` (optional) - This is the name of the analogue weights field on the database. <br>This MUST be in the form of a JSON array with key-value pairs indicating each analogue weight and its value. <br>This will allow you to edit each value in the array and save the changes.
 * `store_candidates` - A table object for the initial table that the user can select from. <br> You do NOT need to provide a selected field in this table object, but you will need to provide a selected field in the query used for this table. 
 * `benchmarks` - A table object for the second table that contains selected rows only.
 * `params` - The parameters needed for the plugin. 
