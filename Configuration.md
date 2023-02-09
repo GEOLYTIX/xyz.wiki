@@ -1428,6 +1428,20 @@ The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/
 <br>1. Any plugins that point to `"plugins": ["${DIR}/plugins/js/whatever.js"]` need to change to `"plugins": ["${DIR}/plugins/whatever.js"]`
 <br>2. You will need to update the `SRC_DIR: "/instance"` to `SRC_DIR: "https://geolytix.github.io/mapp"` in the environment settings.
 <br>3. You will need to update the CSP search for `script-src` and before the first reference to `blob:;` after `script-src`, add 'geolytix.github.io' in  the environment settings.
+<br>4. You will need to find the location in the `rewrites` section that looks like the code below.
+```json
+  {
+      "source": "/instance_name/api/provider/:provider?",
+      "destination": "/api/api.js"
+    },
+```
+<br>Directly below the above code, paste this section (remember to change instance_name to the Instance Name).
+``` json 
+  {
+      "source": "/instance_name/public/(.*)",
+      "destination": "/$1"
+    },
+```
 <br>4. You will need to re-deploy the DEV and LIVE sites.
 
 #### Tabulator Clear Filters
