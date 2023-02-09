@@ -1331,7 +1331,7 @@ If you provide an empty object
 #### Entry Plugins
 
 ##### Analogues
-<img src="(https://user-images.githubusercontent.com/56163132/217602720-77417822-4139-4d27-9351-862738d11fe3.png)" width="400" height="600">
+<img src="https://user-images.githubusercontent.com/56163132/217602720-77417822-4139-4d27-9351-862738d11fe3.png" width="400" height="600">
 
 This plugin will return two tabview dataviews to the user on the entry (adding two tickboxes for the user to toggle them on). 
 <br> In the first tableview, the user is able to select rows they wish to store as selected ones (by ticking the selected field value). 
@@ -1339,6 +1339,7 @@ This plugin will return two tabview dataviews to the user on the entry (adding t
 ```json 
  {
       "type": "analogues",
+      "field": "analogue_weights",
       "store_candidates": {
         "label": "Select Comparison Sites",
         "query": "analogues",
@@ -1400,14 +1401,15 @@ This plugin will return two tabview dataviews to the user on the entry (adding t
       }
     }
 ```
-To configure this plugin, you must provide: 
-* ```type:analogues``` - As this is the plugin name
-* ```store_candidates``` - A table object for the initial table that the user can select from. <br> You do NOT need to provide a selected field in this table object, but you will need to provide a selected field in the query used for this table. 
-* ```benchmarks``` - A table object for the second table that contains selected rows only.
-* ```params``` - The parameters needed for the plugin. 
-<br>```analogue_table_id``` - This is the unique ID of the rows returned in the store_candidates table.
-<br>```insert_analogue``` - This is the query used to insert the selected row into a location on the database so it is stored.
-<br>```delete_analogue``` - This is the query used to remove the selected row from a location on the database.
+To configure this plugin, you can provide: 
+* `type:analogues` - As this is the plugin name
+* `field:field_name` (optional) - This is the name of the analogue weights field on the database. <br>This MUST be in the form of a JSON Array with key-value pairs indicating each Analogue Weight and it's value. <br>This will allow you to edit each value in the array and save it.
+* `store_candidates` - A table object for the initial table that the user can select from. <br> You do NOT need to provide a selected field in this table object, but you will need to provide a selected field in the query used for this table. 
+* `benchmarks` - A table object for the second table that contains selected rows only.
+* `params` - The parameters needed for the plugin. 
+<br>`analogue_table_id` - This is the unique ID of the rows returned in the store_candidates table.
+<br>```insert_analogue` - This is the query used to insert the selected row into a location on the database so it is stored.
+<br>`delete_analogue` - This is the query used to remove the selected row from a location on the database.
 
 
 ## Configuration Changes in Releases
