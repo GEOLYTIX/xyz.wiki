@@ -1044,8 +1044,8 @@ You can provide a label for geometries on a layer, which is accessed via the che
             "offsetY": 10
         },
 ```
-* ```field: 'field_name'``` will provide a single field as the label.
-* ```template: 'template_name'``` will allow you to provide a custom query that can display multiple fields or change the display. 
+* ```field: 'field_name'``` will provide a single field as the label. <br> For `format:mvt` layers, you can provide an SQL query here such as `concat(field_name, field_type)`. 
+* ```template: 'template_name'``` will allow you to provide a custom query that can display multiple fields or change the display.<br> For `format:cluster` and `format:geojson` layers, this must be used to display multiple fields in the label. <br>For `format:mvt` layers, this CANNOT be used - so you must concatenate using the `field` key. 
 * ```display: true``` will set the label to display automatically. 
 * ```title``` will provide the label displayed on the checkbox, if not provided then the default is 'Display labels'.
 * ```overflow: true``` for use on ```format: mvt``` layers, this will allow labels to expand beyond the polygon boundaries. 
