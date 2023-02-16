@@ -872,7 +872,7 @@ A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator 
                   {
                     "title": "Field",
                     "field": "field",
-                    "headerSort": false
+                    "headerSort": false,
                   },
                   {
                     "title": "Count",
@@ -902,6 +902,57 @@ Here we can provide:
 <br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 * ```formatter: toLocaleString```- This will add thousand separators to the number (1000 becomes 1,000).
+
+#### HeaderFilters 
+headerFilters are provided to allow the user to filter the information in the Tabulator tables. 
+<br> We have 3 headerFilters: 
+* `set`
+* `numeric` 
+* `like` 
+
+##### Set 
+This returns a dropdown with multiple options of which any number can be selected. 
+``` json 
+  {
+                    "title": "Field",
+                    "field": "field",
+                    "headerFilter": "set",
+                    "headerFilterParams": {
+                       "placeholder": "Select to Remove",
+                       "distinct": true,
+                       "layerFilter": true,
+                       "type": "ni"
+                     }
+   }   
+```
+The headerFilterParams allow you to provide: 
+* A placeholder that is used on the dropdown on initial load. 
+* `distinct: true` which will return all values in that field on the database. 
+* You may also provide `options: ["A", "B"]` instead of `distinct:true`. 
+* `layerFilter: true` which will update the map with the filters applied within the table.
+* `type: ni` which will remove from the table those values selected. The default is `type: in`.
+
+#### Numeric 
+This returns two input boxes Min and Max for numeric filtering.
+``` json 
+  {
+                    "title": "Field",
+                    "field": "numeric_field",
+                    "headerFilter": "numeric"
+              
+   }   
+```
+
+#### Like
+This returns a free text box for filtering.
+``` json 
+  {
+                    "title": "Field",
+                    "field": "field",
+                    "headerFilter": "like"
+              
+   }   
+```
 
 ### Chart Dataview
 A Chart Dataview returns a table to the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
