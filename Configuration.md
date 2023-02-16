@@ -435,13 +435,11 @@ A Table Dataview returns a table. This uses the [Tabulator Package](http://tabul
         "columns": [
           {
             "title": "Field",
-            "field": "field",
-            "headerFilter": "like"
+            "field": "field"
           },
           {
             "title": "Value",
             "field": "value",
-            "headerFilter": "numeric",
             "formatter": "toLocaleString"
           }
         ]
@@ -459,7 +457,6 @@ Here we can provide:
 <br> This is typically ```id: true``` to select just information for a particular location.
 <br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. <br> This requires the SQL query to contain ```FROM ${table}``` to ensure it only returns information from the relevant table location.
 <br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
-* ```headerFilter``` - This must be either ```like``` or ```numeric```. This will add an input box to the column header allowing you to filter the data.
 * ```formatter: toLocaleString```- This will add thousand separators to the number (1000 becomes 1,000).
 
 ##### Chart Infoj Dataview
@@ -932,7 +929,7 @@ The headerFilterParams allow you to provide:
 * `layerFilter: true` which will update the map with the filters applied within the table.
 * `type: ni` which will remove from the table those values selected. The default is `type: in`.
 
-#### Numeric 
+##### Numeric 
 This returns two input boxes Min and Max for numeric filtering.
 ``` json 
   {
@@ -943,7 +940,7 @@ This returns two input boxes Min and Max for numeric filtering.
    }   
 ```
 
-#### Like
+##### Like
 This returns a free text box for filtering.
 ``` json 
   {
