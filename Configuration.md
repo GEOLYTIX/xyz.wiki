@@ -69,9 +69,11 @@ You can also provide a datasets array to the gazetteer object which will allow y
 ```
 * ```layer``` is the layer name used within the locale
 * ```table``` is the table you wish to search within (this is necessary as a layer can have multiple tables associated with it)
-* ```label``` is the field to search on.
+* ```label``` is the field to search on. 
 * By default this will search for your search term and a wildcard for anything following it ```search_term%```.
 * To search for the search term anywhere in the field, add ```leading_wildcard: true```. This will search for ```%search_term%```.
+* To alter the value displayed a fieldfx can be used e.g. ```concat(field_one, ',', field_two)```
+* Adding ```leading_wildcard: true``` after an altered label allows searching on either term
 
 ### Geographic Extent 
 ```extent``` is used to provide the limits to the map window (so a user cannot pan beyond this extent).
