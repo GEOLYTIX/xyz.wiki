@@ -351,6 +351,15 @@ There are a range of customisation options you can provide, however the minimum 
 } 
 ```
 
+#### Date
+`type: "date"` Datbase field must be bigint.
+
+#### Date Time
+`type: "datetime"` Database field must be bigint.
+
+#### Time
+`type: "time"` Database field must be numeric or varchar.
+
 #### Streetview
 ```type: streetview``` This will add a Google Streetview object to the infoj for that location.
 
