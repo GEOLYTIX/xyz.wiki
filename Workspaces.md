@@ -1,5 +1,9 @@
 The JSON workspace defines which templates and locales are available to the XYZ host and Mapp library.
 
+# DBS
+
+A default `dbs` value can be defined in the workspace root. This will be the fallback if no other `dbs` has been defined either as request param, on a layer, or query template.
+
 # Templates
 
 Templates can be views, layers, queries, or modules. Templates are available to the XYZ API and will only be referenced by Mapp methods.
