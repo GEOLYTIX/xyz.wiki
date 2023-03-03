@@ -60,6 +60,26 @@ Update program to `"${workspaceFolder}/express.js"` and configure you environmen
 
 ## Creating a workspace
 
+## bit.io
+
+We recommend bit.io to get started with Postgis in the cloud. Bit.io currently offers a free tier with 3 databases with 3GB storage. Databases can either be private or public. You are welcome to use [my public test database](https://bit.io/dbauszus/geolytix) to have a look at some of the sample datasets for XYZ/MAPP.
+
+You will need to create the Postgis extensin to enable spatial features.
+
+```SQL
+CREATE EXTENSION POSTGIS;
+```
+
+In order to connect to the database from the XYZ host you will need to copy the connection string from the connection tab.
+
+Add `?sslmode=require` to the connection string and add the string as a DBS_* connection to the environment variables like so:
+
+The password has been replaced with ***
+
+```
+DBS_BIT: "postgresql://dbauszus:***@db.bit.io:5432/dbauszus/mapp?sslmode=require"
+```
+
 ## Adding an empty editable dataset
 
 ```sql
