@@ -60,6 +60,45 @@ Update program to `"${workspaceFolder}/express.js"` and configure you environmen
 
 ## Creating a workspace
 
+The workspace is a JSON object which can be stored as a file in the public directory. Create a workspace.json file in the public directory and reference this file in `WORKSPACE` environment variable.
+
+```
+"WORKSPACE": "file:/public/workspace.json",
+```
+
+We add a UK locale to the workspace with just the masked extent, a starting view, and the OSM tile layer added.
+
+```JS
+{
+    "locales": {
+        "UK": {
+            "extent": {
+                "north": 65,
+                "east": 9,
+                "south": 45,
+                "west": -17,
+                "mask": true
+            },
+            "view": {
+                "lat": 54.3,
+                "lng": -4,
+                "z": 6
+            },
+            "layers": {
+                "OSM": {
+                    "display": true,
+                    "format": "tiles",
+                    "URI": "https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                    "attribution": {
+                        "© OpenStreetMap": "http://www.openstreetmap.org/copyright"
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
 ## bit.io
 
 We recommend bit.io to get started with Postgis in the cloud. Bit.io currently offers a free tier with 3 databases with 3GB storage. Databases can either be private or public. You are welcome to use [my public test database](https://bit.io/dbauszus/geolytix) to have a look at some of the sample datasets for XYZ/MAPP.
