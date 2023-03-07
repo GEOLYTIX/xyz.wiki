@@ -1480,15 +1480,25 @@ To configure this plugin, you can provide:
 ## Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
+
+### V4.2.2 
+*** TBC ***
+#### infoj_skip updates
+The infoj_skip array allows you to also define define a list of types or groups to be skipped from the infoj of that layer, alongside previously allowing keys, fields or queries.
+"layers":{
+  "layer_key":{
+    "infoj_skip": ["type_to_skip","group_to_skip"]
+  }
+}
 ### V4.2.1
 02/03/2023
 
 #### infoj_skip 
-* The infoj_skip array allows you to define a list of keys, fields, types, groups or queries to be skipped from the infoj of that layer. 
+* The infoj_skip array allows you to define a list of keys, fields or queries to be skipped from the infoj of that layer. 
 ```json 
 "layers":{
   "layer_key":{
-    "infoj_skip": ["field_to_skip","type_to_skip","group_to_skip"]
+    "infoj_skip": ["field_to_skip","key_to_skip","query_to_skip"]
   }
 }
 ```
