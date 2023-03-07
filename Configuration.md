@@ -1483,13 +1483,6 @@ The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/
 ### V4.2.1
 02/03/2023
 
-#### Tabulator Toolbar
-* You can now add a `clear_table_filters` button to Tabulator Dataviews.
-```json 
-"toolbar":{
-  "clear_table_filters":true
-}  
-```
 #### infoj_skip 
 * The infoj_skip array allows you to define a list of keys, fields, types, groups or queries to be skipped from the infoj of that layer. 
 ```json 
@@ -1533,7 +1526,7 @@ The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/
 }
 ```
 
-### Filter Changes
+#### Not In (NI) Filter
 * A Not In (NI) filter can now be used. 
 ``` json 
 {
