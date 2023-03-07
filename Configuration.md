@@ -1481,9 +1481,143 @@ To configure this plugin, you can provide:
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
 ### V4.2.1
-** TBC **
+02/03/2023
+
+#### Tabulator Toolbar
+* You can now add a `clear_table_filters` button to Tabulator Dataviews.
+```json 
+"toolbar":{
+  "clear_table_filters":true
+}  
+```
+#### infoj_skip 
+* The infoj_skip array allows you to define a list of keys, fields, types, groups or queries to be skipped from the infoj of that layer. 
+```json 
+"layers":{
+  "layer_key":{
+    "infoj_skip": ["field_to_skip","type_to_skip","group_to_skip"]
+  }
+}
+```
+#### Template from Layer Key
+* Please define the layer key within the `templates` section to the same as you call the layer in the `layers` section.
+* This aids understanding and also allows you to remove the unnecessary duplication of `"template":"X"`.
+
+``` json
+{
+  "templates": {
+   "layer_key": { 
+     "src":"layer.json",
+     "dbs": "XYZ"
+   }
+ },
+   "layers": {
+   "layer_key":{}
+  }
+}
+```
+#### Default DBS Connection
+* You can now provide a default `dbs` within the workspace (above the templates section right at the top).
+* This will mean that this is used as the default, so any reference to the same `dbs` can be removed. 
+```json
+{
+ "dbs": "XYZ",
+ "templates": {
+   "layer_key": { 
+     "src":"layer.json"
+   }
+ },
+ "layers": {
+   "postal_areas":{}
+  }
+}
+```
+
+### Filter Changes
+* A Not In (NI) filter can now be used. 
+``` json 
+{
+            "title": "title",
+            "field": "field",
+            "filter": {
+                "type": "ni",
+                "ni": [
+                    "X",
+                    "Y",
+                    "Z"
+                ]
+            }
+        }
+```
+#### Themes 
+* All themes must now have a title provided, they will no longer default to the layer_key. 
+``` json 
+"themes": {
+      "theme_key": {
+        "title": "Theme Title",
+        "type": "categorized",
+        "field": "field",
+        "cat": {
+          "Cinema": {
+            "svg": "X"
+          },
+          "Stadia": {
+            "svg": "Y"
+          }
+      }
+   }
+}
+```
+
+#### Categoric Themes
+* The Categoric theme will now check if you provide encoding in your configuration. 
+* This means that you can use values from the database that contain '&' for example. (In the example below the value in the database is 'Sport & Leisure'.
+* To encode an '&' use '%26'. 
+* To encode a space use '%20'.
+``` json 
+ "themes": {
+      "theme_key": {
+        "title": "Theme Title",
+        "type": "categorized",
+        "field": "field",
+        "cat": {
+          "Cinema": {
+            "svg": "X"
+          },
+          "Stadia": {
+            "svg": "Y"
+          },
+          "Sport%20%26%20Leisure": {
+            "label": "Sport & Leisure",
+            "svg": "Z"
+          }
+        }
+      }
+    }
+```
+
+#### CSV Download via Tabulator
+* Previously, you could define `download_csv:true` in the toolbar of Tabulator.
+* You can now provide an object to `download_csv` instead if you wish to change how the download looks. 
+``` json 
+"download_csv": {
+            "title": "DOWNLOAD_TITLE",
+            "fields": [
+              {
+                "field": "field_1",
+                "title": "Field 1"
+              },
+              {
+                "field": "field_2",
+                "title": "Field 2"
+              }
+            ]
+}
+```
+
 #### Core Plugins Location Change
 * The location of core plugins has changed to https://geolytix.github.io/mapp. This requires a few configuration changes - please be careful and do these slowly! 
+<br> To see what plugins are available visit: https://github.com/GEOLYTIX/mapp/tree/main/plugins
 <br>1. Any plugins that point to `"plugins": ["${DIR}/plugins/js/whatever.js"]` need to change to `"plugins": ["${DIR}/plugins/whatever.js"]`
 <br>2. You will need to update the `SRC_DIR: "/instance"` to `SRC_DIR: "https://geolytix.github.io/mapp"` in the environment settings.
 <br>3. You will need to update the CSP search for `script-src` and before the first reference to `blob:;` after `script-src`, add 'geolytix.github.io' in  the environment settings.
