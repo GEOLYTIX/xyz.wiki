@@ -182,7 +182,7 @@ Within each locale in the ```workspace.json``` file we must call each template t
 * ```toggleLocationViewEdits``` (optional) allows you to specify that editing can be toggled on and off for a location within that layer using the spanner icon.
 
 # Layer Configuration
-Here we are referring to the configuration you apply within a ```layer.json``` file. 
+Here we are referring to the configuration you apply within a `layer.json` file, or into the `layers` section of the `workspace.json` file.
 
 ## Layer Types 
 
@@ -289,6 +289,72 @@ At the beginning of the ```layer.json``` file we provide a few values:
         "10": null,
         "11": "schema.table_name"
     } */ 
+```
+## Layer Filters
+We can apply filters to the layer when it is initially loaded. This allows us to filter out certain locations from the table from the db. 
+This requires us to use the `current` object in the filter - so the configuration is slightly different to `infoj` filters. 
+
+### Filter gte
+A GTE (Greater Than or Equal To) Filter will include all locations that have a numeric value in that field of more than the defined numeric value. 
+``` json 
+"filter": {
+            "current": {
+              "field_name": {
+                "gte": 10000
+              }
+            }
+          }
+```
+### Filter lte
+A LTE (Less Than or Equal To) Filter will include all locations that have a numeric value in that field of less than the defined numeric value. 
+``` json 
+"filter": {
+            "current": {
+              "field_name": {
+                "lte": 10000
+              }
+            }
+          }
+```
+### Filter in
+An IN (In) Filter will include values in the information displayed in the layer. <br>This is useful as it will exclude all other values from the information displayed.
+``` json 
+"filter": {
+            "current": {
+              "field_name": {
+                "ni": [
+                  "Include Me",
+                  "Include Me Too"
+                ]
+              }
+            }
+          }
+```
+### Filter ni
+
+An NI (Not In) Filter will exclude values from the information displayed in the layer. <br>This is useful if you have a long list of options and want to remove a few, rather than using a long Filter IN selection.
+``` json 
+"filter": {
+            "current": {
+              "field_name": {
+                "ni": [
+                  "Exclude Me",
+                  "Exclude Me Too"
+                ]
+              }
+            }
+          }
+```
+### Filter like
+A Like Filter will include values from the information displayed in the layer that are like the value defined. <br>This does not use an array, like IN or NI Filters do.
+``` json 
+"filter": {
+            "current": {
+              "field_name": {
+                "like": "Include Me"
+              }
+            }
+          }
 ```
 
 ## Infoj
