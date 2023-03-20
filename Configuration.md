@@ -1547,8 +1547,27 @@ To configure this plugin, you can provide:
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
 
+### V4.3.0
+*** TBC *** 
+#### MapLibre Format
+The Mapbox Tiles `format:"mbtiles"` has been retired in favour of `format:"maplibre"`. <br>You will now see a console warning if you are still using the old format. <br>PLEASE DO NOT ignore this, and update format. 
+<br>The new format is as follows:
+``` json 
+ "mapbox_light": {
+      "format": "maplibre",
+      "accessToken": "XXXXX",
+      "preserveDrawingBuffer": true,
+      "style": {
+        "zIndex": 98,
+        "URL": "mapbox://styles/XXX/XXX"
+      }
+    }
+```
+* `format:"mbtiles"` is replaced with `format: "maplibre"`.
+*  `"mbStyle": "mapbox://styles/XXX/XXX"` is replaced with `style : { "URL: "mapbox://styles/XXX/XXX"}`
+
 ### V4.2.2 
-*** TBC ***
+*** 07/03/2023 ***
 #### infoj_skip updates
 The infoj_skip array allows you to also define define a list of types or groups to be skipped from the infoj of that layer, alongside previously allowing keys, fields or queries.
 "layers":{
