@@ -55,7 +55,7 @@ Setting that allows creation of an infoj object from a different MVT layer.
 ## MVT
 Short for Mapbox Vector Tiles. Layers mainly used for polygon geometries.
 
-# Object
+## Object
 Any JavaScript object.
 
 ## OpenLayers
