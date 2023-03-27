@@ -1,5 +1,3 @@
-# Terminology
-
 ## Cluster
 Layer type for point data where points will cluster together to reduce number of points on display.
 
