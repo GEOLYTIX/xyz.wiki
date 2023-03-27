@@ -1136,6 +1136,12 @@ There is a range of types we can provide to ```cluster``` layers, that will alte
 ```
 
 #### Template
+* This requires a `svg_templates` object in the `workspace.json` file, that contains the URL and a key to the SVG you wish to use. 
+``` json
+ "svg_templates": {
+        "template_pin": "https://geolytix.github.io/MapIcons/pins/pink_master_pin.svg"
+      }
+```
 * ```type: template``` - This will allow you to substitute the properties of an SVG defined in the ```svg_templates``` section of the ```workspace.json``` file.
 ``` json 
      "style": {
