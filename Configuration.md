@@ -1267,6 +1267,7 @@ Here we provide:
 Please remember categoric values CANNOT have `&` within them, however we can replace this with `%26` and then use a label to display the `&`.
 <br>If the categoric values contains ' & ', this must be fully encoded using `%20` for spaces, and `%26` for the `&`. 
 <br>So, 'Hello & Goodbye' would need to 'Hello%20%26%20Goodbye'.
+<br> For encoding values for all special characters see [here](https://www.w3schools.com/tags/ref_urlencode.ASP).
 
 #### Graduated Themes
 Graduated themes are used for numeric data, where we provide the numeric breaks for the thematic.
