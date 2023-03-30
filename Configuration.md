@@ -418,14 +418,39 @@ There are a range of customisation options you can provide, however the minimum 
 ```
 
 #### Date
-`type: "date"` Datbase field must be bigint.
-
+`type: "date"`  Adds a date `infoj` entry. <br>Database field must be of type bigint.
+```json 
+{
+      "field": "date",
+      "title": "Date",
+      "type": "date"
+}
+```
 #### Date Time
-`type: "datetime"` Database field must be bigint.
+`type: "datetime"` Adds a datetime `infoj` entry. <br>Database field must be of type bigint.
+``` json 
+{
+      "field": "date",
+      "title": "Date",
+      "type": "datetime",
+      "locale": "en-UK",
+      "options": {
+        "year": "numeric",
+        "month": "2-digit",
+        "day": "2-digit"
+      }
+}
+```
 
 #### Time
-`type: "time"` Database field must be numeric or varchar.
-
+`type: "time"` Adds a time`infoj` entry. <br>Database field must be of type numeric or varchar.
+``` json 
+{
+     "title": "Time",
+     "field": "time_field",
+     "type": "time"
+}
+```
 #### Streetview
 ```type: streetview``` This will add a Google Streetview object to the infoj for that location.
 
