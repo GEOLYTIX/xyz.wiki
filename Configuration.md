@@ -1555,7 +1555,7 @@ This section will outline the framework changes in each release, and what they m
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
 
 ### V4.3.0
-*** TBC *** 
+*** 22/03/2023 *** 
 #### MapLibre Format
 The Mapbox Tiles `format:"mbtiles"` has been retired in favour of `format:"maplibre"`. <br>You will now see a console warning if you are still using the old format. <br>PLEASE DO NOT ignore this, and update format. 
 <br>The new format is as follows:
@@ -1572,6 +1572,101 @@ The Mapbox Tiles `format:"mbtiles"` has been retired in favour of `format:"mapli
 ```
 * `format:"mbtiles"` is replaced with `format: "maplibre"`.
 *  `"mbStyle": "mapbox://styles/XXX/XXX"` is replaced with `style : { "URL: "mapbox://styles/XXX/XXX"}`
+
+#### ObjectMergeFromEntry
+* This key will allow you to look up an entry type with a value, and then merge new information into this. 
+<br>This will allow you to provide `queryparams` directly from the workspace for example into templates. 
+* The original field you want to merge into will need to have a `objectMergeFromEntry` key with a unique value. 
+``` json 
+ {
+          "type":"dataview",
+          "label": "Rail Stations",
+          "target": "tabview",
+          "display": true,
+          "query": "query",
+          "objectMergeFromEntry": "regions_bus_stop_tableview",
+          "queryparams": {
+            "id": true,
+            "group_field": "stat_type",
+            "table": "geodata.uk_glx_geodata_transport_rail_stations a",
+            "table_geom": "a.geom_p_4326",
+            "boundary_table": "geodata.uk_glx_geodata_metrics_region b",
+            "boundary_geom": "b.geom_4326"
+          },
+          "toolbar": {
+            "download_csv": true
+          },
+          "table": {
+            "layout": "fitColumns",
+            "selectable": true,
+            "columns": [
+              {
+                "field": "count",
+                "title": "Count",
+                "hozAlign": "right"
+              },
+              {
+                "field": "value",
+                "title": "Category"
+              }
+            ]
+          }
+        }
+      ]
+    }
+```
+* The merging `infoj` field will need to have a `type` that is the same value as the value of the `objectMergeFromEntry`. 
+* Here, we are just merging different `queryparams` into the Rail Stations Dataview.
+``` json 
+ {
+          "label": "Rail Stations",
+          "queryparams": {
+            "id": true,
+            "group_field": "stat_type",
+            "table": "geodata.uk_glx_geodata_transport_rail_stations a",
+            "table_geom": "a.geom_p_4326",
+            "boundary_table": "geodata.uk_glx_geodata_metrics_region b",
+            "boundary_geom": "b.geom_4326"
+          }
+        }
+```
+
+#### Defaults
+* You can now define default values for specific fields in the `edit` object a layer.
+* This is useful as it may potentially prevent the need for a trigger on the db-side. 
+``` json 
+{
+    "edit": {
+        "point": true,
+        "delete": true,
+        "defaults": {
+            "field": "default_value"
+        }
+    }
+}
+```
+
+#### Layer Panel Ordering
+* You can now control the ordering of the panels shown in the layer using the `panelOrder` array. 
+* This is useful as you can control where layer plugins (Icon Scaling or Cluster Scaling for example) appear in the panel order. 
+* You MUST provide the order with the one you want at the bottom as the first entry in the array. 
+The default ordering is `['draw-drawer','dataviews-drawer','filter-drawer','style-drawer','meta']` (So `meta` will be the first panel). 
+
+#### Edit Placeholders 
+* You can now provide a placeholder in the `edit` object of an infoj entry. 
+``` json 
+{
+    "title": "title",
+    "field": "field_name",
+    "edit": {
+        "placeholder": "Select from list",
+        "options": [
+            "A",
+            "B"
+        ]
+    }
+}
+```
 
 ### V4.2.2 
 *** 07/03/2023 ***
