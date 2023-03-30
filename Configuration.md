@@ -1555,7 +1555,7 @@ This section will outline the framework changes in each release, and what they m
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
 
 ### V4.3.0
-*** 22/03/2023 *** 
+22/03/2023 
 #### MapLibre Format
 The Mapbox Tiles `format:"mbtiles"` has been retired in favour of `format:"maplibre"`. <br>You will now see a console warning if you are still using the old format. <br>PLEASE DO NOT ignore this, and update format. 
 <br>The new format is as follows:
@@ -1610,10 +1610,8 @@ The Mapbox Tiles `format:"mbtiles"` has been retired in favour of `format:"mapli
                 "title": "Category"
               }
             ]
-          }
-        }
-      ]
-    }
+         }
+}
 ```
 * The merging `infoj` field will need to have a `type` that is the same value as the value of the `objectMergeFromEntry`. 
 * Here, we are just merging different `queryparams` into the Rail Stations Dataview.
@@ -1628,7 +1626,7 @@ The Mapbox Tiles `format:"mbtiles"` has been retired in favour of `format:"mapli
             "boundary_table": "geodata.uk_glx_geodata_metrics_region b",
             "boundary_geom": "b.geom_4326"
           }
-        }
+  }
 ```
 
 #### Defaults
@@ -1669,7 +1667,7 @@ The default ordering is `['draw-drawer','dataviews-drawer','filter-drawer','styl
 ```
 
 ### V4.2.2 
-*** 07/03/2023 ***
+07/03/2023
 #### infoj_skip updates
 The infoj_skip array allows you to also define define a list of types or groups to be skipped from the infoj of that layer, alongside previously allowing keys, fields or queries.
 "layers":{
