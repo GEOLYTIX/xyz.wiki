@@ -418,7 +418,7 @@ There are a range of customisation options you can provide, however the minimum 
 ```
 
 #### Date
-`type: "date"`  Adds a date `infoj` entry. <br>Database field must be of type bigint.
+`type: date`  Adds a date `infoj` entry. <br>Database field must be of type bigint.
 ```json 
 {
       "field": "date",
@@ -427,7 +427,7 @@ There are a range of customisation options you can provide, however the minimum 
 }
 ```
 #### Date Time
-`type: "datetime"` Adds a datetime `infoj` entry. <br>Database field must be of type bigint.
+`type: datetime` Adds a datetime `infoj` entry. <br>Database field must be of type bigint.
 ``` json 
 {
       "field": "date",
@@ -443,7 +443,7 @@ There are a range of customisation options you can provide, however the minimum 
 ```
 
 #### Time
-`type: "time"` Adds a time`infoj` entry. <br>Database field must be of type numeric or varchar.
+`type: time` Adds a time`infoj` entry. <br>Database field must be of type numeric or varchar.
 ``` json 
 {
      "title": "Time",
