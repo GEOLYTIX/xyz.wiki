@@ -450,7 +450,7 @@ There are a range of customisation options you can provide, however the minimum 
 ```
 
 #### HTML
-```type: html``` This will allow you to output HTML directly into the infoj field. 
+```type: html``` This will allow you to output HTML directly into the infoj field. <br>This is useful as we can use this to control colouring, and text-formatting of information in the infoj for that field.
 
 ``` json 
 {
@@ -458,6 +458,18 @@ There are a range of customisation options you can provide, however the minimum 
   "type": "html",
   "fieldfx": "CONCAT('<a href=',field,'>Hyperlink</a></span>')"
 }
+```
+
+#### Title
+```type: title``` This will allow you to just define a title as that infoj entry.<br>There is an optional `css_title` key that can be used to control the styling of the title.
+
+``` json 
+{
+  "type": "title",
+  "title": "This is a title",
+  "css_title": "font-weight:400"
+}
+
 ```
 #### Textarea
 ```type: textarea``` This will expand the output to ensure the whole data within that field is shown.
@@ -476,16 +488,6 @@ There are a range of customisation options you can provide, however the minimum 
   "field": "field_name",
   "type": "images",
   "cloudinary_folder": "folder_name"
-}
-```
-
-#### Title
-```type: title``` This will allow you to generate a title within the infoj.
-
-``` json 
-{
-  "title": "Title",
-  "type": "title"
 }
 ```
 
