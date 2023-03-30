@@ -1630,7 +1630,7 @@ The Mapbox Tiles `format:"mbtiles"` has been retired in favour of `format:"mapli
 ```
 
 #### Defaults
-* You can now define default values for specific fields in the `edit` object a layer.
+* You can now define default values for specific fields in the `edit` object of a layer.
 * This is useful as it may potentially prevent the need for a trigger on the db-side. 
 ``` json 
 {
