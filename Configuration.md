@@ -1186,9 +1186,10 @@ Here we provide:
 
 ### Labels
 You can provide a label for geometries on a layer, which is accessed via the checkbox in the style panel.
-``` json 
+``` jsonc 
    "label": {
-            "field": "field_name",
+            "field": "field_name", // "field": "concat(field_name, field_type)"
+            "template": "stores_label", // needs to be in workspace file
             "title": "Toggle Label Display",
             "overflow": true,
             "display": true,
@@ -1202,8 +1203,8 @@ You can provide a label for geometries on a layer, which is accessed via the che
             "offsetY": 10
         },
 ```
-* ```field: 'field_name'``` will provide a single field as the label. <br> For `format:mvt` layers, you can provide an SQL query here such as `concat(field_name, field_type)`. 
-* ```template: 'template_name'``` will allow you to provide a custom query that can display multiple fields or change the display.<br> For `format:cluster` and `format:geojson` layers, this must be used to display multiple fields in the label. <br>For `format:mvt` layers, this CANNOT be used - so you must concatenate using the `field` key. 
+
+* ```field: 'field_name'``` will provide a single field as the label. 
 * ```display: true``` will set the label to display automatically. 
 * ```title``` will provide the label displayed on the checkbox, if not provided then the default is 'Display labels'.
 * ```overflow: true``` for use on ```format: mvt``` layers, this will allow labels to expand beyond the polygon boundaries. 
@@ -1215,6 +1216,14 @@ You can provide a label for geometries on a layer, which is accessed via the che
 * ```strokeWidth``` will provide the stroke highlight width around the label.
 * ```offsetY``` will move the label on the Y axis. <br>A negative value will move the label up from the centre of the geometry. <br>A positive value will move the label down from the centre of the geometry.
 * ```offsetX``` will move the label on the X axis. <br>A negative value will move the label left from the centre of the geometry. <br>A positive value will move the label right from the centre of the geometry.
+
+#### MVT Layers Labels
+* You can provide an SQL query directly to the `field`, such as `"field": "concat(field_name, field_type)"`. 
+* You CANNOT use `template` - so you must provide the SQL query using the `field` key. 
+
+#### Cluster and Geojson Layers Labels
+* You CANNOT provide an SQL query directly to the `field`, and instead need to use a `template` if you wish to display multiple fields or change the displayed fields. 
+* This `template` should be provided in the `templates` section of the `workspace.json` file, e.g. `"template": "concat(field_name, field_type)"`.
 
 ### Themes
 The themes object allows us to provide a list of thematics to style on. 
