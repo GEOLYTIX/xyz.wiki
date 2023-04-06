@@ -247,7 +247,32 @@ The layer's attribition will be removed from the mapview.
 
 An URL parameter hook is removed if enabled for the mapview.
 
-### hover()
+### [hover()](https://github.com/GEOLYTIX/xyz/blob/main/lib/layer/hover.mjs)
+
+With a `layer.hover{}` object defined in the layer json the `show(feature)` will be assigned to the layer.hover object. The assignment is done in the layer [decorator](https://github.com/GEOLYTIX/xyz/wiki/MAPP#decoratelayer) method which iterates through all layer keys and calls matching methods from the `mapp.layer[key]` or `mapp.plugins[key]` methods with the layer as argument.
+
+The highlight interaction will pass the candidate feature as argument to the `layer.hover.show(feature)` method. The show() method will send a query request to the XYZ host. The default template is the infotip query module which returns the field from a table identified by the feature ID. Coordinates will be provided for multiple features in a cluster. The field values are ordered by distance from the coordinate and only the nearest value is returned as label to the show() method.
+
+```js
+// public/js/queries/infotip.js
+module.exports = _ => {
+
+  if (!_.coords) return `
+    SELECT \${field} AS label
+    FROM \${table}
+    WHERE \${qID} = %{id} \${filter}`
+
+  const coords = _.coords.split(',').map(val => parseFloat(val))
+ 
+  return `
+    SELECT \${field} AS label
+    FROM \${table}
+    WHERE true \${filter}
+    ORDER BY ST_Point(${coords[0]},${coords[1]}) <#> \${geom} LIMIT 1`
+}
+```
+
+The show method adds a [infotip](https://github.com/GEOLYTIX/xyz/wiki/MAPP#infotipcontent) element to the mapview map.
 
 ### tableCurrent()
 
