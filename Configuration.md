@@ -322,7 +322,7 @@ An IN (In) Filter will include values in the information displayed in the layer.
 "filter": {
             "current": {
               "field_name": {
-                "ni": [
+                "in": [
                   "Include Me",
                   "Include Me Too"
                 ]
