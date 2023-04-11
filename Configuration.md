@@ -241,10 +241,12 @@ GeoJSON layers are able to handle both polygon and point geometries. <br>They ar
     "geom": "geom_4326",
     "srid": "4326",
     "cluster": {
-       "distance": 50
+        "distance": 15,
+        "label": "field"
     },
-    "properties":{"field":"field"},
-    "cluster_label": "field"
+    "properties": {
+        "field": "field"
+    }
 ```
 Here we can provide: 
 * ```name```(optional) - The name displayed on MAPP, default will be the layer_key
