@@ -1588,6 +1588,46 @@ To configure this plugin, you can provide:
 <br>`delete_analogue` - This is the query used to remove the selected row from a location on the database.
 
 
+## Reports
+This section will outline how we go about creating custom views (reports) using the XYZ Framework. 
+
+### Toggleable Layers
+This code section allows you to select multiple layers to toggle their display on the map within the report. 
+
+```js
+const layer_dropdown = mapp.ui.elements.dropdown({
+      multi: true,
+
+      // Create entries from mapview.layers object values.
+
+      entries: Object.values(locationMap.layers).map(layer => ({
+        title: layer.name,
+        option: layer.key,
+        selected: layer.display
+      })),
+      
+      // Options are an array of selected layer keys.
+      callback: (e, options) => {
+
+        // Iterate through the mapview layer.
+        Object.values(locationMap.layers).forEach(layer => {
+
+          // Show layer if in set from options has layer.key
+          // Otherwise hide layer.
+          new Set(options).has(layer.key) ? layer.show() : layer.hide();
+        })
+
+      }
+    }); 
+
+// Output to report location
+document.getElementById("dropdown-element").innerHTML = layer_dropdown;
+
+```
+* Update `locationMap` to the name of the `Mapview` you have created, and this will be defined.
+* You will then need to output this dropdown element into a named `div` element.
+
+
 ## Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
