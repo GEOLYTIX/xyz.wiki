@@ -1680,7 +1680,7 @@ This section will outline how we go about creating custom views (reports) using 
 ```
 ### Initial JavaScript Set Up
 ``` js 
- /////////////////////////////////////////////////////// INITIAL SET UP ///////////////////////////////////////////////////////
+ /////////////////////// INITIAL SET UP  ///////////////////////
 
       // The view endpoint will assign the url path as dir parameter.
       const host = document.head.dataset.dir;
