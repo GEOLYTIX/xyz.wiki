@@ -208,7 +208,7 @@ Here we can provide:
 * ```srid``` - The coordinate system of the layer
 
 ### WKT
-WKT layers are typically used for point data, and are the <b>Preferred point layer format</b>. Clustering can be controlled which means you can control the number of points shown on MAPP.
+WKT layers are typically used for point data, and are the <b>preferred point layer format</b>. Clustering can be controlled which means you can control the number of points shown on MAPP.
 ``` json 
   "name": "Layer Name",
     "format": "wkt",
