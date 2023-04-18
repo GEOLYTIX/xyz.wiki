@@ -1617,6 +1617,237 @@ To configure this plugin, you can provide:
 ## Reports
 This section will outline how we go about creating custom views (reports) using the XYZ Framework. 
 
+### Initial Set Up 
+#### Create HTML File
+* The first stage of the set-up is to create a `html` file that we will populate 
+``` js 
+<!DOCTYPE html>
+<html lang="{{language}}">
+
+<head data-dir="{{dir}}" data-user="{{user}}" data-login="{{login}}" data-locale="{{locale}}">
+  <title>Site Assessment Report</title>
+
+  <link rel="icon" type="image/x-icon" href="{{dir}}/public/icons/favicon.ico" />
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- The OL library is required for any map and should not be imported dynamically. -->
+  <script src="https://cdn.jsdelivr.net/npm/ol@v7.3.0/dist/ol.js" defer></script>
+
+  <!-- The mapp library is required for the map control. -->
+  <link rel="stylesheet" href="{{dir}}/public/css/mapp.css" />
+  <script type="module" src="{{dir}}/public/js/lib/mapp.js" defer></script>
+
+  <!-- This report will use charts;
+    Dynamic import will be skipped if the chart library is already assigned to the window. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- The mapp.ui library is required from interface elements such as data and location views. -->
+  <link rel="stylesheet" href="{{dir}}/public/css/ui.css" />
+  <script type="module" src="{{dir}}/public/js/lib/ui.js" defer></script>
+
+  <!-- Custom CSS will be added here to design the Report Layout -->
+  <style></style>
+  <!-- Custom HTML will be added here to set up the Report Layout -->
+
+<body>
+</body>
+<!-- Custom JS will be added here to add elements into the divs defined in the body -->
+<script>
+  window.onload = async () => { };
+</script>
+</head>
+</html>
+```
+#### Add HTML file link to Workspace
+* Add this to the `workspace.json` in the `templates` section. 
+``` json 
+"site_report": {
+      "src": "${TEMPLATES}/folder/report.html"
+    }
+```
+#### Add type:report to layer
+* Then call it in the `infoj` of the `layer.json` file. 
+``` json 
+  {
+      "type": "report",
+      "report": {
+        "label": "Report",
+        "template": "site_report"
+      }
+    },
+```
+### Initial JavaScript Set Up
+``` js 
+ /////////////////////////////////////////////////////// INITIAL SET UP ///////////////////////////////////////////////////////
+
+      // The view endpoint will assign the url path as dir parameter.
+      const host = document.head.dataset.dir;
+
+      // Assign the current date to the page header.
+      document.querySelectorAll(".date").forEach(
+        (element) =>
+          (element.textContent = new Date().toLocaleDateString("en-EN", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          }))
+      );
+
+      // Should be hardcoded if known which locale is used.
+      const locale = await mapp.utils.xhr(
+        `${host}/api/workspace/locale?locale=UK`
+      );
+      // load locale from hook.
+      //.xhr(`${host}/api/workspace/locale?locale=${mapp.hook.current.locale}`);
+
+      await mapp.utils.loadPlugins([locale.plugins[0]]);
+
+      // Execute plugins
+      Object.keys(locale).forEach((key) => {
+        mapp.plugins[key] && mapp.plugins[key](locale[key], null);
+      });
+
+      // Load selected layers. Use locale.layers to load all.
+      const layers = await mapp.utils.promiseAll(
+        [
+          "layer_name_one",
+          "layer_name_two",
+          "layer_name_three",
+          "sites"
+        ].map((layer) =>
+          mapp.utils.xhr(
+            `${host}/api/workspace/layer?` +
+              `locale=${locale.key}&layer=${layer}`
+          )
+        )
+      );
+
+      // Create the sites layer as a hidden layer
+      hiddenLayersSites = new Set(["sites"]);
+```
+
+### Getting the Location and Create Mapviews
+*  To create a new Map in a report, you need to define the `target` which is a named div element in the html file body.
+* Then you need to add layers to this using `.addLayer` on the name of that map object, adding the name of all layers you wish to display on that map into the `new Set([])`. 
+* By default, the `sites` layer (this should be the layer the report is generated from), is set to display false. 
+* Then, we select the particular ID of the location (equivalent to clicking on it in the central MAPP window).
+* Then, we assign the new map created to the location we have just selected.
+
+``` js 
+  // Create mapview.
+      const locationMap = mapp.Mapview({
+        host: host,
+        target: "location-map",
+        locale: locale,
+        scalebar: "metric",
+        scrollWheelZoom: true,
+      });
+
+      // Filter layers array and add layers for display
+      await locationMap.addLayer(
+        layers
+          .filter((layer) =>
+            new Set(["mapbox_base", "mapbox_label", "sites"]).has(layer.key)
+          )
+          .map((layer) => {
+            layer.display = !hiddenLayersSites.has(layer.key);
+            return layer;
+          })
+      );
+
+      // Get store location
+      const location = await mapp.location.get({
+        layer: locationMap.layers["sites"],
+        id: mapp.hooks.current.id,
+      });
+
+      // Assign mapview and layer to location.
+      location.layer = locationMap.layers["sites"];
+
+```
+
+### Selecting Infoj Elements to Show
+* This section will first remove editable ability from `infoj` elements, as the Report should be a summary and not editable. 
+* Then, we create an array by filtering from the `infoj` all the entries we wish to display in the report using their field value to do so inside a `new Set([])`.
+* (optional) - We can then remove the group from the `infoj` elements, which will remove the Group Dropdown from display.
+* Then, we append this into a named div from the HTML file, in this case `location-info`. 
+``` js 
+  // Remove editable fields in report.
+      location.infoj.forEach((entry) => delete entry.edit);
+
+      // Create an array of filtered entries for the location view
+      const locationInfoArray = location.infoj.filter((entry) =>
+        new Set([
+          "field_one",
+          "field_two"
+        ]).has(entry.field)
+      );
+
+      // Remove groups from filtered entries
+      locationInfoArray.forEach((entry) => delete entry.group);
+
+      // Create and append location info.
+      document
+        .getElementById("location-info")
+        .append(mapp.ui.locations.infoj(location, locationInfoArray));
+```
+
+### Zooming to the Location 
+* It is possible to set the Zoom Level of the Report and centre on the location. 
+* set the zoom to 10 using `setZoom()`; 
+* Centre to the location pin, which needs to be in the projection `EPSG:3857`, so this example is transformed from `EPSG:4326`. 
+
+``` js 
+      // Set zoom...
+      locationMap.Map.getView().setZoom(10);
+
+      // and centre from location pin.
+      locationMap.Map.getView().setCenter(
+        ol.proj.transform(
+          location.infoj.find((entry) => entry.field === "pin").value,
+          "EPSG:4326",
+          "EPSG:3857"
+        )
+      );
+```
+### Adding Geometries
+* It is possible to add geometries from the `infoj` to the Maps on the Report. 
+* First, select the geometries from the `infoj` using `new Set([])` and filtering on the field value in the `infoj`.
+* Then, we draw them to the map. 
+* Then, we use `flyTo()` to fly to the extent of the geometries. 
+
+``` js 
+ // Filter geometry entries from location.
+      let locationGeometryEntries = location.infoj.filter((entry) =>
+        new Set(["pin", "isoline_5min", "isoline_10min", "isoline_15min"]).has(
+          entry.field
+        )
+ );
+
+ // Draw geometries to map.
+    mapp.ui.locations.infoj(location, locationGeometryEntries );
+
+ // Fly to extent of the draw location geometries.
+    location.flyTo();
+```
+
+### Adding Legends
+* It is possible to add Legends to the maps in a Report. 
+* First, create a legend objectselecting the layer from the `locationMap` (in this case "sites") and selecting the style theme. 
+* Then, append this object to the `location-map` div element, with a class of "map legend box-shadow". 
+``` js 
+  // Create legend for map.
+      const locationMap_legend = mapp.ui.layers.legends[
+        locationMap.layers["sites"].style.theme.type
+      ](locationMap.layers["sites"]);
+
+      // Add legend to retail map.
+      document.getElementById("location-map").append(mapp.utils.html.node`
+        <div class="map legend box-shadow">${locationMap_legend }`);
+
+```
 ### Toggleable Layers
 This code section allows you to select multiple layers to toggle their display on the map within the report. 
 
