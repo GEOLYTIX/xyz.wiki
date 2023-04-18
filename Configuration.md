@@ -207,8 +207,34 @@ Here we can provide:
 * ```geom``` - The geometry to display on MAPP
 * ```srid``` - The coordinate system of the layer
 
+### WKT
+WKT layers are typically used for point data, and are the PREFERRED POINT LAYER FORMAT. Clustering can be controlled which means you can control the number of points shown on MAPP.
+``` json 
+  "name": "Layer Name",
+    "format": "wkt",
+    "table":"table_name",
+    "qID": "id",
+    "geom": "geom_4326",
+    "srid": "4326",
+    "cluster": {
+       "distance": 10, 
+       "label": "field" 
+     }
+```
+Here we can provide: 
+* ```name```(optional) - The name displayed on MAPP, default will be the layer_key
+* ```format``` - Which must be `wkt`
+* ```table``` - The table on the db holding the information for the layer
+* ```qID``` - The unique identifier for each location in the table
+* ```geom``` - The geometry to display on MAPP
+* ```srid``` - The coordinate system of the layer
+* `cluster` object which holds: 
+* ```resolution``` - This controls the amount of clustering (distance in pixel between cluster locations), with a lower value meaning less clustering
+* ```label``` - This is the field used for labelling when clicking on a cluster.
+
+
 ### Cluster
-Cluster layers are typically used for point data, as clustering means that they will cluster together to reduce the number of points shown on MAPP.
+Cluster layers are typically used for LARGE point datasets ONLY, as clustering means that they will cluster together to reduce the number of points shown on MAPP.
 ``` json 
   "name": "Layer Name",
     "format": "cluster",
@@ -232,7 +258,7 @@ Here we can provide:
 * ```cluster_label``` - This is the field used for labelling when clicking on a cluster
 
 ### GeoJSON
-GeoJSON layers are able to handle both polygon and point geometries. <br>They are appropriate for us when you want to prevent clustering on a point layer with a larger dataset. 
+GeoJSON layers are able to handle both polygon and point geometries. <br>They are appropriate for use when you want to prevent clustering on a point layer with a larger dataset. 
 ``` json 
   "name": "Layer Name",
     "format": "geojson",
