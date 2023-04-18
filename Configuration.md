@@ -1848,6 +1848,36 @@ This section will outline how we go about creating custom views (reports) using 
         <div class="map legend box-shadow">${locationMap_legend }`);
 
 ```
+
+### Dataviews From Layer
+* It is possible to get `infoj` dataview elements from the location and call directly into the Report. 
+* As such, all queries used to create charts or tables should be added to the `layer.json` directly, tested and then add `skipEntry:true` to hide them from the `infoj` panel.
+* Here, you simply need to write the name of the target for the `dataview` into either the Tables section or Charts section below, and then will be drawn into the div element in the report directly. 
+
+``` js 
+  //////////////// DATAVIEWS ////////////////
+      // Create tables.
+      location.infoj
+        .filter((entry) =>
+          new Set([
+            "location-table",
+          ]).has(entry.target)
+        )
+        .forEach((entry) =>
+          mapp.ui.Dataview(entry).then((table) => table.update())
+        );
+
+      // Create charts.
+      location.infoj
+        .filter((entry) =>
+          new Set([
+            "location-chart",
+          ]).has(entry.target)
+        )
+        .forEach((entry) =>
+          mapp.ui.Dataview(entry).then((chart) => chart.update())
+        );
+```
 ### Toggleable Layers
 This code section allows you to select multiple layers to toggle their display on the map within the report. 
 
