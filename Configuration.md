@@ -229,33 +229,31 @@ Here we can provide:
 * ```geom``` - The geometry to display on MAPP
 * ```srid``` - The coordinate system of the layer
 * `cluster` object which holds: 
-* ```resolution``` - This controls the amount of clustering (distance in pixel between cluster locations), with a lower value meaning less clustering
+* ```distance``` - This maximum distance in pixel between features to be aggregated as cluster. An increase in distance will mean that more points are aggregated.
 * ```label``` - This is the field used for labelling when clicking on a cluster.
 
 
 ### Cluster
-Cluster layers are typically used for LARGE point datasets ONLY, as clustering means that they will cluster together to reduce the number of points shown on MAPP.
+The Cluster format endpoint applies the cluster aggregation in the database to reduce the payload between server and browser. Every viewport change will require to re-load the data. The cluster format should only be chosen if the payload would otherwise exceed the capabilities of the WKT format. Cluster layer can be limited to certain zoom level if the query would otherwise exceed the capabilities of the database process. The dataset for cluster must be point type geometries from EPSG/SRID 3857, X and Y coordinates.
+
 ``` json 
-  "name": "Layer Name",
-    "format": "cluster",
-    "table":"table_name",
-    "qID": "id",
-    "geom": "geom_4326",
-    "srid": "4326",
-    "cluster_resolution":0.1,
-    "cluster_cat":"field",
-    "cluster_label": "field"
+"name": "Layer Name",
+"format": "cluster",
+"table":"table_name",
+"geom": "geom_p_3857",
+"cluster": {
+  "resolution": 0.1,
+  "label": "field"
+}
 ```
 Here we can provide: 
 * ```name```(optional) - The name displayed on MAPP, default will be the layer_key
 * ```format``` - Which must be cluster
 * ```table``` - The table on the db holding the information for the layer
-* ```qID``` - The unique identifier for each location in the table
-* ```geom``` - The geometry to display on MAPP
-* ```srid``` - The coordinate system of the layer
-* ```cluster_resolution``` - This controls the amount of clustering, with a higher value meaning more clusters, and a lower value meaning more points shown
-* ```cluster_cat``` - This is a field provided to control clustering into this category
-* ```cluster_label``` - This is the field used for labelling when clicking on a cluster
+* ```qID``` - The unique identifier for each location in the table. Required in order to get locations from the dataset.
+* ```geom``` - The geometry to display on MAPP. Must be point type geometries.
+* ```cluster.resolution``` - The resolution of the grid at zoom level to control the cluster aggregation. The default being 0.1. A higher value will increase the amount of clustering with fewer individual locations in the dataset response from the XYZ service.
+* ```cluster.label``` - This is the field used for labelling when clicking on a cluster
 
 ### GeoJSON
 GeoJSON layers are able to handle both polygon and point geometries. <br>They are appropriate for use when you want to prevent clustering on a point layer with a larger dataset. 
