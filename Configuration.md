@@ -1909,6 +1909,7 @@ This section will outline how we go about creating custom views (reports) using 
 
       // Add the selected catchment to the map
       await locationMap.addLayer([selectedCatchment]);
+```
 
 Steps to produce this: 
 * You will need to get the relevant value from the `infoj` of the `location`. This could be a field that holds the name of the geometry or just selecting a single geometry for use. 
@@ -1917,9 +1918,8 @@ Steps to produce this:
 * Then, Get the value of that particular geometry from the `infoj`, either using a lookup where you have multiple options, or simply by selecting using the `field` from the `infoj`.
 * Then, parse the geometry to JSON to enable it to be drawn as a geometry on the map. 
 * Then, we add the geometry to the `features` of the layer, giving it an arbitrary id of 1, and providing the value to style on in the `properties`. 
-* Finally, we add the layer to the map in question. 
-* 
-```
+* Finally, we add the layer to the map (locationMap in this example) in question. 
+
 ### Adding Legends
 * It is possible to add Legends to the maps in a Report. 
 * First, create a legend objectselecting the layer from the `locationMap` (in this case "sites") and selecting the style theme. 
