@@ -1830,7 +1830,96 @@ This section will outline how we go about creating custom views (reports) using 
  // Fly to extent of the draw location geometries.
     location.flyTo();
 ```
+### Adding Geometries as Layers
+* It is possible to add `infoj` geometry elements to the maps in a Report. 
+* This is very useful as it allows the geometries to be shown in a legend, and also allows layer toggles to include geometries from that sites `infoj`.
 
+``` js 
+   // Grab the selected catchment from the location.
+      const selectedCatchmentChoice = location.infoj.find(
+        (entry) => entry.field === "comparison_isochrone"
+      );
+
+      // Lookup the selected catchment against the infoj field name
+      selectedCatchmentLookup = {
+        "Geom_1": {
+          geom: "geom_1",
+          type: "Geom_1",
+        },
+        "Geom_2": {
+          geom: "geom_2",
+          type: "Geom_1",
+        },
+      };
+
+      // Create a layer to hold the Selected Catchment
+      const geoJSON = new ol.format.GeoJSON();
+
+      const selectedCatchment = {
+        key: "selectedCatchment",
+        name: "Report Isochrone",
+        display: true,
+        format: "geojson",
+        srid: "4326",
+        zIndex: 99,
+        style: {
+          theme: {
+            type: "categorized",
+            field: "type",
+            cat: {
+              "Geom 1": {
+                style: {
+                  strokeColor: "#000000",
+                  strokeWidth: 1,
+                  fillColor: "#F49D37",
+                  fillOpacity: 0.2,
+                },
+              },
+              "Geom 2": {
+                style: {
+                  strokeColor: "#000000",
+                  strokeWidth: 1,
+                  fillColor: "#F49D37",
+                  fillOpacity: 0.2,
+                },
+              },
+            },
+          },
+        },
+      };
+
+      // filter the infoj to get the selected catchment
+      let catchmentGeom = location.infoj.find(
+        (entry) =>
+          entry.field === 
+          selectedCatchmentLookup[selectedCatchmentChoice.value].geom
+      ).value;
+
+      catchmentGeom = JSON.parse(catchmentGeom)
+
+      // Add feature to layer source.
+      selectedCatchment.features = [{
+        type: 'Feature',
+        geometry: catchmentGeom,
+        id: 1,
+        properties: {
+          type: selectedCatchmentLookup[selectedCatchmentChoice.value].type,
+        }
+      }]
+
+      // Add the selected catchment to the map
+      await locationMap.addLayer([selectedCatchment]);
+
+Steps to produce this: 
+* You will need to get the relevant value from the `infoj` of the `location`. This could be a field that holds the name of the geometry or just selecting a single geometry for use. 
+* Then, create a new `geoJSON` layer.
+* Then, create the layer config, giving the layer a `key`, `name`, `srid`, `format`, and `style` either using a default style if you don't have multiple options, or a `categoric` theme if you do.
+* Then, Get the value of that particular geometry from the `infoj`, either using a lookup where you have multiple options, or simply by selecting using the `field` from the `infoj`.
+* Then, parse the geometry to JSON to enable it to be drawn as a geometry on the map. 
+* Then, we add the geometry to the `features` of the layer, giving it an arbitrary id of 1, and providing the value to style on in the `properties`. 
+* Finally, we add the layer to the map in question. 
+* 
+```
 ### Adding Legends
 * It is possible to add Legends to the maps in a Report. 
 * First, create a legend objectselecting the layer from the `locationMap` (in this case "sites") and selecting the style theme. 
