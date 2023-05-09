@@ -1853,8 +1853,6 @@ This section will outline how we go about creating custom views (reports) using 
       };
 
       // Create a layer to hold the Selected Catchment
-      const geoJSON = new ol.format.GeoJSON();
-
       const selectedCatchment = {
         key: "selectedCatchment",
         name: "Report Isochrone",
