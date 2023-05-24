@@ -2080,6 +2080,61 @@ The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/
 ### V4.4.0 
 11/05/2023
 
+#### Fieldfx in Themes Removed
+* `fieldfx` is no longer supported in `style`. 
+* Instead, we must now use a `template` in the `templates` section of the `workspace.json` and use a lookup for it. 
+* In this example below, `theme_thematic` is found in the `templates` section of the `workspace.json` file as:<br> 
+` "theme_thematic": {"case when field is null then 0 else field*100 end"}`
+
+This is configured as follows: 
+``` json 
+"style": {
+    "themes": {
+        "theme_key": {
+            "title": "Theme",
+            "type": "graduated",
+            "field": "theme_thematic",
+            "cat_arr": [
+                {
+                    "value": -200,
+                    "label": "Decrease",
+                    "style": {
+                        "fillColor": "#e7d4e8"
+                    }
+                },
+                {
+                    "value": 0,
+                    "label": "Increase of 0 to 10%",
+                    "style": {
+                        "fillColor": "#d9f0d3"
+                    }
+                },
+                {
+                    "value": 10,
+                    "label": "Increase of 10 to 25%",
+                    "style": {
+                        "fillColor": "#a6dba0"
+                    }
+                },
+                {
+                    "value": 25,
+                    "label": "Increase of 25 to 100%",
+                    "style": {
+                        "fillColor": "#5aae61"
+                    }
+                },
+                {
+                    "value": 100,
+                    "label": "Increase of over 100%",
+                    "style": {
+                        "fillColor": "#1b7837"
+                    }
+                }
+            ]
+        }
+    }
+}
+```
 #### Merge Locale Templates
 * We used to put the locale set up for every locale within the `workspace.json` file in the `locales` section. 
 * It is now possible to separate the locales into separate files and provide those templates in the `templates` section of the `workspace.json` file. 
