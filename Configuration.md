@@ -900,19 +900,52 @@ Within the ```layer.json``` file adding an `draw` object at the top of the file 
 <br>This means that you can allow users to add new geometries. 
 ```json 
 "draw": {
-    "polygon": true,
-    "circle": true,
-    "circle_from_center": {
-      "units": "km",
-      "radius": 1
+    "polygon": {},
+    "circle": {
+        "radiusMax": 10000,
     },
-    "delete": true
-  }
+    "circle_2pt": {
+        "tooltip": {
+            "metric": "distance"
+        }
+    },
+    "rectangle": {},
+    "line": true,
+    "point": true
+}
 ```
 
-* ```polygon: true``` - This allows the user to draw a new polygon onto the layer and save it to the database. 
-* ``` circle: true``` - This allows the user to draw a new circle onto the layer and save it to the database. 
-* ```circle_from_center``` - This allows the user to draw a circle, setting the units and radius slider for input, and save it to the database. 
+* `polygon' - This allows the user to draw a new polygon onto the layer and save it to the database.
+* 'circle` - This allows the user to draw a new circle onto the layer and save it to the database. <br>You can provide a maximum radius allowed here.
+* `circle_2pt` - This allows the user to draw a circle by clicking two points, with a tooltip of the size of the circle, and save it to the database. 
+* `rectangle` - This allows the user to draw a rectangle and save it to the database. 
+* 'line' - This allows the user to draw a line and save it to the database.
+* 'point' - This allows the user to draw a point and save it to the database. 
+
+##### Optional Draw Method Parameters
+* `label`- You can provide a label to all of the `draw` methods to specify the label that will be used for the button instead of the default. 
+``` json 
+"draw": {
+    "polygon": {
+        "label":"Add New Polygon"
+    }
+}
+```
+* `defaults`- You can provide the `defaults` object to all of the `draw` methods to specify a field or fields on the database that should be updated when a new location is added of that type. <br>A use case for this would be a Catchment Statistics layer that allowed the user to draw circles, polygons or rectangles - and you wish to theme on the type of geometry added. 
+``` json
+"draw": {
+    "polygon": {
+        "defaults": {
+            "field": "polygon"
+        }
+    },
+    "circle": {
+        "defaults": {
+            "field": "circle"
+        }
+    }
+}
+```
 
 #### Deleting Locations
 * To delete locations, we must provide `deleteLocations: true` to the layer. 
@@ -921,7 +954,7 @@ Within the ```layer.json``` file adding an `draw` object at the top of the file 
 
 ### Location Info Editing 
 It is also possible to edit field values within a location, and save these to the database. 
-<br>To do this, within the ```infoj``` object for that particular field, we add ```edit:true```. 
+<br>To do this, within the `infoj` object for that particular field, we add `edit: true`. 
 <br>This will allow the user to edit, and when they finished if the press the cloud icon then changes will be stored into the database.
 
 ``` json 
@@ -934,7 +967,8 @@ It is also possible to edit field values within a location, and save these to th
     }
   ]
 ```
-If you wish to edit geometry, then we must specify this in the ```edit``` object. 
+#### Modifying Geometry
+* If you wish to edit geometry, then we must specify this in the `edit` object. 
 ``` json 
   "infoj": [
      {
@@ -948,12 +982,23 @@ If you wish to edit geometry, then we must specify this in the ```edit``` object
     }
   ]
 ```
-
+##### ModifyBtnOnly
+* When you edit a geometry, you open up a panel to click modify geometry and then an extra button. 
+* To avoid this, you can specify `ModifyBtnOnly` as true, which will give the user a single click to modify geometries.
+* The added benefit of this is that you can control the label defined on the button, giving the user a tailored label rather than the default 'Modify Geometry'.
+``` json
+"edit": {
+    "geometry": true,
+    "modifyBtnOnly": {
+        "label": "Move Site"
+    }
+}
+```
 ### Dependents
 Dependents allow us to set certain fields to be updated when another is edited. 
-<br>For instance, if the user can edit ```type: geometry``` we may wish to set the ```type: pin``` as a dependent, so that the pin is always shown in the correct location. 
-<br> We also set ```dependents``` on a field that is not editable by the user, but will be edited via a trigger on the database side.
-<br>Here you can provide an array of ```field``` values that you wish to reload upon changes to the field in question.
+<br>For instance, if the user can edit `type: geometry` we may wish to set the `type: pin` as a dependent, so that the pin is always shown in the correct location. 
+<br> We also set `dependents` on a field that is not editable by the user, but will be edited via a trigger on the database side.
+<br>Here you can provide an array of `field` values that you wish to reload upon changes to the field in question.
 ``` json 
    {
       "type": "geometry",
@@ -970,10 +1015,10 @@ Dependents allow us to set certain fields to be updated when another is edited.
 ## Layer Dataview
 A Layer Dataview (chart or table) is linked to a particular layer. Here the query used to create the dataview would likely select all rows from the table associated with the layer.
 
-These Layer Dataviews are created within the ```dataviews``` object in the ```layer.json``` file.
+These Layer Dataviews are created within the `dataviews` object in the `layer.json` file.
 
 ### Table Dataview
-A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
+A Table Dataview returns a table to the `tabview`. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
 
 ```json 
  "dataviews": {
@@ -1019,12 +1064,12 @@ A Table Dataview returns a table to the ```tabview```. This uses the [Tabulator 
 }
 ```
 Here we can provide: 
-* ```Dataview Name``` - This generates a checkbox with the name provided in the Dataviews pane of the layer.
-* ```target: tabview``` - This generates the dataview in the bar on the bottom of the MAPP window.
+* `Dataview Name` - This generates a checkbox with the name provided in the Dataviews pane of the layer.
+* `target: tabview` - This generates the dataview in the bar on the bottom of the MAPP window.
 * ```display: true```(optional) - This generates the dataview and but hides it from display. By default this is ```false```.
 * ```placeholder```(optional) - This will display the text string to the user when no data is returned.
 * ```selectable: true```(optional) - This will allow the rows to be highlighted on hover <br> This must be provided inside the ```tables``` object, and the query used must return an id column.
-* AS OF V4.1.0 - ```selectable: true``` must also be paired with the ```events``` object. 
+* ```selectable: true``` must also be paired with the ```events``` object. 
 * ```events``` - This allows you to provide any Tabulator event and a function to run when that event occurs.
  <br> Typically we would want to provide ```rowClick: select``` which would perform a function on a single click.
  <br> If we wish to return a location from a different layer (cross-layer selection), then within the event we need to provide the key of that layer (uk_health in the example above), otherwise it will just return the location within the current layer. 
@@ -1043,6 +1088,7 @@ headerFilters are provided to allow the user to filter the information in the Ta
 * `set`
 * `numeric` 
 * `like` 
+* `date`
 
 ##### Set 
 This returns a dropdown with multiple options of which any number can be selected. 
@@ -1086,6 +1132,25 @@ This returns a free text box for filtering.
                     "headerFilter": "like"
               
    }   
+```
+
+##### Date
+The field to use this on must be of type `bigint`.
+This returns two input boxes Min and Max for date filtering.
+``` json 
+{
+    "title": "Field",
+    "field": "date_field",
+    "headerFilter": "date",
+    "formatter": "date",
+    "formatterParams": {
+        "options": {
+            "year": "numeric",
+            "month": "numeric",
+            "day": "numeric"
+        }
+    }
+}
 ```
 
 ### Chart Dataview
@@ -1151,16 +1216,17 @@ For points we recommend using a ```scale```
 ```
 
 ### Cluster
-This is relevant only for ```cluster``` layers. You can provide a cluster style that is used when clustering points on the map.<br>If the default styling is an SVG and the cluster as a non-SVG, make sure to add ```svg: null``` to the ```cluster``` object to allow this.
+This is relevant only for ```cluster``` layers. You can provide a cluster style that is used when clustering points on the map.<br>If the default styling is an SVG and the cluster as a non-SVG, make sure to add ```svg: null``` to the ```cluster``` object to allow this.<br>You can provide `clusterScale: null` if you wish for the cluster to be a single size, and not resize based on how many points are within it. 
 ``` json
-  "cluster":
-        {
+"cluster": {
             "fillColor": "#0090C1",
             "clusterScale": 0.8
-        }
+}
 ```
-### Fieldfx 
-Within the style object we can also provide a ```fieldfx``` which will allow us to select a different field, round a field or perhaps ensure that null values are set to 0 as ```fieldfx:"coalesce(field_name,0)"```
+### Template Lookup for Fieldfx Equivalent 
+Within the style object we can also use a `template` lookup from the `workspace.json` to do the equivalent of a `fieldfx`.
+This is configured using `field: template_name`. Where `template_name` exists as in the `workspace.json`.
+This allows us to select a different field, round a field or perhaps ensure that null values are set to 0 as `fieldfx:"coalesce(field_name,0)"`
 
 ### Style Types
 There is a range of types we can provide to ```cluster``` layers, that will alter the shape displayed on the map.
