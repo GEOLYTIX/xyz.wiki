@@ -892,12 +892,14 @@ Editing is possible on locations, so the user could for instance alter a field n
 * If you set ```edit:true``` on fields in a ```layer.json``` file, then by default editing will be toggled on with no way to toggle it off.
 * Adding ```toggleLocationViewEdits: true``` will add a spanner to the location entry that can be toggled for editing. This can be placed either in the ```workspace.json``` file or directly within the ```layer.json``` file. 
 <br> This is particularly useful if any of your fields use formatting or ```fieldfx```.
+<br> This should be used as the default as it is much neater for the user.
 
 ### Location Editing 
-Within the ```layer.json``` file adding an ```edit``` object at the top of the file will allow you to apply editing on the location. 
-<br>This means that you can allow users to delete geometries from the table itself and add new geometries. 
+#### Adding New Locations
+Within the ```layer.json``` file adding an `draw` object at the top of the file will allow you to apply editing on the location. 
+<br>This means that you can allow users to add new geometries. 
 ```json 
-"edit": {
+"draw": {
     "polygon": true,
     "circle": true,
     "circle_from_center": {
@@ -911,6 +913,11 @@ Within the ```layer.json``` file adding an ```edit``` object at the top of the f
 * ```polygon: true``` - This allows the user to draw a new polygon onto the layer and save it to the database. 
 * ``` circle: true``` - This allows the user to draw a new circle onto the layer and save it to the database. 
 * ```circle_from_center``` - This allows the user to draw a circle, setting the units and radius slider for input, and save it to the database. 
+
+#### Deleting Locations
+* To delete locations, we must provide `deleteLocations: true` to the layer. 
+* This will add a bin icon to the location toolbar when added selected. 
+* Allowing you to remove the geometry. 
 
 ### Location Info Editing 
 It is also possible to edit field values within a location, and save these to the database. 
@@ -2003,6 +2010,159 @@ document.getElementById("dropdown-element").innerHTML = layer_dropdown;
 ## Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
+
+### V4.4.0 
+11/05/2023
+
+#### Merge Locale Templates
+* We used to put the locale set up for every locale within the `workspace.json` file in the `locales` section. 
+* It is now possible to separate the locales into separate files and provide those templates in the `templates` section of the `workspace.json` file. 
+* This helps to limit the size of the `workspace.json` file. 
+* This is configured as follows: 
+``` json
+{
+    "templates": {
+        "uk": {
+            "src": "file_path/uk.json"
+        }
+    },
+    "locales": {
+        "uk": {}
+    }
+}
+```
+
+#### Default Locale
+* It is now possible to provide a default locale via the `locale` object in the `workspace.json`. 
+* This default locale will then be merged into every locale you provide in the `locales` section.
+* This is highly useful for multi-country instances that follow a standard structure. 
+
+#### Default Plugins
+* It is now possible to provide a default array of plugins via the `plugin` object in the `workspace.json`.
+* This default plugins array will then be merged into every locale you provide in the `plugins` section.
+* This is highly useful for removing code duplication where you provide the same `plugins` array to every locale.
+
+#### Added flexbox CSS to Legends
+* By default, the legend will be drawn as inline with the icon and text next to each other. 
+* However, it is now possible to use flexbox CSS to change the way this is displayed.
+* Typically we suggest using this set up when you have a longer legend, as it fills the space better.
+This is configured as follows within the `style.theme` you wish to alter the legend for: 
+``` json 
+"style": {
+    "themes": {
+        "theme_key": {
+            "name": "theme_name",
+            "type": "categorized",
+            "field": "field_namer",
+            "legend": {
+                "layout": "flex",
+                "alignContents": "centered"
+            },
+            "cat": {
+                "Cat_one": {
+                    "style": {
+                        "fillColor": "#000000"
+                    }
+                },
+                "Cat_two": {
+                    "style": {
+                        "fillColor": "#000000"
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+#### Layer Z Filter
+* A `z_field` key has been added to the layer options. This allows you to provide a field on the database for controlling which geometries are shown.
+* The `z_field` on the database must be an `integer` field, and the value shown on the database is the value at which that data will begin being shown. 
+This is configured as follows: 
+``` js 
+"z_field": "zoomlevel"
+```
+
+#### Tabulator Date Formatter and Filter
+* A formatter of `date` has been added to the Tabulator tables options. 
+* This requires a `bigint` format field to be used. 
+* A headerFilter of `date` has been added too, to subset the data shown in the table. 
+This is configured as follows: 
+``` json
+{
+    "field": "date_bigint",
+    "title": "Date (Bigint)",
+    "headerFilter": "date",
+    "formatter": "date",
+    "formatterParams": {
+        "options": {
+            "year": "numeric",
+            "month": "numeric",
+            "day": "numeric"
+        }
+    }
+}
+```
+
+#### Layer.edit to Layer.draw
+* `layer.edit` has been replaced with `layer.delete`. 
+* You will see a console warning for this to update if incorrectly configured. 
+
+#### Layer.edit.delete to Layer.deleteLocation
+* `layer.edit.delete` has been replaced with `layer.deleteLocation`. 
+* You will see a console warning for this to update if incorrectly configured. 
+
+#### Labelling Modify Geometry Button and Draw Options
+* It is now possible to provide labels via the configuration to the ModifyBtnOnly object on an `infoj` `geometry` entry. 
+This is configured as follows: 
+``` json
+  {
+            "type": "geometry",
+            "display": true,
+            "field": "geom_p_4326",
+            "fieldfx": "ST_asGeoJSON(geom_p_4326)",
+            "dependents": [
+                "pin"
+            ],
+            "edit": {
+                "geometry": true,
+                "modifyBtnOnly": {
+                    "label": "Move Site"
+                }
+            }
+   }
+```
+
+* You can also provide labels to the `layer.draw` types too. This is configured as follows using the `label` within the method.
+``` json  
+   "draw": {
+            "polygon": {
+              "label": "Add Polygon Now"
+           }
+   }
+```
+
+#### WKT Layer Format
+* `format: wkt` should now be the default layer format for point data as this is much faster than cluster. 
+* `format: cluster` should only be used if the layer crashes when using `format: wkt`. <br>
+The configuration for this is as follows: 
+``` json 
+{
+  "format": "wkt",
+  "table": "schema.table_name",
+  "geom": "geom_p_4326",
+  "srid": "4326",
+  "qID": "id",
+  "cluster": {
+    "label": "field",
+    "distance": 10
+  }
+}
+```
+
+#### Cluster Layer Changes
+* `cluster_dbscan` and `cluster_kmeans` have been removed in favour of `cluster.resolution`. 
+* Cluster layers must now be in the 3857 projection, 4326 projection is no longer supported.
 
 ### V4.3.0
 22/03/2023 
