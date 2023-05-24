@@ -1137,6 +1137,7 @@ This returns a free text box for filtering.
 ##### Date
 The field to use this on must be of type `bigint`.
 This returns two input boxes Min and Max for date filtering.
+A full list of formatterParams for dates can be found [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat).
 ``` json 
 {
     "title": "Field",
@@ -2208,6 +2209,7 @@ This is configured as follows:
 * A formatter of `date` has been added to the Tabulator tables options. 
 * This requires a `bigint` format field to be used. 
 * A headerFilter of `date` has been added too, to subset the data shown in the table. 
+* A full list of formatterParams for dates can be found [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat).
 This is configured as follows: 
 ``` json
 {
