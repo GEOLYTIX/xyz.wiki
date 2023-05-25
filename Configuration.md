@@ -2037,6 +2037,26 @@ Steps to produce this:
           mapp.ui.Dataview(entry).then((chart) => chart.update())
         );
 ```
+*Should you choose to change the colors of a chart to suit a report you must set a delay to allow the chart to render before the colors are changed. This can be as small of a delay as 1 millisecond. i.e.
+
+``` js 
+        // Find Chart from infoj
+        const chartName = location.infoj.find((i) => i.target === "chart-target");
+
+        // Load chart
+        await mapp.ui.Dataview(chartName);
+
+        // Load Data
+        await chartName.update();
+
+        // Change colour after a slight delay
+        setTimeout(() => {
+            chartName.ChartJS.config._config.data.datasets[0].borderColor = "#F2FC"; // Replace with chosen hex code
+            chartName.ChartJS.config._config.data.datasets[0].backgroundColor = "#F2FC"; // Replace with chosen hex code
+            chartName.ChartJS.update();
+        }, 1); // Adjust the delay time as needed (in milliseconds)
+```
+
 ### Toggleable Layers
 This code section allows you to select multiple layers to toggle their display on the map within the report. 
 
