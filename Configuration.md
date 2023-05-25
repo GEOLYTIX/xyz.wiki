@@ -2037,7 +2037,7 @@ Steps to produce this:
           mapp.ui.Dataview(entry).then((chart) => chart.update())
         );
 ```
-*Should you choose to change the colors of a chart to suit a report you must set a delay to allow the chart to render before the colors are changed. This can be as small of a delay as 1 millisecond. i.e.
+* Should you choose to change the colors of a chart to suit a report you must set a delay to allow the chart to render before the colors are changed. This can be as small of a delay as 1 millisecond. i.e.
 
 ``` js 
         // Find Chart from infoj
