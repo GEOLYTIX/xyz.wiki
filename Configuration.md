@@ -2005,7 +2005,29 @@ Steps to produce this:
       // Add legend to retail map.
       document.getElementById("location-map").append(mapp.utils.html.node`
         <div class="map legend box-shadow">${locationMap_legend }`);
+```
 
+#### Adding multiple layers to the same legend
+* Its possible to add multiple layers to the same legend
+* First, create a legend array of the layers. 
+* Then, append this object to the `location-map` div element, with a class of "map legend box-shadow". 
+``` js
+
+    // Add the layers needed for the legend and push them on the legend array
+    const poiLayers = new Set(["layer1", "layer2"])
+    
+    map_legend = [];
+      poiLayers.forEach(
+        entry => {
+          map_legend .push(mapp.ui.layers.legends[
+            map.layers[entry].style.theme.type
+          ](map.layers[entry]));
+        }
+      );
+
+    // Add legend.
+    document.getElementById("location-map").append(mapp.utils.html.node`
+    <div class="map legend poi box-shadow">${map_legend}`);
 ```
 
 ### Dataviews From Layer
@@ -2090,7 +2112,6 @@ document.getElementById("dropdown-element").innerHTML = layer_dropdown;
 ```
 * Update `locationMap` to the name of the `Mapview` you have created, and this will be defined.
 * You will then need to output this dropdown element into a named `div` element.
-
 
 ## Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
