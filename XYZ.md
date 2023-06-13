@@ -277,10 +277,6 @@ The workspace will be cached by the Workspace API module. A timestamp is assigne
 
 ## [httpsAgent](https://github.com/GEOLYTIX/xyz/blob/main/mod/workspace/httpsAgent.js)
 
-# [gazetteer](https://github.com/GEOLYTIX/xyz/blob/main/mod/gazetteer.js)
-
-# [proxy](https://github.com/GEOLYTIX/xyz/blob/main/mod/proxy.js)
-
 # [query](https://github.com/GEOLYTIX/xyz/blob/main/mod/query.js)
 
 # [view](https://github.com/GEOLYTIX/xyz/blob/main/mod/view.js)
