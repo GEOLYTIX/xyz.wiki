@@ -243,7 +243,9 @@ The Cluster format endpoint applies the cluster aggregation in the database to r
 "geom": "geom_p_3857",
 "cluster": {
   "resolution": 0.1,
-  "label": "field"
+  "label": "field", 
+  "hexgrid": true,
+  "fade": true
 }
 ```
 Here we can provide: 
@@ -253,7 +255,9 @@ Here we can provide:
 * ```qID``` - The unique identifier for each location in the table. Required in order to get locations from the dataset.
 * ```geom``` - The geometry to display on MAPP. Must be point type geometries.
 * ```cluster.resolution``` - The resolution of the grid at zoom level to control the cluster aggregation. The default being 0.1. A higher value will increase the amount of clustering with fewer individual locations in the dataset response from the XYZ service.
-* ```cluster.label``` - This is the field used for labelling when clicking on a cluster
+* ```cluster.label``` - This is the field used for labelling when clicking on a cluster.
+* `hexgrid` - This will cluster based upon a hexgrid, which can help with clusters being closed to geometry boundaris. But this may cause slowdown. 
+* `fade` - This will fade in and out the clusters when you zoom in, which helps for the user experience. 
 
 ### GeoJSON
 GeoJSON layers are able to handle both polygon and point geometries. <br>They are appropriate for use when you want to prevent clustering on a point layer with a larger dataset. 
@@ -2003,6 +2007,13 @@ document.getElementById("dropdown-element").innerHTML = layer_dropdown;
 ## Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
+
+### V4.5.0 
+TBC 
+#### Cluster Layer Fade 
+* Cluster layers now support a fade value, which can be `true` or can be set to a numeric value in milliseconds.
+* By default the fade is just set to the time it takes for the data to reload. 
+* `fade` - This will fade in and out the clusters when you zoom in, which helps for the user experience. 
 
 ### V4.4.0 
 11/05/2023
