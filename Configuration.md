@@ -291,7 +291,8 @@ Here we can provide:
 At the beginning of the ```layer.json``` file we provide a few values: 
 * ```name``` this is the name that will be displayed in the left-hand panel (this can also be provided in the layers array)
 * ```meta```(optional) this will add a description to the layer
-* ```format``` this can be either ```mvt```, ```cluster``` or ```geojson```.
+* `hover`(optional) this will allow you to provide the `field` or a custom JavaScript query for the `hover` interaction
+* ```format``` this can be either ```mvt```, ```cluster``` or ```geojson```. 
 * ```qID``` this is the unique identifier for the geometry, that will allow return of information in the left-hand panel just for that geometry
 * ```geom``` this is the geometry to display on the map. This can be set to ```geoms``` if you wish the geometry to change with the zoom level 
 * ```srid``` this is the projected coordination system of the layer. This is most probably ```4326``` or ```3857```
@@ -307,6 +308,9 @@ At the beginning of the ```layer.json``` file we provide a few values:
     "srid": "3857",
     "table": "schema.table_name",
     //"mvt_cache": "schema.table_name__mvts",
+    "hover": {
+        "field": "field_name"
+    },
     /* "geoms":
     {
         "10": null,
