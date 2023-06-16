@@ -1643,7 +1643,7 @@ This section will outline how we go about creating custom views (reports) using 
 ```
 ### Commonly Used CSS / HTML
 
-### Creating a header with SVG's and a Title / Date
+#### Creating a header with SVG's on either side of a Title with a date beneath.
 
 #### CSS Code
 
@@ -1685,6 +1685,22 @@ h1 {
 }
 
 ```
+
+#### HTML CODE
+
+```
+
+<header>
+    <img class="svg1" viewBox="0 0 40 40" src="brand1.svg"></img>
+    <div class="title-container">
+        <h1>TITLE</h1>
+        <span class="date" style="align-self: center;"></span>
+    </div>
+    <img class="svg2" viewBox="0 0 40 40" src="brand2.svg"></img>
+</header>
+
+```
+
 
 
 ### Initial JavaScript Set Up
