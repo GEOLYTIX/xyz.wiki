@@ -1643,6 +1643,19 @@ This section will outline how we go about creating custom views (reports) using 
 ```
 ### Commonly Used CSS / HTML
 
+#### Map Class
+
+#### CSS Code
+
+```css
+        .map {
+            height: 100%; /* Needs a height to display */
+            width: 100%; /* Needs a width to display */
+            position: relative;
+        }
+
+```
+
 #### Creating a header with SVG's on either side of a Title with a date beneath.
 
 #### CSS Code
@@ -1686,9 +1699,9 @@ h1 {
 
 ```
 
-#### HTML CODE
+#### HTML Code
 
-```
+```html
 
 <header>
     <img class="svg1" viewBox="0 0 40 40" src="brand1.svg"></img>
@@ -1698,6 +1711,49 @@ h1 {
     </div>
     <img class="svg2" viewBox="0 0 40 40" src="brand2.svg"></img>
 </header>
+
+```
+
+#### Creating a subheader with a background and box shadow
+
+#### CSS Code
+
+```css
+        .subheader {
+            padding: 10px;
+            text-align: left;
+            background: #000; /* Replace with hex code of choice */
+            color: white;
+            font-size: 15px;
+            margin-bottom: 5px;
+            box-shadow: 1px 1px 5px #999; /* Adds a slight shadow to the box */
+        }
+
+```
+
+#### Overwriting Tabulator Colours
+
+#### CSS Code
+
+```css
+
+/* Overrides the background color of the column groups in the Tabulator component */
+.tabulator [role="columngroup"] {
+    background-color: #000 !important; /* Replace with hex code of choice */
+}
+
+/* Overrides the background color of the column headers in the Tabulator component */
+.tabulator [role="columnheader"] {
+    background-color: #000 !important; /* Replace with hex code of choice */
+}
+
+/* Overrides the color of the column titles in the Tabulator component */
+.tabulator-header .tabulator-col .tabulator-col-title {
+    color: #fff; /* Replace with hex code of choice */
+}
+
+/* end tabulator overrides */
+
 
 ```
 
@@ -1790,6 +1846,23 @@ h1 {
 
       // Assign mapview and layer to location.
       location.layer = locationMap.layers["sites"];
+
+```
+
+#### Altering the zoom at which layers display for the report (Tables)
+
+``` js 
+
+        // Get the layer
+        const exampleLayer = layers.find(
+            (layer) => layer.key === "example_layer"
+        );
+
+        // Set the new layer zoom by providing a table for the query response
+        exampleLayer.tables = {
+            6: null,
+            7: "schema_name.example_table"
+        };
 
 ```
 
