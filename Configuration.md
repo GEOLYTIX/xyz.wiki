@@ -1682,7 +1682,9 @@ h1 {
 
 .svg2 {
     margin-left: 10px; /* Adds 10 pixels of margin on the left side of svg2 */
-} ```
+}
+
+```
 
 
 ### Initial JavaScript Set Up
