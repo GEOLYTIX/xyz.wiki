@@ -1641,6 +1641,50 @@ This section will outline how we go about creating custom views (reports) using 
       }
     },
 ```
+### Commonly Used CSS / HTML
+
+### Creating a header with SVG's and a Title / Date
+
+#### CSS Code
+
+```css
+.header {
+    height: 40px; /* Sets the height of the header element to 40 pixels */
+    display: flex; /* Displays the elements within the header as a flex container */
+    align-items: center; /* Vertically aligns the elements within the header */
+    justify-content: space-between; /* Distributes the elements evenly along the horizontal axis */
+    padding: 0 10px; /* Adds 0 pixels of padding on the top and bottom, and 10 pixels of padding on the left and right */
+}
+
+.title-container {
+    display: flex; /* Displays the elements within the title-container as a flex container */
+    justify-content: center; /* Horizontally centers the elements within the title-container */
+    align-items: flex-start; /* Aligns the elements to the top within the title-container */
+    flex-direction: column; /* Arranges the elements vertically within the title-container */
+    margin-bottom: 5px; /* Adds 5 pixels of margin at the bottom of the title-container */
+}
+
+h1 {
+    font-size: 2em; /* Sets the font size of h1 to 2em (equivalent to 32 pixels) */
+    font-weight: 600; /* Sets the font weight of h1 to 600 (bold) */
+    align-self: center; /* Horizontally centers the h1 element within its container */
+}
+
+.svg1,
+.svg2 {
+    max-height: 40px; /* Sets the maximum height of svg1 and svg2 to 40 pixels */
+    width: auto; /* Allows the width of the svg elements to adjust automatically */
+}
+
+.svg1 {
+    margin-right: 10px; /* Adds 10 pixels of margin on the right side of svg1 */
+}
+
+.svg2 {
+    margin-left: 10px; /* Adds 10 pixels of margin on the left side of svg2 */
+} ```
+
+
 ### Initial JavaScript Set Up
 ``` js 
  /////////////////////// INITIAL SET UP  ///////////////////////
