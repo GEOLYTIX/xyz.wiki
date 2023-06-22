@@ -1652,11 +1652,12 @@ This section will outline how we go about creating custom views (reports) using 
 #### CSS Code
 
 ```css
-        .map {
-            height: 100%; /* Needs a height to display */
-            width: 100%; /* Needs a width to display */
-            position: relative;
-        }
+.map {
+      height: 100%; /* Needs a height to display */
+      min-height: 25vh; /* Ensures a minimum height */
+      width: 100%; /* Needs a width to display */
+      position: relative; /* Ensures elements can use it for absolute positioning */
+    }
 
 ```
 
@@ -1673,6 +1674,18 @@ This section will outline how we go about creating custom views (reports) using 
     padding: 0 10px; /* Adds 0 pixels of padding on the top and bottom, and 10 pixels of padding on the left and right */
 }
 
+.page {
+      width: 210mm; /* Sets dimensions for a4 page */
+      height: 297mm; /* Sets dimensions for a4 page */
+      margin: 5mm auto; /* Sets dimensions for a4 page */
+      padding: 5mm; /* Sets dimensions for a4 page */
+      page-break-after: auto; /* Sets dimensions for a4 page */
+      box-shadow: 1px 1px 5px #999; /* Gives a shadow effect for the page */
+      display: flex; /* Displays the elements within the title-container as a flex container */
+      flex-direction: column; /* Arranges the elements vertically within the title-container */
+      gap: 3mm; /* Sets dimensions for a4 page */
+    }
+
 .title-container {
     display: flex; /* Displays the elements within the title-container as a flex container */
     justify-content: center; /* Horizontally centers the elements within the title-container */
@@ -1680,6 +1693,25 @@ This section will outline how we go about creating custom views (reports) using 
     flex-direction: column; /* Arranges the elements vertically within the title-container */
     margin-bottom: 5px; /* Adds 5 pixels of margin at the bottom of the title-container */
 }
+
+    .container {
+      display: flex; /* Displays the elements within the title-container as a flex container */
+      justify-content: center; /* Horizontally centers the elements within the title-container */
+      align-items: flex-start; /* Aligns the elements to the top within the title-container */
+      gap: 10px; /* Applies a gap around the container */
+    }
+
+    .container>* {
+      width: 50%; /* Items inside the container side by side take up half the page */
+    }
+
+    .container1-3 {
+      width: 40%; /* Change the width of the item to 40% */
+    }
+
+    .container2-3 {
+      width: 60%; /* Change the width of the item to 60% */
+    }
 
 h1 {
     font-size: 2em; /* Sets the font size of h1 to 2em (equivalent to 32 pixels) */
@@ -1700,6 +1732,22 @@ h1 {
 .svg2 {
     margin-left: 10px; /* Adds 10 pixels of margin on the left side of svg2 */
 }
+
+@media print { /*Media queries for print to pdf */
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+
+      #backspacer {
+        display: none;
+      }
+    }
 
 ```
 
