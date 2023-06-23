@@ -109,39 +109,6 @@ You can also provide a datasets array to the gazetteer object which will allow y
 "maxZoom": 18
 ```
 
-### Map Controls
-* ```Locator: true``` will add the locator icon to the MAPP control panel.
-* ```hide_layers: true ``` adds the hide layer plugin to the MAPP control panel.
-* ```measure_distance``` allows the user to draw two points on the map window and return distance and time metrics between them from various providers.
-
-### Measure Distance 
-You can provide a range of configuration options for the Measure Distance. 
-* In the ```tooltip```, you can alter the ```metrics```, ```units```, ```decimals```, ```suffix```.
-* In the ```routes``` array, you can alter the ```provider```,```transportMode```, ```units```, ```convertTo```, ```decimals```, ```prefix```, ```suffix```, ```duration``` and ```style```.
-``` json
-  "measure_distance": {
-        "tooltip": {
-          "metric": "length",
-          "units": "meter",
-          "decimals": 0,
-          "suffix": " mt"
-        },
-        "routes": [
-          {
-            "provider": "here",
-            "units": "meter",
-            "convertTo": "km",
-            "decimals": 1,
-            "suffix": " km",
-            "prefix": "Driving ",
-            "duration": "minutes",
-            "style": {
-              "color": "#ff3d00"
-            }
-          }
-        ]
-      }
-```
 ## Templates
 We must provide a templates array within the ```workspace.json``` file which contains the file paths and database connection we require for every layer used within the mapp instance. The ```dbs``` name comes from the ```DBS_connectionname```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
 
@@ -1340,7 +1307,6 @@ Theme types available for use:
 * ```type: categorized``` - For categoric (text) breaks in the data
 * ```type: graduated``` - For graduated (numeric) breaks in the data
 * ```type: distributed``` - For styling neighbouring geometries in different colours
-* ```type: split_variable_theme``` - For styling based on N variables within the data, with each variable providing a different thematic icon.
 
 #### Meta Tag 
 Within each thematic option we can provide a ````meta: "Text to Display"````. <br> This will provide a description to the user of the thematic style, and allows extra information to be given. 
@@ -1478,64 +1444,9 @@ Here we provide:
 * ```cat_arr``` which is an array of ```style``` for each geometry.
 * Within ```cat_arr``` we provide a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth```. 
 
-#### Split Variable Themes
-A split variable theme allows us to use any number of fields concatenated together to create a thematic icon for each. 
-<br> So if we had two fields, brand and stage, we can have icons for all the brands, and icons for all the stages within this theme, displayed together on the map.
-
-IMPORTANT - To use this theme type we have to provide ````"${PLUGINS}/plugins/split_variable_theme.js"```` in the ````plugins```` section of the ````workspace.json```` file.
-
-``` json
-	"themes": {
-      "Development Stage": {
-        "type": "split_variable_theme",
-        "reverse": true,
-        "field": "field_name",
-        "cat_template": "cat_template",
-        "aggregate": "array_agg",
-        "cat": {
-          "Brand One": {
-            "filterField":"brand",
-            "style": {
-              "svg": "https://geolytix.github.io/MapIcons/brands_2023/brands/brand.svg",
-              "backgroundLegendIcon": {
-                "type":"square",
-                "fillColor": "#7d7675"
-              }
-            }
-          },
-          "Brand Two": {
-            "style": {
-              "svg": "https://geolytix.github.io/MapIcons/brands_2023/brands/brand_white.svg",
-              "svgLegend": "https://geolytix.github.io/MapIcons/brands_2023/brands/brand_black.svg",
-          },
-```
-Here we can provide: 
-* ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
-* ````field:'field_name'```` which is the field we wish to theme on (this doesn't actually do anything here as it uses the cat_template instead of a field).
-* ````cat_template: 'cat_template'```` which is a template in the ````workspace.json```` file that concatenates all the fields needed together. <br> 
-Example: ````  "cat_template": {
-      "template": "CONCAT(field_one, '|', field_two)"
-    }````.
-* ````aggregate: array_agg```` which must be provided to aggregate the themes.
-* ````cat```` which is an array of ````style```` for each category in the N fields used in the ````cat_template````.
-* ````reverse:true```` which will swap the style config around - so if you put stage at the bottom and brand at the top of the configuration, but wished for them to be drawn with stage behind the brand logo, then reverse:true reorders them. 
-* ````filterField: field_name```` providing the field_name in which that particular thematic style option comes from. <br>This will then allow the user to filter out that thematic style option by clicking on the label of the style. <br> This will then disable that thematic style option by greying it out and removing it from display on the map.
-
-Within the ````style```` for this thematic we have multiple options:
-* We can provide just an ````svg```` or a ````type:target```` as we normally would. 
-* We can also provide ````svgLegend```` which allows us to assign a different ````svg```` to the legend than is displayed on the map. <br> This is useful if the SVG is all white on the white legend, so we can provide a black icon here instead. 
-* We can also provide ````backgroundLegendIcon```` which allows us to assign a background behind the ````svg```` in the legend. <br> ````backgroundLegendIcon```` allows a few parameters: 
-* ````type: square```` or ````type: circle```` for the shape of the background image. 
-* ````type: square```` allows you to provide ````fillColor```` to the shape. 
-* ````type: circle```` allows you to provide ````fillColor````, ````strokeColor````, ````strokeWidth```` to the shape.
-
-
 ## Plugins
 Plugins are additional functionality we can provide to MAPP to produce different outputs.
-<br>'Core' plugins are those that we deem useful for multiple instances, so provide them in a central location. 
-<br>Custom plugins will be context-specific and should live in client directory.
-<br>All 'core' plugins will live within this repository https://geolytix.github.io/mapp/plugins/ - and a list of plugins, their configuration and functionality will be provided here.
-<br>
+
 ### Plugin Types
 There are 3 main types of plugins: 
 * Mapview Plugins - these plugins work on the initial load of MAPP (for example adding a new button to the button drawer on the main MAPP display).<br>They can be signified by the reference to mapview in the parameters of the plugin.
