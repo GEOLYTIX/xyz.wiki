@@ -1193,7 +1193,7 @@ For points we recommend using a ```scale```
 ```
 
 ### Cluster
-This is relevant only for ```cluster``` layers. You can provide a cluster style that is used when clustering points on the map.<br>If the default styling is an SVG and the cluster as a non-SVG, make sure to add ```svg: null``` to the ```cluster``` object to allow this.<br>You can provide `clusterScale: null` if you wish for the cluster to be a single size, and not resize based on how many points are within it. 
+This is relevant only for layers that can cluster. You can provide a cluster style that is used when clustering points on the map.<br>If the default styling is an SVG and the cluster as a non-SVG, make sure to add ```svg: null``` to the ```cluster``` object to allow this.<br>You can provide `clusterScale: null` if you wish for the cluster to be a single size, and not resize based on how many points are within it. 
 ``` json
 "cluster": {
             "fillColor": "#0090C1",
