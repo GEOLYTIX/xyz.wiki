@@ -1162,7 +1162,7 @@ Here we can provide:
 The style object allows us to provide thematics, geometry styling and labelling to the map geometry.
 
 ### Default 
-A default styling can be provided which will be used if a geometry does not meet the criteria for any thematic.
+A default styling can be provided which will be used if a geometry does not meet the criteria for any thematic, or no thematic is defined.
 ``` json
  "default": {
             "fillColor": "#d9d9d9",
