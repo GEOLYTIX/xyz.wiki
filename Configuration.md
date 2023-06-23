@@ -1464,10 +1464,11 @@ There are 3 main types of plugins:
  mapp.ui.locations.entries.plugin_name= (entry) => {}
 ```
 ### How to Call Plugins
-The ```plugins``` array is used to provide an array of core or custom plugins to the locale.
-<br>This must be provided inside the ```workspace.json``` file within every locale you are creating.
-* Core plugins are provided using ``` “${DIR}/js/plugins/plugin_name.js” ```
-* Custom plugins are provided using ``` “${PLUGINS}/folder/plugins_folder/plugin_name.js” ```
+The ```plugins``` array is used to provide an array of plugins to the locale.
+<br>This must be provided inside the `workspace.json` file either as a default `plugins` array outside of a locale, or a separate `plugins` array within every locale you are creating. <br>You can also provide both a default list, and then merge extra plugins within each locale. 
+``` json 
+"plugins": ["path_to_plugins/plugin_name.js"] 
+```
 
 #### Mapview Plugins
 Mapview plugins are called directly within the locale of that instance. These may require parameters to be provided too, or may just need an empty object. 
