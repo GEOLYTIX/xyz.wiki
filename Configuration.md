@@ -540,8 +540,9 @@ There are a range of customisation options you can provide, however the minimum 
 }
 ```
 #### Images
-```type: images``` This will allow you to display images in the infoj.
-
+`type: images` This will allow you to display images in the infoj.
+You must provide the `cloudinary_folder`, which is the folder on Cloudinary to store the image into.
+You should also have a `CLOUDINARY_URL` key in the `env` settings of the application. 
 ``` json 
 {
   "field": "field_name",
