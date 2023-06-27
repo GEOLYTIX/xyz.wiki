@@ -2109,7 +2109,40 @@ This section will outline the framework changes in each release, and what they m
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
 
 ### V4.5.0 
-TBC 
+
+#### OpenLayers Bump
+* OpenLayers has been updated to v7.4.0 
+* In custom views, please now update this to reflect the most recent version.
+
+#### Entry Roles
+* Adding a `roles` object to any `infoj` entry will allow you to control values in that `infoj` entry. 
+* This works by merging the value you provide for that user role into the `infoj` entry.
+* For example, you could set the `roles` object to use the `Super` role for editing only.
+``` json
+{
+"title": "note_1",
+"field": "note_1",
+"type": "textarea",
+"roles": {
+ "Super": {
+  "edit": true
+  }
+ }
+}
+```
+
+#### Gazetteer Changes
+* The gazetteer now only supports XYZ endpoint calls - using [Client Data Gazetteer](https://github.com/GEOLYTIX/xyz/wiki/Configuration#client-data-gazetteer). 
+* All calls to third-party APIs within the gazetteer have been removed, and must now be provide within a plugin that can use `apiKey`.
+* The gazetteer now supports a `maxZoom` entry, that will limit the zoom of the `flyToLocation` method.
+
+#### Proxy Removal
+* The Proxy module has been removed. <br>To check if this exists in your application, just search for 'proxy' in your files. If this exists you will need to rewrite where it is used (using a plugin).
+* Calls to third-party APIs now require an `apiKey` to work without proxy. 
+* Previously the `"type": "isoline_here"` method worked with proxy, so now in both the `type` and `draw` method for this you must provide the `apiKey`.
+* Previously the `"type": "streetview "` method worked with proxy, so now you must provide the `apiKey`.
+The streetview entry requires a Google key.
+
 #### Cluster Layer Fade 
 * Cluster layers now support a fade value, which can be `true` or can be set to a numeric value in milliseconds.
 * By default the fade is just set to the time it takes for the data to reload. 
