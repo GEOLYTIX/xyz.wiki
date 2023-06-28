@@ -1856,6 +1856,15 @@ h1 {
         .getElementById("location-info")
         .append(mapp.ui.locations.infoj(location, locationInfoArray));
 ```
+### Enable Map Interactions
+* By default, `mapview` interactions are turned off on custom views. 
+* This means that hovering over locations on these mapviews will not do anything. 
+* It is possible to turn this on, so the user can hover over points to see `hover` labels and highlights for example.
+* You will need to change `Map` to the name of the `mapview` for each map you wish to enable interactions on.
+``` js
+// Enable hover interaction on the map
+    Map.interactions.highlight();
+```
 
 ### Zooming to the Location 
 * It is possible to set the Zoom Level of the Report and centre on the location. 
