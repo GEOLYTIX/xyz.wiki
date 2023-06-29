@@ -2123,6 +2123,8 @@ The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/
 <br>`"type": "isoline_here"`, `"type": "mapbox"` in both the `draw` method and `infoj` entries will now require `apiKey`. <br>[See Proxy Removal](https://github.com/GEOLYTIX/xyz/wiki/Configuration#proxy-removal)
 <br>Gazetteer module has been changed - and will need a plugin to use `google` searching now. <br>[See Gazetteer Changes](https://github.com/GEOLYTIX/xyz/wiki/Configuration#gazetteer-changes)
 
+#### Isoline HERE 
+* In 
 #### OpenLayers Bump
 * OpenLayers has been updated to v7.4.0 
 * In custom views, please now update this to reflect the most recent version.
