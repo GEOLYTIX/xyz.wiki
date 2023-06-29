@@ -2152,7 +2152,7 @@ The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/
 * All calls to third-party APIs within the gazetteer have been removed, and must now be provide within a plugin that can use `apiKey`.
 * The gazetteer now supports a `maxZoom` entry, that will limit the zoom of the `flyToLocation` method.
 
-#### Google Searching + Extensions
+##### Google Searching + Extensions
 * It is possible to provide plugins to the gazetteer to enable searching via other third-party APIs.
 * The `google` search option for the gazetteer has been removed. But assuming you now use plugin for this, the configuration would be as follows.
 <br>
