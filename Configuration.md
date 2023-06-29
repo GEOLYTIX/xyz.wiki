@@ -40,36 +40,18 @@ You can also control access to specific layers within a locale.
 ### Gazetteer 
 The Gazetteer is the location in which you search (the magnifying glass on the left-hand panel).
 
-#### Google Gazetteer 
-We can provide Google Search using: 
-``` json
-"gazetteer": {
-  "Provider": "GOOGLE",
-  "country": "GB",
-  "placeholder": "e.g. London",
-  "label": true,
-  "streetview": true
-}
-```
-* Country should refer to the Google two-letter country code
-* Placeholder should be set to "e.g. CAPITAL CITY" (Unless instructed otherwise)
-* Label should be set to true (this ensures when you search google appears as the tag, so you know where the search response is from)
-* Streetview: true will provide the streetview window in the location panel when you click the searched location.
-
 #### Client Data Gazetteer 
-You can also provide a datasets array to the gazetteer object which will allow you to select fields that the user can search on from configurable layers within the instance. 
+You can provide a datasets array to the gazetteer object which will allow you to select fields that the user can search on from configurable layers within the instance. 
 ``` json 
 "datasets": [
   {
     "layer": "layer_name",
-    "table": "schema.table_name",
-    "label": "id"
+    "qterm": "name"
   }
 ]
 ```
-* ```layer``` is the layer name used within the locale
-* ```table``` is the table you wish to search within (this is necessary as a layer can have multiple tables associated with it)
-* ```label``` is the field to search on. 
+* `layer` is the layer name used within the locale
+* `qterm` is the field to search on. 
 * By default this will search for your search term and a wildcard for anything following it ```search_term%```.
 * To search for the search term anywhere in the field, add ```leading_wildcard: true```. This will search for ```%search_term%```.
 * To alter the value displayed a fieldfx can be used e.g. ```concat(field_one, ',', field_two)```
