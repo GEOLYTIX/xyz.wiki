@@ -2093,6 +2093,15 @@ The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/
     }
 }
 ```
+##### Before Deploying - Content Security Policy
+* The Content Security Policy (CSP) for deployed instances will need updating to reflect this new API call. 
+* You will need to add to the connect-src before the word `workers-self` and the semi-colon paste this code `isoline.router.here.api.com`
+``` json
+{
+          "key": "Content-Security-Policy",
+          "value": "connect-src 'self' isoline.router.hereapi.com;"
+        }
+```
 #### Isoline Mapbox
 * Isoline Mapbox was removed from the XYZ framework, but assuming you use a plugin for this functionality now, in v4.5.0 you will need to make some changes. 
 * All references to `type: isoline_mapbox`, in the `draw` method will now require an `access_token` providing, alongside any other parameters your plugin allows.
@@ -2122,6 +2131,15 @@ The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/
         "fillOpacity": 0
     }
 }
+```
+##### Before Deploying - Content Security Policy
+* The Content Security Policy (CSP) for deployed instances will need updating to reflect this new API call. 
+* You will need to add to the connect-src before the word `workers-self` and the semi-colon paste this code `api.mapbox.com`
+``` json
+{
+          "key": "Content-Security-Policy",
+          "value": "connect-src 'self' api.mapbox.com;"
+        }
 ```
 #### OpenLayers Bump
 * OpenLayers has been updated to v7.4.0 
