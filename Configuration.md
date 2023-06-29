@@ -620,52 +620,6 @@ Here we can provide:
 }
 ```
 
-#### Isoline HERE
-```type:isoline_here``` will call the HERE API to generate drivetime or walktime catchments around a point geometry, and store them to the db in the ```field``` provided.
-* ```label``` will provide a checkbox to toggle display of the catchment. 
-* ```fieldfx``` must be provided as ```ST_asGeoJSON(field_name)```.
-* ```params``` must be provided to call the API, ```minutes``` for the catchment size, and ```transportMode``` which can be either ```pedestrian``` or ```vehicle```.
-
-``` json 
-{
-  "label": "Label",
-  "field": "field_name",
-  "fieldfx": "ST_asGeoJson(field_name)",
-  "type": "isoline_here",
-  "params": {
-      "minutes": 10,
-      "transportMode": "pedestrian"
-  },
-  "style":{
-      "strokeColor": "#f4511e",
-      "fillColor": "#fff",
-      "strokeWidth": 3,
-      "fillOpacity": 0
-  }
-}
-```
-#### Isoline Graphhopper
-```type:isoline_graphhopper``` will call the Geolytix Drivetime API to generate drivetime catchments around a point geometry, and store them to the db in the ```field``` provided.
-* ```label``` will provide a checkbox to toggle display of the catchment. 
-* ```fieldfx``` must be provided as ```ST_asGeoJSON(field_name)```.
-* ```params``` must be provided to call the API, ```minutes``` for the catchment size.
-``` json 
-{
-  "label": "Label",
-  "field": "field_name",
-  "fieldfx": "ST_asGeoJson(field_name)",
-  "type": "isoline_graphhopper",
-  "params": {
-      "minutes": 10,
-  },
-  "style":{
-      "strokeColor": "#f4511e",
-      "fillColor": "#fff",
-      "strokeWidth": 3,
-      "fillOpacity": 0
-  }
-}
-```
 #### MVT Clone
 `type: mvt_clone` allows you to create an infoj object from a different `format: mvt` layer. 
 <br>To use this, you must have a `layer.json` in the `workspace.json` that you wish to copy the thematic from. 
