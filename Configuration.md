@@ -43,15 +43,19 @@ The Gazetteer is the location in which you search (the magnifying glass on the l
 #### Client Data Gazetteer 
 You can provide a datasets array to the gazetteer object which will allow you to select fields that the user can search on from configurable layers within the instance. 
 ``` json 
+"gazetteer": {
 "datasets": [
   {
     "layer": "layer_name",
-    "qterm": "name"
+    "qterm": "name",
+    "maxZoom": 10
   }
 ]
+}
 ```
 * `layer` is the layer name used within the locale
 * `qterm` is the field to search on. 
+* `maxZoom` is the limit that will zoom into the location when selected via the gazetteer.
 * By default this will search for your search term and a wildcard for anything following it ```search_term%```.
 * To search for the search term anywhere in the field, add ```leading_wildcard: true```. This will search for ```%search_term%```.
 * To alter the value displayed a fieldfx can be used e.g. ```concat(field_one, ',', field_two)```
@@ -2060,7 +2064,65 @@ The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/
 <br>Gazetteer module has been changed - and will need a plugin to use `google` searching now. <br>[See Gazetteer Changes](https://github.com/GEOLYTIX/xyz/wiki/Configuration#gazetteer-changes)
 
 #### Isoline HERE 
-* In 
+* Isoline HERE was removed from the XYZ framework, but assuming you use a plugin for this functionality now, in v4.5.0 you will need to make some changes. 
+* All references to `type: isoline_here`, in the `draw` method will now require an `apiKey` providing, alongside any other parameters your plugin allows.
+``` json
+"draw": {
+   "isoline_here": {
+              "apiKey": "XXX"
+   }
+}
+```
+* All references to `type: isoline_here`, in an `infoj` entry will now require an `apiKey` providing, alongside any other parameters your plugin allows.
+``` json
+ {
+    "label": "Isoline Here",
+    "field": "iso_here",
+    "fieldfx": "ST_asGeoJson(iso_here)",
+    "type": "isoline_here",
+    "display": true,
+    "edit": true,
+    "params": {
+        "apiKey": "XXXXX"
+    },
+    "style": {
+        "strokeColor": "#f4511e",
+        "fillColor": "#fff",
+        "strokeWidth": 3,
+        "fillOpacity": 0
+    }
+}
+```
+#### Isoline Mapbox
+* Isoline Mapbox was removed from the XYZ framework, but assuming you use a plugin for this functionality now, in v4.5.0 you will need to make some changes. 
+* All references to `type: isoline_mapbox`, in the `draw` method will now require an `access_token` providing, alongside any other parameters your plugin allows.
+``` json
+"draw": {
+   "isoline_mapbox": {
+              "access_token": "XXX"
+   }
+}
+```
+* All references to `type: isoline_mapbox`, in an `infoj` entry will now require an `access_token` providing, alongside any other parameters your plugin allows.
+``` json
+ {
+    "label": "Isoline Here",
+    "field": "iso_here",
+    "fieldfx": "ST_asGeoJson(iso_here)",
+    "type": "isoline_here",
+    "display": true,
+    "edit": true,
+    "params": {
+        "access_token": "XXXXX"
+    },
+    "style": {
+        "strokeColor": "#f4511e",
+        "fillColor": "#fff",
+        "strokeWidth": 3,
+        "fillOpacity": 0
+    }
+}
+```
 #### OpenLayers Bump
 * OpenLayers has been updated to v7.4.0 
 * In custom views, please now update this to reflect the most recent version.
@@ -2083,10 +2145,47 @@ The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/
 ```
 
 #### Gazetteer Changes
+##### New Features
+* `maxZoom` is the limit that will zoom into the location when selected via the gazetteer.
+##### Client Data Searching
 * The gazetteer now only supports XYZ endpoint calls - using [Client Data Gazetteer](https://github.com/GEOLYTIX/xyz/wiki/Configuration#client-data-gazetteer). 
 * All calls to third-party APIs within the gazetteer have been removed, and must now be provide within a plugin that can use `apiKey`.
 * The gazetteer now supports a `maxZoom` entry, that will limit the zoom of the `flyToLocation` method.
 
+#### Google Searching + Extensions
+* It is possible to provide plugins to the gazetteer to enable searching via other third-party APIs.
+* The `google` search option for the gazetteer has been removed. But assuming you now use plugin for this, the configuration would be as follows.
+<br>
+* The `key` is the api Key required to query the Google Maps API.
+* The `libraries` is the Google Libraries to query.
+``` json
+"googleMaps": {
+ "key": "***",
+ "v": "weekly",
+ "libraries": "places"
+},
+```
+<br>
+* You can add the google search back into the gazetteer with this methodology. 
+* `provider`: "GOOGLE"`
+* The `"maxZoom": 10` is optional but sets a limit on how close to zoom in to locations.
+* `streetview` is optional but adds the streetview image to the infoj panel when selecting a location.
+* `options` is optional but adds a country restriction to the searching to limit responses. 
+
+``` json
+"gazetteer": {
+ "provider": "GOOGLE",
+ "maxZoom": 10,
+ "streetview": {
+  "key": "***"
+ },
+ "options": {
+  "componentRestrictions": {
+   "country": "UK"
+  }
+ }
+}
+```
 #### Proxy Removal
 * The Proxy module has been removed. <br>To check if this exists in your application, just search for 'proxy' in your files. If this exists you will need to rewrite where it is used (using a plugin).
 * Calls to third-party APIs now require an `apiKey` to work without proxy. 
