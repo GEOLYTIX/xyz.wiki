@@ -1595,6 +1595,8 @@ h1 {
       .page {
         margin: 0;
         box-shadow: none;
+        print-color-adjust: exact;
+        webkit-print-color-adjust: exact;
       }
 
       #backspacer {
