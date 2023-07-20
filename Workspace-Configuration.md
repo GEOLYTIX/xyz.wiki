@@ -1,22 +1,60 @@
-The Configuration section of the XYZ Documentation is designed to provide a workspace configuration-oriented documentation for those configuring MAPP V4 instances. It is provided as a one-stop shop for configuration understanding, it will not go into detail on how specific methods are called. If you wish to understand more from a technical standpoint please refer to the other documentation provided.
+The workspace is a JSON document which defines locales, layers, and locations available to the MAPP library through the XYZ host.
 
-# Workspace Set Up and Locales
-All MAPP instances are required to have a ```workspace.json``` file, think of this as the central location in which you define which layers to display to the user, any additional functionality they may need and controlling access to locales based on roles. 
-Please DO NOT use spaces in the locale names (use underscores instead). 
-The workspace file in its simplest form will look like this (assuming you wish to provide two locales): 
+This page provides an overview of the different configuration blocks contained within the workspace.
 
-```json
-{
-"locales": { 
-    "locale_one": {}, 
-    "locale_two": {} 
-  }
+# DBS
+
+A default `dbs` value can be set in the workspace root. This will be the fallback connection for any query which does not have an implicit `dbs` config value.
+
+# Templates
+
+Templates can be views, layers, queries, or modules. Templates are only available to the XYZ API and are used to assemble a JSON locale and layers for a mapview.
+
+A template can be directly defined as a JSON object in the workspace.
+
+as template string key-value or loaded from a text file defined as src key-value. The src key-value may reference a local file a private cloudfront ressource, or any public URL.
+
+## Query
+
+A query template is referenced in parameterised request to prevent SQL injection. No SQL will ever be sent from the client to the database. Parameter for query templates must be validated by the XYZ API or substituted in the database.
+
+```js
+"table_parameter_query": {
+ "template": "SELECT * from ${table}",
+},
+"nnearest_locations": {
+  "src": "file:/public/js/queries/nnearest_locations.sql",
+  "dbs": "DEV"
+},
+"module_query": {
+  "src": "file:/public/js/queries/infotip.js",
+  "module": true,
+  "dbs": "DEV"
+},
+```
+
+## Views
+
+Application views are html templates available to the [View API](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#viewtemplate)
+
+e.g. https://geolytix.dev/latest/view/embedded
+
+```js
+"embedded": {
+ "src": "file:public/views/embedded.html"
 }
 ```
 
+## Layer
+
+Layer templates allow for the same layer to be used in multiple locales without the need to duplicate the layer JSON. The XYZ host will assign the layer JSON template to the layer JSON if referenced as layer.template key-value. Partials can be defined in the layer.templates[] array. Partials will be merged with the layer JSON instead of using Object.assign().
+
 # Locales
 
-A locale is what we call a separate dropdown in the left-hand panel of the mapp view that allows you to swap to a different geographic extent or layer configuration - and can be controlled by roles. 
+A locale is what we call a separate dropdown in the left-hand panel of the MAPP view that allows you to swap to a different geographic extent or layer configuration - and can be controlled by roles.
+
+Locales define the functional and geographical extent of a mapview. A locale JSON object can be retrieved from the Workspace API and must be passed to the _MAPP.Mapview_ decorator with the params argument. The default script will check whether any of the locale keys match MAPP.plugins and provide the mapview as well as the key argument to the plugin method.
+
 
 ## Locale Set Up
 
@@ -96,7 +134,7 @@ You can provide a datasets array to the gazetteer object which will allow you to
 ```
 
 ## Templates
-We must provide a templates array within the ```workspace.json``` file which contains the file paths and database connection we require for every layer used within the mapp instance. The ```dbs``` name comes from the ```DBS_connectionname```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
+We must provide a templates array within the ```workspace.json``` file which contains the file paths and database connection we require for every layer used within the MAPP instance. The ```dbs``` name comes from the ```DBS_connectionname```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
 
 ``` json
 "templates": {
@@ -1391,17 +1429,17 @@ Plugins are additional functionality we can provide to MAPP to produce different
 There are 3 main types of plugins: 
 * Mapview Plugins - these plugins work on the initial load of MAPP (for example adding a new button to the button drawer on the main MAPP display).<br>They can be signified by the reference to mapview in the parameters of the plugin.
 ``` js
- mapp.plugins.plugin_name= (options, mapview) => {}
+ MAPP.plugins.plugin_name= (options, mapview) => {}
 ```
 * Layer Plugins - these plugins work on a layer on MAPP (for example adding an icon scale slider to the layer panel on MAPP).
 <br>They can be signified by the reference to entry in the parameters of the plugin.
 ``` js
-  mapp.ui.layers.panels.plugin_name= (layer) => {}
+  MAPP.ui.layers.panels.plugin_name= (layer) => {}
 ```
 * Entry Plugins - thse plugins work on individual location entries, so when you click on a location and open up the infoj (for example adding a 'Run Model' button to an entry).
 <br>They can be signified by the reference to entry in the parameters of the plugin.
 ``` js
- mapp.ui.locations.entries.plugin_name= (entry) => {}
+ MAPP.ui.locations.entries.plugin_name= (entry) => {}
 ```
 ### How to Call Plugins
 The ```plugins``` array is used to provide an array of plugins to the locale.
@@ -1455,15 +1493,15 @@ This section will outline how we go about creating custom views (reports) using 
   <!-- The OL library is required for any map and should not be imported dynamically. -->
   <script src="https://cdn.jsdelivr.net/npm/ol@v7.3.0/dist/ol.js" defer></script>
 
-  <!-- The mapp library is required for the map control. -->
-  <link rel="stylesheet" href="{{dir}}/public/css/mapp.css" />
-  <script type="module" src="{{dir}}/public/js/lib/mapp.js" defer></script>
+  <!-- The MAPP library is required for the map control. -->
+  <link rel="stylesheet" href="{{dir}}/public/css/MAPP.css" />
+  <script type="module" src="{{dir}}/public/js/lib/MAPP.js" defer></script>
 
   <!-- This report will use charts;
     Dynamic import will be skipped if the chart library is already assigned to the window. -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <!-- The mapp.ui library is required from interface elements such as data and location views. -->
+  <!-- The MAPP.ui library is required from interface elements such as data and location views. -->
   <link rel="stylesheet" href="{{dir}}/public/css/ui.css" />
   <script type="module" src="{{dir}}/public/js/lib/ui.js" defer></script>
 
@@ -1684,28 +1722,28 @@ h1 {
       );
 
       // Should be hardcoded if known which locale is used.
-      const locale = await mapp.utils.xhr(
+      const locale = await MAPP.utils.xhr(
         `${host}/api/workspace/locale?locale=UK`
       );
       // load locale from hook.
-      //.xhr(`${host}/api/workspace/locale?locale=${mapp.hook.current.locale}`);
+      //.xhr(`${host}/api/workspace/locale?locale=${MAPP.hook.current.locale}`);
 
-      await mapp.utils.loadPlugins([locale.plugins[0]]);
+      await MAPP.utils.loadPlugins([locale.plugins[0]]);
 
       // Execute plugins
       Object.keys(locale).forEach((key) => {
-        mapp.plugins[key] && mapp.plugins[key](locale[key], null);
+        MAPP.plugins[key] && MAPP.plugins[key](locale[key], null);
       });
 
       // Load selected layers. Use locale.layers to load all.
-      const layers = await mapp.utils.promiseAll(
+      const layers = await MAPP.utils.promiseAll(
         [
           "layer_name_one",
           "layer_name_two",
           "layer_name_three",
           "sites"
         ].map((layer) =>
-          mapp.utils.xhr(
+          MAPP.utils.xhr(
             `${host}/api/workspace/layer?` +
               `locale=${locale.key}&layer=${layer}`
           )
@@ -1725,7 +1763,7 @@ h1 {
 
 ``` js 
   // Create mapview.
-      const locationMap = mapp.Mapview({
+      const locationMap = MAPP.Mapview({
         host: host,
         target: "location-map",
         locale: locale,
@@ -1746,9 +1784,9 @@ h1 {
       );
 
       // Get store location
-      const location = await mapp.location.get({
+      const location = await MAPP.location.get({
         layer: locationMap.layers["sites"],
-        id: mapp.hooks.current.id,
+        id: MAPP.hooks.current.id,
       });
 
       // Assign mapview and layer to location.
@@ -1796,8 +1834,9 @@ h1 {
       // Create and append location info.
       document
         .getElementById("location-info")
-        .append(mapp.ui.locations.infoj(location, locationInfoArray));
+        .append(MAPP.ui.locations.infoj(location, locationInfoArray));
 ```
+
 ### Enable Map Interactions
 * By default, `mapview` interactions are turned off on custom views. 
 * This means that hovering over locations on these mapviews will not do anything. 
@@ -1826,6 +1865,7 @@ h1 {
         )
       );
 ```
+
 ### Adding Geometries
 * It is possible to add geometries from the `infoj` to the Maps on the Report. 
 * First, select the geometries from the `infoj` using `new Set([])` and filtering on the field value in the `infoj`.
@@ -1841,11 +1881,12 @@ h1 {
  );
 
  // Draw geometries to map.
-    mapp.ui.locations.infoj(location, locationGeometryEntries );
+    MAPP.ui.locations.infoj(location, locationGeometryEntries );
 
  // Fly to extent of the draw location geometries.
     location.flyTo();
 ```
+
 ### Adding Geometries as Layers
 * It is possible to add `infoj` geometry elements to the maps in a Report. 
 * This is very useful as it allows the geometries to be shown in a legend, and also allows layer toggles to include geometries from that sites `infoj`.
@@ -1940,12 +1981,12 @@ Steps to produce this:
 * Then, append this object to the `location-map` div element, with a class of "map legend box-shadow". 
 ``` js 
   // Create legend for map.
-      const locationMap_legend = mapp.ui.layers.legends[
+      const locationMap_legend = MAPP.ui.layers.legends[
         locationMap.layers["sites"].style.theme.type
       ](locationMap.layers["sites"]);
 
       // Add legend to retail map.
-      document.getElementById("location-map").append(mapp.utils.html.node`
+      document.getElementById("location-map").append(MAPP.utils.html.node`
         <div class="map legend box-shadow">${locationMap_legend }`);
 ```
 
@@ -1961,14 +2002,14 @@ Steps to produce this:
     map_legend = [];
       poiLayers.forEach(
         entry => {
-          map_legend .push(mapp.ui.layers.legends[
+          map_legend .push(MAPP.ui.layers.legends[
             map.layers[entry].style.theme.type
           ](map.layers[entry]));
         }
       );
 
     // Add legend.
-    document.getElementById("location-map").append(mapp.utils.html.node`
+    document.getElementById("location-map").append(MAPP.utils.html.node`
     <div class="map legend poi box-shadow">${map_legend}`);
 ```
 
@@ -1987,7 +2028,7 @@ Steps to produce this:
           ]).has(entry.target)
         )
         .forEach((entry) =>
-          mapp.ui.Dataview(entry).then((table) => table.update())
+          MAPP.ui.Dataview(entry).then((table) => table.update())
         );
 
       // Create charts.
@@ -1998,7 +2039,7 @@ Steps to produce this:
           ]).has(entry.target)
         )
         .forEach((entry) =>
-          mapp.ui.Dataview(entry).then((chart) => chart.update())
+          MAPP.ui.Dataview(entry).then((chart) => chart.update())
         );
 ```
 * Should you choose to change the colors of a chart to suit a report you must call ChartJs.update() rather than just chart.update() since the colours come from the datasets and not the chart options.
@@ -2008,7 +2049,7 @@ Steps to produce this:
         const chartName = location.infoj.find((i) => i.target === "chart-target");
 
         // Load chart
-        await mapp.ui.Dataview(chartName);
+        await MAPP.ui.Dataview(chartName);
 
         // Load Data
         await chartName.update();
@@ -2023,7 +2064,7 @@ Steps to produce this:
 This code section allows you to select multiple layers to toggle their display on the map within the report. 
 
 ```js
-const layer_dropdown = mapp.ui.elements.dropdown({
+const layer_dropdown = MAPP.ui.elements.dropdown({
       multi: true,
 
       // Create entries from mapview.layers object values.
@@ -2053,304 +2094,256 @@ document.getElementById("dropdown-element").innerHTML = layer_dropdown;
 
 ```
 * Update `locationMap` to the name of the `Mapview` you have created, and this will be defined.
+
 * You will then need to output this dropdown element into a named `div` element.
 
 ## Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
 
-### V4.5.0 
+### v4.5.0 
 
-**Key Changes**
-<br>`"type": "isoline_here"`, `"type": "mapbox"` in both the `draw` method and `infoj` entries will now require `apiKey`. <br>[See Proxy Removal](https://github.com/GEOLYTIX/xyz/wiki/Configuration#proxy-removal)
-<br>Gazetteer module has been changed - and will need a plugin to use `google` searching now. <br>[See Gazetteer Changes](https://github.com/GEOLYTIX/xyz/wiki/Configuration#gazetteer-changes)
+#### Key Changes
+`"type": "isoline_here"`, `"type": "mapbox"` in both the `draw` method and `infoj` entries will now require `apiKey`. [See Proxy Removal](https://github.com/GEOLYTIX/xyz/wiki/Configuration#proxy-removal)
+
+Gazetteer module has been changed - and will need a plugin to use `google` searching now. [See Gazetteer Changes](https://github.com/GEOLYTIX/xyz/wiki/Configuration#gazetteer-changes)
 
 #### Isoline HERE 
-* Isoline HERE was removed from the XYZ framework, but assuming you use a plugin for this functionality now, in v4.5.0 you will need to make some changes. 
-* All references to `type: isoline_here`, in the `draw` method will now require an `apiKey` providing, alongside any other parameters your plugin allows.
+Isoline HERE was removed from the XYZ framework, but assuming you use a plugin for this functionality now, in v4.5.0 you will need to make some changes. All references to `type: isoline_here`, in the `draw` method will now require an `apiKey` providing, alongside any other parameters your plugin allows.
+
 ``` json
 "draw": {
-   "isoline_here": {
-              "apiKey": "XXX"
-   }
+  "isoline_here": {
+    "apiKey": "XXX"
+  }
 }
 ```
-* All references to `type: isoline_here`, in an `infoj` entry will now require an `apiKey` providing, alongside any other parameters your plugin allows.
+
+All references to `type: isoline_here`, in an `infoj` entry will now require an `apiKey` providing, alongside any other parameters your plugin allows.
+
 ``` json
- {
-    "label": "Isoline Here",
-    "field": "iso_here",
-    "fieldfx": "ST_asGeoJson(iso_here)",
-    "type": "isoline_here",
-    "display": true,
-    "edit": true,
-    "params": {
-        "apiKey": "XXXXX"
-    },
-    "style": {
-        "strokeColor": "#f4511e",
-        "fillColor": "#fff",
-        "strokeWidth": 3,
-        "fillOpacity": 0
-    }
+"label": "Isoline Here",
+"field": "iso_here",
+"fieldfx": "ST_asGeoJson(iso_here)",
+"type": "isoline_here",
+"display": true,
+"edit": true,
+"params": {
+  "apiKey": "XXXXX"
+},
+"style": {
+  "strokeColor": "#f4511e",
+  "fillColor": "#fff",
+  "strokeWidth": 3,
+  "fillOpacity": 0
 }
 ```
+
 ##### Before Deploying - Content Security Policy
-* The Content Security Policy (CSP) for deployed instances will need updating to reflect this new API call. 
-* You will need to add to the connect-src before the word `workers-self` and the semi-colon paste this code `isoline.router.here.api.com`
+The Content Security Policy (CSP) for deployed instances will need updating to reflect this new API call. You will need to add to the connect-src before the word `workers-self` and the semi-colon paste this code `isoline.router.here.api.com`
+
 ``` json
-{
-          "key": "Content-Security-Policy",
-          "value": "connect-src 'self' isoline.router.hereapi.com;"
-        }
+"key": "Content-Security-Policy",
+"value": "connect-src 'self' isoline.router.hereapi.com;"
 ```
+
 #### Isoline Mapbox
-* Isoline Mapbox was removed from the XYZ framework, but assuming you use a plugin for this functionality now, in v4.5.0 you will need to make some changes. 
-* All references to `type: isoline_mapbox`, in the `draw` method will now require an `access_token` providing, alongside any other parameters your plugin allows.
+Isoline Mapbox was removed from the XYZ framework, but assuming you use a plugin for this functionality now, in v4.5.0 you will need to make some changes. All references to `type: isoline_mapbox`, in the `draw` method will now require an `access_token` providing, alongside any other parameters your plugin allows.
+
 ``` json
 "draw": {
-   "isoline_mapbox": {
-              "access_token": "XXX"
-   }
+  "isoline_mapbox": {
+    "access_token": "XXX"
+  }
 }
 ```
-* All references to `type: isoline_mapbox`, in an `infoj` entry will now require an `access_token` providing, alongside any other parameters your plugin allows.
+
+All references to `type: isoline_mapbox`, in an `infoj` entry will now require an `access_token` providing, alongside any other parameters your plugin allows.
+
 ``` json
- {
-    "label": "Isoline Here",
-    "field": "iso_here",
-    "fieldfx": "ST_asGeoJson(iso_here)",
-    "type": "isoline_here",
-    "display": true,
-    "edit": true,
-    "params": {
-        "access_token": "XXXXX"
-    },
-    "style": {
-        "strokeColor": "#f4511e",
-        "fillColor": "#fff",
-        "strokeWidth": 3,
-        "fillOpacity": 0
-    }
+"label": "Isoline Here",
+"field": "iso_here",
+"fieldfx": "ST_asGeoJson(iso_here)",
+"type": "isoline_here",
+"display": true,
+"edit": true,
+"params": {
+  "access_token": "XXXXX"
+},
+"style": {
+  "strokeColor": "#f4511e",
+  "fillColor": "#fff",
+  "strokeWidth": 3,
+  "fillOpacity": 0
 }
 ```
+
 ##### Before Deploying - Content Security Policy
-* The Content Security Policy (CSP) for deployed instances will need updating to reflect this new API call. 
-* You will need to add to the connect-src before the word `workers-self` and the semi-colon paste this code `api.mapbox.com`
+The Content Security Policy (CSP) for deployed instances will need updating to reflect this new API call. You will need to add to the connect-src before the word `workers-self` and the semi-colon paste this code `api.mapbox.com`
+
 ``` json
-{
-          "key": "Content-Security-Policy",
-          "value": "connect-src 'self' api.mapbox.com;"
-        }
+"key": "Content-Security-Policy",
+ "value": "connect-src 'self' api.mapbox.com;"
 ```
+
 #### OpenLayers Bump
-* OpenLayers has been updated to v7.4.0 
-* In custom views, please now update this to reflect the most recent version.
+OpenLayers has been updated to v7.4.0 
+In custom views, please now update this to reflect the most recent version.
 
 #### Entry Roles
-* Adding a `roles` object to any `infoj` entry will allow you to control values in that `infoj` entry. 
-* This works by merging the value you provide for that user role into the `infoj` entry.
-* For example, you could set the `roles` object to use the `Super` role for editing only.
+Adding a `roles` object to any `infoj` entry will allow you to control values in that `infoj` entry. This works by merging the value you provide for that user role into the `infoj` entry. For example, you could set the `roles` object to use the `Super` role for editing only.
+
 ``` json
-{
 "title": "note_1",
 "field": "note_1",
 "type": "textarea",
 "roles": {
- "Super": {
-  "edit": true
+  "Super": {
+    "edit": true
   }
- }
 }
 ```
 
 #### Gazetteer Changes
+
 ##### New Features
-* `maxZoom` is the limit that will zoom into the location when selected via the gazetteer.
+`maxZoom` is the limit that will zoom into the location when selected via the gazetteer.
+
 ##### Client Data Searching
-* The gazetteer now only supports XYZ endpoint calls - using [Client Data Gazetteer](https://github.com/GEOLYTIX/xyz/wiki/Configuration#client-data-gazetteer). 
-* All calls to third-party APIs within the gazetteer have been removed, and must now be provide within a plugin that can use `apiKey`.
-* The gazetteer now supports a `maxZoom` entry, that will limit the zoom of the `flyToLocation` method.
+The gazetteer now only supports XYZ endpoint calls - using [Client Data Gazetteer](https://github.com/GEOLYTIX/xyz/wiki/Configuration#client-data-gazetteer). 
+
+All calls to third-party APIs within the gazetteer have been removed, and must now be provide within a plugin that can use `apiKey`.
+
+The gazetteer now supports a `maxZoom` entry, that will limit the zoom of the `flyToLocation` method.
 
 ##### Google Searching + Extensions
-* It is possible to provide plugins to the gazetteer to enable searching via other third-party APIs.
-* The `google` search option for the gazetteer has been removed. But assuming you now use plugin for this, the configuration would be as follows.
-<br>
-* The `key` is the api Key required to query the Google Maps API.
-* The `libraries` is the Google Libraries to query.
+It is possible to provide plugins to the gazetteer to enable searching via other third-party APIs.
+
+The `google` search option for the gazetteer has been removed. But assuming you now use plugin for this, the configuration would be as follows.
+
+The `key` is the api Key required to query the Google Maps API.
+
+The `libraries` is the Google Libraries to query.
+
 ``` json
 "googleMaps": {
- "key": "***",
- "v": "weekly",
- "libraries": "places"
-},
+  "key": "***",
+  "v": "weekly",
+  "libraries": "places"
+}
 ```
-<br>
-* You can add the google search back into the gazetteer with this methodology. 
-* `provider`: "GOOGLE"`
-* The `"maxZoom": 10` is optional but sets a limit on how close to zoom in to locations.
-* `streetview` is optional but adds the streetview image to the infoj panel when selecting a location.
-* `options` is optional but adds a country restriction to the searching to limit responses. 
+
+You can add the google search back into the gazetteer with this methodology.
+
+`provider`: "GOOGLE"`
+The `"maxZoom": 10` is optional but sets a limit on how close to zoom in to locations.
+
+`streetview` is optional but adds the streetview image to the infoj panel when selecting a location.
+
+`options` is optional but adds a country restriction to the searching to limit responses.
 
 ``` json
 "gazetteer": {
- "provider": "GOOGLE",
- "maxZoom": 10,
- "streetview": {
-  "key": "***"
- },
- "options": {
-  "componentRestrictions": {
-   "country": "UK"
+  "provider": "GOOGLE",
+  "maxZoom": 10,
+  "streetview": {
+    "key": "***"
+  },
+  "options": {
+    "componentRestrictions": {
+    "country": "UK"
+    }
   }
- }
 }
 ```
+
 #### Proxy Removal
-* The Proxy module has been removed. <br>To check if this exists in your application, just search for 'proxy' in your files. If this exists you will need to rewrite where it is used (using a plugin).
-* Calls to third-party APIs now require an `apiKey` to work without proxy. 
-* Previously the `"type": "isoline_here"` method worked with proxy, so now in both the `type` and `draw` method for this you must provide the `apiKey`.
-* Previously the `"type": "streetview "` method worked with proxy, so now you must provide the `apiKey`.
-The streetview entry requires a Google key.
+The Proxy module has been removed. <br>To check if this exists in your application, just search for 'proxy' in your files. If this exists you will need to rewrite where it is used (using a plugin).
+
+Calls to third-party APIs now require an `apiKey` to work without proxy. 
+Previously the `"type": "isoline_here"` method worked with proxy, so now in both the `type` and `draw` method for this you must provide the `apiKey`. Previously the `"type": "streetview "` method worked with proxy, so now you must provide the `apiKey`. The streetview entry requires a Google key.
 
 #### Cluster Layer Fade 
-* Cluster layers now support a fade value, which can be `true` or can be set to a numeric value in milliseconds.
-* By default the fade is just set to the time it takes for the data to reload. 
-* `fade` - This will fade in and out the clusters when you zoom in, which helps for the user experience. 
+Cluster layers now support a fade value, which can be `true` or can be set to a numeric value in milliseconds.
 
-### V4.4.0 
-11/05/2023
+### v4.4.0 [11/05/2023]
 
 #### Fieldfx in Themes Removed
-* `fieldfx` is no longer supported in `style`. 
-* Instead, we must now use a `template` in the `templates` section of the `workspace.json` and use a lookup for it. 
-* In this example below, `theme_thematic` is found in the `templates` section of the `workspace.json` file as:<br> 
-` "theme_thematic": {"case when field is null then 0 else field*100 end"}`
+Themes do no longer support `fieldfx`. A query `template` must be used to calculate a field to be used in a theme.
 
-This is configured as follows: 
+In the following example `theme_thematic` is defined as `"case when field is null then 0 else field*100 end"` in the workspace templates.
+
 ``` json 
-"style": {
-    "themes": {
-        "theme_key": {
-            "title": "Theme",
-            "type": "graduated",
-            "field": "theme_thematic",
-            "cat_arr": [
-                {
-                    "value": -200,
-                    "label": "Decrease",
-                    "style": {
-                        "fillColor": "#e7d4e8"
-                    }
-                },
-                {
-                    "value": 0,
-                    "label": "Increase of 0 to 10%",
-                    "style": {
-                        "fillColor": "#d9f0d3"
-                    }
-                },
-                {
-                    "value": 10,
-                    "label": "Increase of 10 to 25%",
-                    "style": {
-                        "fillColor": "#a6dba0"
-                    }
-                },
-                {
-                    "value": 25,
-                    "label": "Increase of 25 to 100%",
-                    "style": {
-                        "fillColor": "#5aae61"
-                    }
-                },
-                {
-                    "value": 100,
-                    "label": "Increase of over 100%",
-                    "style": {
-                        "fillColor": "#1b7837"
-                    }
-                }
-            ]
-        }
-    }
-}
+"title": "Theme",
+"type": "graduated",
+"field": "theme_thematic",
+"cat_arr": []
 ```
+
 #### Merge Locale Templates
-* We used to put the locale set up for every locale within the `workspace.json` file in the `locales` section. 
-* It is now possible to separate the locales into separate files and provide those templates in the `templates` section of the `workspace.json` file. 
-* This helps to limit the size of the `workspace.json` file. 
-* This is configured as follows: 
+We used to put the locale set up for every locale within the `workspace.json` file in the `locales` section. It is now possible to separate the locales into separate files and provide those templates in the `templates` section of the `workspace.json` file. This helps to limit the size of the `workspace.json` file. 
+
 ``` json
-{
-    "templates": {
-        "uk": {
-            "src": "file_path/uk.json"
-        }
-    },
-    "locales": {
-        "uk": {}
-    }
+"templates": {
+  "uk": {
+    "src": "file_path/uk.json"
+  }
+},
+"locales": {
+  "uk": {}
 }
 ```
 
 #### Default Locale
-* It is now possible to provide a default locale via the `locale` object in the `workspace.json`. 
-* This default locale will then be merged into every locale you provide in the `locales` section.
-* This is highly useful for multi-country instances that follow a standard structure. 
+It is now possible to provide a default locale via the `locale` object in the `workspace.json`. This default locale will then be merged into every locale you provide in the `locales` section. This is highly useful for multi-country instances that follow a standard structure. 
 
 #### Default Plugins
-* It is now possible to provide a default array of plugins via the `plugin` object in the `workspace.json`.
-* This default plugins array will then be merged into every locale you provide in the `plugins` section.
-* This is highly useful for removing code duplication where you provide the same `plugins` array to every locale.
+It is now possible to provide a default array of plugins via the `plugin` object in the `workspace.json`. The default plugins array will be merged into every locale you provide in the `plugins` section. This is highly useful for removing code duplication where you provide the same `plugins` array to every locale.
 
 #### Added flexbox CSS to Legends
-* By default, the legend will be drawn as inline with the icon and text next to each other. 
-* However, it is now possible to use flexbox CSS to change the way this is displayed.
-* Typically we suggest using this set up when you have a longer legend, as it fills the space better.
-This is configured as follows within the `style.theme` you wish to alter the legend for: 
+By default, the legend will be drawn as inline with the icon and text next to each other. However, it is now possible to use flexbox CSS to change the way this is displayed. Typically we suggest using this set up when you have a longer legend, as it fills the space better.
+
+This is configured as follows within the `style.theme` you wish to alter the legend for:
+
 ``` json 
 "style": {
-    "themes": {
-        "theme_key": {
-            "name": "theme_name",
-            "type": "categorized",
-            "field": "field_namer",
-            "legend": {
-                "layout": "flex",
-                "alignContents": "centered"
-            },
-            "cat": {
-                "Cat_one": {
-                    "style": {
-                        "fillColor": "#000000"
-                    }
-                },
-                "Cat_two": {
-                    "style": {
-                        "fillColor": "#000000"
-                    }
-                }
-            }
-        }
+  "themes": {
+    "theme_key": {
+      "name": "theme_name",
+      "type": "categorized",
+      "field": "field_namer",
+      "legend": {
+        "layout": "flex",
+        "alignContents": "centered"
+      },
+      "cat": {}
     }
+  }
 }
 ```
 
 #### Layer Z Filter
-* A `z_field` key has been added to the layer options. This allows you to provide a field on the database for controlling which geometries are shown.
-* The `z_field` on the database must be an `integer` field, and the value shown on the database is the value at which that data will begin being shown. 
-This is configured as follows: 
-``` js 
+A `z_field` key has been added to the layer options. This allows you to provide a field on the database for controlling which geometries are shown.
+
+The `z_field` on the database must be an `integer` field, and the value shown on the database is the value at which that data will begin being shown.
+
+This is configured as follows:
+
+```json
 "z_field": "zoomlevel"
 ```
 
 #### Tabulator Date Formatter and Filter
-* A formatter of `date` has been added to the Tabulator tables options. 
-* This requires a `bigint` format field to be used. 
-* A headerFilter of `date` has been added too, to subset the data shown in the table. 
-* A full list of formatterParams for dates can be found [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat).
-This is configured as follows: 
+A formatter of `date` has been added to the Tabulator tables options.
+
+This requires a `bigint` format field to be used.
+
+A headerFilter of `date` has been added too, to subset the data shown in the table.
+
+A full list of formatterParams for dates can be found [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat).
+
+This is configured as follows:
+
 ``` json
 {
     "field": "date_bigint",
@@ -2368,16 +2361,19 @@ This is configured as follows:
 ```
 
 #### Layer.edit to Layer.draw
-* `layer.edit` has been replaced with `layer.delete`. 
-* You will see a console warning for this to update if incorrectly configured. 
+`layer.edit` has been replaced with `layer.delete`.
+
+You will see a console warning for this to update if incorrectly configured. 
 
 #### Layer.edit.delete to Layer.deleteLocation
-* `layer.edit.delete` has been replaced with `layer.deleteLocation`. 
-* You will see a console warning for this to update if incorrectly configured. 
+`layer.edit.delete` has been replaced with `layer.deleteLocation`.
+
+You will see a console warning for this to update if incorrectly configured. 
 
 #### Labelling Modify Geometry Button and Draw Options
-* It is now possible to provide labels via the configuration to the ModifyBtnOnly object on an `infoj` `geometry` entry. 
-This is configured as follows: 
+It is now possible to provide labels via the configuration to the ModifyBtnOnly object on an `infoj` `geometry` entry. 
+This is configured as follows:
+
 ``` json
   {
             "type": "geometry",
@@ -2396,42 +2392,48 @@ This is configured as follows:
    }
 ```
 
-* You can also provide labels to the `layer.draw` types too. This is configured as follows using the `label` within the method.
-``` json  
-   "draw": {
-            "polygon": {
-              "label": "Add Polygon Now"
-           }
-   }
-```
+You can also provide labels to the `layer.draw` types too. This is configured as follows using the `label` within the method.
 
-#### WKT Layer Format
-* `format: wkt` should now be the default layer format for point data as this is much faster than cluster. 
-* `format: cluster` should only be used if the layer crashes when using `format: wkt`. <br>
-The configuration for this is as follows: 
-``` json 
-{
-  "format": "wkt",
-  "table": "schema.table_name",
-  "geom": "geom_p_4326",
-  "srid": "4326",
-  "qID": "id",
-  "cluster": {
-    "label": "field",
-    "distance": 10
+``` json  
+"draw": {
+  "polygon": {
+    "label": "Add Polygon Now"
   }
 }
 ```
 
-#### Cluster Layer Changes
-* `cluster_dbscan` and `cluster_kmeans` have been removed in favour of `cluster.resolution`. 
-* Cluster layers must now be in the 3857 projection, 4326 projection is no longer supported.
+#### WKT Layer Format
+`format: wkt` should now be the default layer format for point data as this is much faster than cluster.
 
-### V4.3.0
-22/03/2023 
+`format: cluster` should only be used if the layer crashes when using `format: wkt`.
+
+The configuration for this is as follows:
+
+``` json 
+"format": "wkt",
+"table": "schema.table_name",
+"geom": "geom_p_4326",
+"srid": "4326",
+"qID": "id",
+"cluster": {
+  "label": "field",
+  "distance": 10
+}
+```
+
+#### Cluster Layer Changes
+`cluster_dbscan` and `cluster_kmeans` have been removed in favour of `cluster.resolution`. 
+
+Cluster layers must now be in the 3857 projection, 4326 projection is no longer supported.
+
+### v4.3.0 [22/03/2023]
+
 #### MapLibre Format
-The Mapbox Tiles `format:"mbtiles"` has been retired in favour of `format:"maplibre"`. <br>You will now see a console warning if you are still using the old format. <br>PLEASE DO NOT ignore this, and update format. 
-<br>The new format is as follows:
+The Mapbox Tiles `format:"mbtiles"` has been retired in favour of `format:"maplibre"`.
+
+You will now see a console warning if you are still using the old format. <br>PLEASE DO NOT ignore this, and update format.
+
+The new format is as follows:
 ``` json 
  "mapbox_light": {
       "format": "maplibre",
@@ -2443,300 +2445,262 @@ The Mapbox Tiles `format:"mbtiles"` has been retired in favour of `format:"mapli
       }
     }
 ```
-* `format:"mbtiles"` is replaced with `format: "maplibre"`.
-*  `"mbStyle": "mapbox://styles/XXX/XXX"` is replaced with `style : { "URL: "mapbox://styles/XXX/XXX"}`
 
-#### ObjectMergeFromEntry
-* This key will allow you to look up an entry type with a value, and then merge new information into this. 
-<br>This will allow you to provide `queryparams` directly from the workspace for example into templates. 
-* The original field you want to merge into will need to have a `objectMergeFromEntry` key with a unique value. 
-``` json 
- {
-          "type":"dataview",
-          "label": "Rail Stations",
-          "target": "tabview",
-          "display": true,
-          "query": "query",
-          "objectMergeFromEntry": "regions_bus_stop_tableview",
-          "queryparams": {
-            "id": true,
-            "group_field": "stat_type",
-            "table": "geodata.uk_glx_geodata_transport_rail_stations a",
-            "table_geom": "a.geom_p_4326",
-            "boundary_table": "geodata.uk_glx_geodata_metrics_region b",
-            "boundary_geom": "b.geom_4326"
-          },
-          "toolbar": {
-            "download_csv": true
-          },
-          "table": {
-            "layout": "fitColumns",
-            "selectable": true,
-            "columns": [
-              {
-                "field": "count",
-                "title": "Count",
-                "hozAlign": "right"
-              },
-              {
-                "field": "value",
-                "title": "Category"
-              }
-            ]
-         }
+`"mbStyle": "mapbox://styles/XXX/XXX"` is replaced with:
+
+```json
+"style": {
+  "URL: "mapbox://styles/XXX/XXX"
 }
 ```
-* The merging `infoj` field will need to have a `type` that is the same value as the value of the `objectMergeFromEntry`. 
-* Here, we are just merging different `queryparams` into the Rail Stations Dataview.
+
+#### ObjectMergeFromEntry
+This key will allow you to look up an entry type with a value, and then merge new information into this. This will allow you to provide `queryparams` directly from the workspace for example into templates. The original field you want to merge into will need to have a `objectMergeFromEntry` key with a unique value.
+
 ``` json 
- {
-          "label": "Rail Stations",
-          "queryparams": {
-            "id": true,
-            "group_field": "stat_type",
-            "table": "geodata.uk_glx_geodata_transport_rail_stations a",
-            "table_geom": "a.geom_p_4326",
-            "boundary_table": "geodata.uk_glx_geodata_metrics_region b",
-            "boundary_geom": "b.geom_4326"
-          }
-  }
+"type":"dataview",
+"label": "Rail Stations",
+"target": "tabview",
+"display": true,
+"query": "query",
+"objectMergeFromEntry": "regions_bus_stop_tableview",
+"queryparams": {
+  "id": true,
+  "group_field": "stat_type",
+  "table": "geodata.uk_glx_geodata_transport_rail_stations a",
+  "table_geom": "a.geom_p_4326",
+  "boundary_table": "geodata.uk_glx_geodata_metrics_region b",
+  "boundary_geom": "b.geom_4326"
+},
+"toolbar": {
+  "download_csv": true
+},
+"table": {
+  "layout": "fitColumns",
+  "selectable": true,
+  "columns": [
+    {
+      "field": "count",
+      "title": "Count",
+      "hozAlign": "right"
+    },
+    {
+      "field": "value",
+      "title": "Category"
+    }
+  ]
+}
+```
+
+The merging `infoj` field will need to have a `type` that is the same value as the value of the `objectMergeFromEntry`. Here, we are just merging different `queryparams` into the Rail Stations Dataview.
+
+``` json 
+"label": "Rail Stations",
+"queryparams": {
+  "id": true,
+  "group_field": "stat_type",
+  "table": "geodata.uk_glx_geodata_transport_rail_stations a",
+  "table_geom": "a.geom_p_4326",
+  "boundary_table": "geodata.uk_glx_geodata_metrics_region b",
+  "boundary_geom": "b.geom_4326"
+}
 ```
 
 #### Defaults
-* You can now define default values for specific fields in the `edit` object of a layer.
-* This is useful as it may potentially prevent the need for a trigger on the db-side. 
+You can now define default values for specific fields in the `edit` object of a layer. This is useful as it may potentially prevent the need for a trigger on the db-side.
+
 ``` json 
-{
-    "edit": {
-        "point": true,
-        "delete": true,
-        "defaults": {
-            "field": "default_value"
-        }
-    }
+"edit": {
+  "point": true,
+  "delete": true,
+  "defaults": {
+    "field": "default_value"
+  }
 }
 ```
 
 #### Layer Panel Ordering
-* You can now control the ordering of the panels shown in the layer using the `panelOrder` array. 
-* This is useful as you can control where layer plugins (Icon Scaling or Cluster Scaling for example) appear in the panel order. 
-* You MUST provide the order with the one you want at the bottom as the first entry in the array. 
-The default ordering is `['draw-drawer','dataviews-drawer','filter-drawer','style-drawer','meta']` (So `meta` will be the first panel). 
+You can now control the ordering of the panels shown in the layer using the `panelOrder` array. This is useful as you can control where layer plugins (Icon Scaling or Cluster Scaling for example) appear in the panel order. You MUST provide the order with the one you want at the bottom as the first entry in the array.
+The default ordering is `['draw-drawer', 'dataviews-drawer', 'filter-drawer', 'style-drawer', 'meta']`
 
 #### Edit Placeholders 
-* You can now provide a placeholder in the `edit` object of an infoj entry. 
+You can now provide a placeholder in the `edit` object of an infoj entry.
+
 ``` json 
-{
-    "title": "title",
-    "field": "field_name",
-    "edit": {
-        "placeholder": "Select from list",
-        "options": [
-            "A",
-            "B"
-        ]
-    }
+"title": "title",
+"field": "field_name",
+"edit": {
+  "placeholder": "Select from list",
+  "options": ["A", "B"]
 }
 ```
 
-### V4.2.2 
-07/03/2023
-#### infoj_skip updates
-The infoj_skip array allows you to also define define a list of types or groups to be skipped from the infoj of that layer, alongside previously allowing keys, fields or queries.
-"layers":{
-  "layer_key":{
-    "infoj_skip": ["type_to_skip","group_to_skip"]
-  }
-}
-### V4.2.1
-02/03/2023
+### v4.2.1 [02/03/2023]
 
 #### infoj_skip 
-* The infoj_skip array allows you to define a list of keys, fields or queries to be skipped from the infoj of that layer. 
+The infoj_skip array allows you to define a list of keys, fields or queries to be skipped from the infoj of that layer.
+
 ```json 
 "layers":{
   "layer_key":{
-    "infoj_skip": ["field_to_skip","key_to_skip","query_to_skip"]
+    "infoj_skip": [
+      "field_to_skip",
+      "key_to_skip",
+      "query_to_skip"
+    ]
   }
 }
 ```
+
 #### Template from Layer Key
-* Please define the layer key within the `templates` section to the same as you call the layer in the `layers` section.
-* This aids understanding and also allows you to remove the unnecessary duplication of `"template":"X"`.
+When compiling the workspace a template object which matches the layer key will be assigned to the layer object.
 
 ``` json
-{
-  "templates": {
-   "layer_key": { 
-     "src":"layer.json",
-     "dbs": "XYZ"
-   }
- },
-   "layers": {
-   "layer_key":{}
+"templates": {
+  "layer_key": { 
+    "src":"layer.json",
+    "dbs": "XYZ"
+  }
+},
+"locales": {
+  "layers": {
+    "layer_key":{}
   }
 }
 ```
+
 #### Default DBS Connection
-* You can now provide a default `dbs` within the workspace (above the templates section right at the top).
-* This will mean that this is used as the default, so any reference to the same `dbs` can be removed. 
+A default `dbs` can be defined in the workspace root. This will be used as fallback if the dbs is not implicitly set for a layer, or query.
+
 ```json
-{
- "dbs": "XYZ",
- "templates": {
-   "layer_key": { 
-     "src":"layer.json"
-   }
- },
- "layers": {
-   "postal_areas":{}
-  }
-}
+"dbs": "XYZ",
+"templates": {},
+"locales": {}
 ```
 
 #### Not In (NI) Filter
-* A Not In (NI) filter can now be used. 
+A Not In (NI) filter can now be used.
+
 ``` json 
-{
-            "title": "title",
-            "field": "field",
-            "filter": {
-                "type": "ni",
-                "ni": [
-                    "X",
-                    "Y",
-                    "Z"
-                ]
-            }
-        }
+"title": "title",
+"field": "field",
+"filter": {
+  "type": "ni",
+  "ni": ["X", "Y", "Z"]
+}
 ```
+
 #### Themes 
-* All themes must now have a title provided, they will no longer default to the layer_key. 
+All themes must now have a title provided, they will no longer default to the layer_key.
+
 ``` json 
 "themes": {
-      "theme_key": {
-        "title": "Theme Title",
-        "type": "categorized",
-        "field": "field",
-        "cat": {
-          "Cinema": {
-            "svg": "X"
-          },
-          "Stadia": {
-            "svg": "Y"
-          }
+  "theme_key": {
+    "title": "Theme Title",
+    "type": "categorized",
+    "field": "field",
+    "cat": {
+      "Cinema": {
+        "svg": "X"
+      },
+      "Stadia": {
+        "svg": "Y"
       }
-   }
+    }
+  }
 }
 ```
 
 #### Categoric Themes
-* The Categoric theme will now check if you provide encoding in your configuration. 
-* This means that you can use values from the database that contain '&' for example. (In the example below the value in the database is 'Sport & Leisure'.
-* To encode an '&' use '%26'. 
-* To encode a space use '%20'.
+Categoric theme keys must be encoded in order to match the feature lookup property.
+
+e.g. The feature property "Sport & Leisure" must be encoded as "Sport%20%26%20Leisure".
+
 ``` json 
- "themes": {
-      "theme_key": {
-        "title": "Theme Title",
-        "type": "categorized",
-        "field": "field",
-        "cat": {
-          "Cinema": {
-            "svg": "X"
-          },
-          "Stadia": {
-            "svg": "Y"
-          },
-          "Sport%20%26%20Leisure": {
-            "label": "Sport & Leisure",
-            "svg": "Z"
-          }
-        }
+"themes": {
+  "theme_key": {
+    "title": "Theme Title",
+    "type": "categorized",
+    "field": "field",
+    "cat": {
+      "Cinema": {
+        "svg": "X"
+      },
+      "Stadia": {
+        "svg": "Y"
+      },
+      "Sport%20%26%20Leisure": {
+        "label": "Sport & Leisure",
+        "svg": "Z"
       }
     }
+  }
+}
 ```
 
 #### CSV Download via Tabulator
-* Previously, you could define `download_csv:true` in the toolbar of Tabulator.
-* You can now provide an object to `download_csv` instead if you wish to change how the download looks. 
+Instead of `download_csv:true`, a configuration object must be provided for the csv download method.
+
 ``` json 
 "download_csv": {
-            "title": "DOWNLOAD_TITLE",
-            "fields": [
-              {
-                "field": "field_1",
-                "title": "Field 1"
-              },
-              {
-                "field": "field_2",
-                "title": "Field 2"
-              }
-            ]
+  "title": "DOWNLOAD_TITLE",
+  "fields": [
+    {
+      "field": "field_1",
+      "title": "Field 1"
+    },
+    {
+      "field": "field_2",
+      "title": "Field 2"
+    }
+  ]
 }
 ```
 
 #### Core Plugins Location Change
-* The location of core plugins has changed to https://geolytix.github.io/mapp. This requires a few configuration changes - please be careful and do these slowly! 
-<br> To see what plugins are available visit: https://github.com/GEOLYTIX/mapp/tree/main/plugins
-<br>1. Any plugins that point to `"plugins": ["${DIR}/plugins/js/whatever.js"]` need to change to `"plugins": ["${DIR}/plugins/whatever.js"]`
-<br>2. You will need to update the `SRC_DIR: "/instance"` to `SRC_DIR: "https://geolytix.github.io/mapp"` in the environment settings.
-<br>3. You will need to update the CSP search for `script-src` and before the first reference to `blob:;` after `script-src`, add 'geolytix.github.io' in  the environment settings.
-<br>4. You will need to find the location in the `rewrites` section that looks like the code below.
-```json
-  {
-      "source": "/instance_name/api/provider/:provider?",
-      "destination": "/api/api.js"
-    },
-```
-<br>Directly below the above code, paste this section (remember to change instance_name to the Instance Name).
-``` json 
-  {
-      "source": "/instance_name/public/(.*)",
-      "destination": "/$1"
-    },
-```
-<br>4. You will need to re-deploy the DEV and LIVE sites.
+Plugins have been removed from the public directory and this repository. Some common plugins are hosted in the [GEOLYTIX/MAPP](https://geolytix.github.io/MAPP) repository.
 
 #### Tabulator Clear Filters
-* A button has been added that you can configure to display on Tabulator tableviews that allows headerfilters to be cleared. 
+A button has been added that you can configure to display on Tabulator tableviews that allows headerfilters to be cleared.
+
 ``` json 
 "toolbar": {
    "clear_table_filters": true
 }
 ```
 
-### V4.2.0
-**03/02/2023**
+### v4.2.0 [03/02/2023]
 
 #### Cloudinary Folder
-* You must now provide the ```cloudinary_folder``` on any infoj entries that wish to store information to Cloudinary.
+You must now provide the `cloudinary_folder` on any infoj entries that wish to store information to Cloudinary.
+
 ``` json 
-{
-  "field": "images",
-  "type": "images",
-  "edit": true,
-  "cloudinary_folder": "dev"
-}
+"field": "images",
+"type": "images",
+"edit": true,
+"cloudinary_folder": "dev"
 ```
 
 #### edit:isoline_here parameters
-* On layers that have the ability to add ```isoline_here``` polygons, parameters you provide will override the defaults. 
+On layers that have the ability to add `isoline_here` polygons, parameters you provide will override the defaults.
+
 ``` json 
 "edit": {
-    "polygon": true,
-    "circle": true,
-    "isoline_here": {
-           "transportMode": "pedestrian",
-           "optimizeFor": "balanced"
-    },
-    "delete": true
-    }
+  "polygon": true,
+  "circle": true,
+  "isoline_here": {
+    "transportMode": "pedestrian",
+    "optimizeFor": "balanced"
+  },
+  "delete": true
+}
 ```
+
 #### Provide default theme from the workspace
-* If you are using a templated layer but want to merge a style to the layer, you are now able to force this merged style to be the default style drawn on the layer.
-* This is very useful as it allows you more flexibility when using templates.
-* To do this, you just provide a ```theme``` value inside the style you are merging onto a templated layer.
+If you are using a templated layer but want to merge a style to the layer, you are now able to force this merged style to be the default style drawn on the layer.
+This is very useful as it allows you more flexibility when using templates.
+To do this, you just provide a `theme` value inside the style you are merging onto a templated layer.
+
 ``` json 
 "regions_style": {
   "style": {
@@ -2766,63 +2730,62 @@ The infoj_skip array allows you to also define define a list of types or groups 
 }
 ```
 
-### V4.1.1 
-**13/01/2023**
+### v4.1.1 [13/01/2023]
+
 #### tabulator - formatter: toLocaleString
-* This will add thousand separators to the number (1000 becomes 1,000).
+This will add thousand separators to the number (1000 becomes 1,000).
 
 #### Meta tag for style thematics 
-* You are able to provide a meta tag within style thematics to give more information.
-* More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration#meta-tag)
+You are able to provide a meta tag within style thematics to give more information.
+More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration#meta-tag)
 
 #### offsetY and offsetX for style labels
-* This means that you can move the location of labels - which is useful if they hide the icons in their current position. 
+This means that you can move the location of labels - which is useful if they hide the icons in their current position. 
 * offsetY will move the label on the Y axis.
 <br>A negative value will move the label up from the centre of the geometry.
 <br>A positive value will move the label down from the centre of the geometry.
 * offsetX will move the label on the X axis.
 <br>A negative value will move the label left from the centre of the geometry.
 <br>A positive value will move the label right from the centre of the geometry.
-* More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration#labels)
 
-### V4.1.0 
-**19/12/2022**
+More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration#labels)
+
+### v4.1.0 [19/12/2022]
+
 #### longClick functionality as default.
-* This mean that if you longClick (hold left-mouse click over overlapping geometries) then a new custom popup will appear that will return the Layer Key and the ID of any overlapping geometries.
-
-![image](https://user-images.githubusercontent.com/56163132/217215092-20c5c140-356c-4cbc-a5e5-200751c752a6.png)
+This mean that if you longClick (hold left-mouse click over overlapping geometries) then a new custom popup will appear that will return the Layer Key and the ID of any overlapping geometries.
 
 #### table:true queryparam.
-* This now allows you to assign ```table:true``` as a ```queryparams``` entry, which will be passed to a query. 
-``` json 
-      "queryparams": {
-        "id": true,
-        "table": true,
-        "filter": true
-      },
-```
-* This means that queries can be more flexible - written as ```select * from ${table}``` rather than hard-coding the table name and needing a different query for each different table name. 
-* More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration#table-infoj-dataview)
+This now allows you to assign `table:true` as a `queryparams` entry, which will be passed to a query.
 
-#### Update Entry Plugin
-* This allows you to add an infoj entry that will set the email address of the client who last edited a subset of fields of a location on the database. 
 ``` json 
-{
-            "type": "update_entry",
-            "params": {
-                "update_field": "last_change_user",
-                "include_if_updated": ["site_name","comments"]
-            }
+"queryparams": {
+  "id": true,
+  "table": true,
+  "filter": true
 }
 ```
-* More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration/#update-entry)
+
+This means that queries can be more flexible - written as `select * from ${table}` rather than hard-coding the table name and needing a different query for each different table name. 
+
+More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration#table-infoj-dataview)
+
+#### Update Entry Plugin
+This allows you to add an infoj entry that will set the email address of the client who last edited a subset of fields of a location on the database.
+
+``` json 
+"type": "update_entry",
+"params": {
+  "update_field": "last_change_user",
+  "include_if_updated": ["site_name","comments"]
+}
+```
+
+More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration/#update-entry)
 
 #### Removed build files 
-* Build files were removed from the directory to reduce conflicts in Pull Requests.
-* This means when you pull any changes from the xyz main branch, you MUST always run ```npm run _build``` afterwards to build the most recent changes. 
+Build library files were removed from the directory to reduce conflicts in Pull Requests. The library files can be build with the esbuild `_build` script defined in the package file. This script can be executed with `npm run _build`.
 
-### V4.0.0 
-**18/11/2022**
+### v4.0.0 [18/11/2022]
+
 This is the new framework version we will build all new instances on - V1,V2,V3 of the framework are no longer maintained.
-
-

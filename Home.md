@@ -1,18 +1,16 @@
 Welcome to the XYZ/MAPP wiki!
 
-The aim of this wiki is to provide overview of the project and functional reference for developers.
+The aim of this wiki is to provide an overview of the project and provide functional reference for developers and configurators.
 
-[**XYZ**](https://github.com/GEOLYTIX/xyz/wiki/XYZ) is a node.js process which can be deployed to any node runtime.  This wiki outlines the structure of the node application, modules, node package dependencies, and environment variables used for the process configuration.
+[**XYZ**](https://github.com/GEOLYTIX/xyz/wiki/XYZ) is an API which can be deployed to any node runtime. The XYZ wiki page  outlines the structure of API, its endpoints, node modules, and dependencies.
 
-[**XYZ API**](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API) provides details for API endpoints to securely access spatial data sources and user accounts.
+The [**Process Environment**](https://github.com/GEOLYTIX/xyz/wiki/environment) wiki page lists all environment variables which can be provided to the XYZ node process.
 
-[**MAPP**](https://github.com/GEOLYTIX/xyz/wiki/MAPP) is a Javascript library which extends [Openlayers](https://github.com/openlayers/openlayers) with Location, Layer, and Mapview interfaces. This wiki outlines the structure of the MAPP API and serves as primary reference for all interface properties and methods.
-
-[**Configuration**](https://github.com/GEOLYTIX/xyz/wiki/Configuration) provides documentation written with the purpose to help those creating, setting up and configuring workspaces and layers, without providing technical details of specific methods.
-
-[**Workspaces**](https://github.com/GEOLYTIX/xyz/wiki/Workspaces) define which templates and locales are accessible. Shared between the XYZ/MAPP, workspaces are used to configure Layers and Locations, grouped into Locales.
+[**MAPP**](https://github.com/GEOLYTIX/xyz/wiki/MAPP) is a Javascript library which extends [Openlayers](https://github.com/openlayers/openlayers) with Location, Layer, and Mapview interfaces. This wiki page outlines the structure of the MAPP API and serves as primary reference for all interface properties and methods.
 
 [**MAPP UI**](https://github.com/GEOLYTIX/xyz/wiki/MAPP.UI) extends MAPP with custom elements to build map centric application views.
+
+[**Workspaces**](https://github.com/GEOLYTIX/xyz/wiki/Workspace-Configuration) define the locales, layers, and locations available through a XYZ instance. The configuration page details the different sections of the workspace JSON document.
 
 [**Application views**](https://github.com/GEOLYTIX/xyz/wiki/Application-Views) are web pages consisting of markup, script, the Openlayers, and MAPP libraries.
 
