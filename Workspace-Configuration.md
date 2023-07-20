@@ -55,30 +55,52 @@ A locale is what we call a separate dropdown in the left-hand panel of the MAPP 
 
 Locales define the functional and geographical extent of a mapview. A locale JSON object can be retrieved from the Workspace API and must be passed to the _MAPP.Mapview_ decorator with the params argument. The default script will check whether any of the locale keys match MAPP.plugins and provide the mapview as well as the key argument to the plugin method.
 
+A locale is referenced by it's `key`. A `name` can be defined for display in the dropdown input to change the locale. The locale key is assigned as name if undefined. It is recommended to use a simple key without spaces for ease of programmatic use.
 
-## Locale Set Up
+### extent
 
-### Locale Naming
-Locales can be named using: 
+The locale `extent` defines the geopgraphic limits of the mapview. It is not possible to pan the viewport outside the defined extent. The extent will also limit the min zoom. It is not possible to zoom out to a level where the viewport would exceeed the extent. The mapview beyond the extent will covered with a shade if the `mask` flag is set in the extent configuration.
+
 ``` json
- "locale_one": {
-     "name": "Locale Name"
+"extent": {
+  "north": 91,
+  "east": 91,
+  "south": 91,
+  "west": 91,
+  "mask": true
 }
 ```
-Here is where you provide a locale name that is used for display on the dropdown, and can have spaces in the string.
 
-### Locale Roles
+### view
+
+The centre of the mapview view[port] will be set to the fit the locale extent. The `view` can be set to an implicit `lat`, `lng`, and `z`.
+
+```json 
+"view": {
+  "lat": 91,
+  "lng": 91,
+  "z": 15
+}
+```
+
+The `MinZoom` integer value will limit the mapview's minimum zoom level. The relevant mapview zoom control will be disabled if the MinZoom level is matched by the current viewport.
+
+The `MaxZoom` integer value will limit the mapview's maximum zoom level. The relevant mapview zoom control will be disabled if the MinZoom level is matched by the current viewport.
+
+## roles
 Each locale can have roles associated with it to control access to the locale as a whole. 
-You can also control access to specific layers within a locale. 
+You can also control access to specific layers within a locale.
+
 ``` json
 "roles": {
 	"role_name": null
 }
 ```
-### Gazetteer 
+
+## gazetteer 
 The Gazetteer is the location in which you search (the magnifying glass on the left-hand panel).
 
-#### Client Data Gazetteer 
+### datasets 
 You can provide a datasets array to the gazetteer object which will allow you to select fields that the user can search on from configurable layers within the instance. 
 ``` json 
 "gazetteer": {
@@ -99,39 +121,7 @@ You can provide a datasets array to the gazetteer object which will allow you to
 * To alter the value displayed a fieldfx can be used e.g. ```concat(field_one, ',', field_two)```
 * Adding ```leading_wildcard: true``` after an altered label allows searching on either term
 
-### Geographic Extent 
-```extent``` is used to provide the limits to the map window (so a user cannot pan beyond this extent).
 
-``` json
-"extent": {
-	"north": 91,
-	"east": 91,
-	"south": 91,
-	"west": 91
-}
-```
-
-```view``` is used to provide the centre of the map view. 
-* ```lat``` is the latitude.
-* ```lng``` is the longitude.
-* ```z``` is the zoom level to which you wish the map view to initially load at. 
-```json 
-"view": {
-	"lat": 91,
-  "lng": 91,
-  "z": 15
-}
-
-```
-
-```MinZoom``` is used to provide the minimum zoom a user can zoom to. 
-``` json 
-"minZoom": 5
-```
-```MaxZoom``` is used to provide the maximum zoom a user can zoom to. 
-``` json
-"maxZoom": 18
-```
 
 ## Templates
 We must provide a templates array within the ```workspace.json``` file which contains the file paths and database connection we require for every layer used within the MAPP instance. The ```dbs``` name comes from the ```DBS_connectionname```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
@@ -315,6 +305,7 @@ At the beginning of the ```layer.json``` file we provide a few values:
         "11": "schema.table_name"
     } */ 
 ```
+
 ## Layer Filters
 We can apply filters to the layer when it is initially loaded. This allows us to filter out certain locations from the table from the db. 
 This requires us to use the `current` object in the filter - so the configuration is slightly different to `infoj` filters. 
@@ -381,6 +372,8 @@ A Like Filter will include values from the information displayed in the layer th
             }
           }
 ```
+
+# Location
 
 ## Infoj
 The infoj is the term used to describe the information we provide in the left-hand panel of the map window when you click on a geometry. This is an array of objects that make up what the user wishes to see. 
@@ -451,6 +444,7 @@ There are a range of customisation options you can provide, however the minimum 
       "type": "date"
 }
 ```
+
 #### Date Time
 `type: datetime` Adds a datetime `infoj` entry. <br>Database field must be of type bigint.
 ``` json 
@@ -476,6 +470,7 @@ There are a range of customisation options you can provide, however the minimum 
      "type": "time"
 }
 ```
+
 #### Streetview
 ```type: streetview``` This will add a Google Streetview object to the infoj for that location.
 
@@ -521,6 +516,7 @@ There are a range of customisation options you can provide, however the minimum 
 }
 
 ```
+
 #### Textarea
 ```type: textarea``` This will expand the output to ensure the whole data within that field is shown.
 
@@ -530,6 +526,7 @@ There are a range of customisation options you can provide, however the minimum 
   "type": "textarea"
 }
 ```
+
 #### Images
 `type: images` This will allow you to display images in the infoj.
 You must provide the `cloudinary_folder`, which is the folder on Cloudinary to store the image into.
@@ -688,7 +685,6 @@ Here we can provide:
     ]
   }
 }
-
 ```
 
 #### Update Entry
@@ -756,7 +752,6 @@ The default is ```skipNullValue: false``` meaning these fields with ```null``` o
 ```skipFalsyValue: true``` will skip the display of an infoj field in which the field value is ```0``` or ```false``` or is empty.
 The default is ```skipFalsyValue: false``` meaning these fields with  ```0``` or ```false``` or empty fields will still be displayed.
 
-
 ### Filter Types
 If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - apply the max and min settings and make sure to apply an index to that field on the table on the database.
 
@@ -769,6 +764,7 @@ Creates a slider bar and manual input box to filter numeric values that are grea
         "max": 123456.78
       }
 ```
+
 #### Integer
 Creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values. Only works if the field to be filtered on is of ```type: integer```, For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
 ``` json 
@@ -778,6 +774,7 @@ Creates a slider bar and manual input box to filter integer values that are grea
         "max": 123456
       }
 ```
+
 #### Match
 Creates a free text box that will filter on exactly what is provided in the text box with the database field value.
 <br>By default this will search for your search term only ```search_term```.
@@ -788,18 +785,22 @@ Creates a free text box that will filter on exactly what is provided in the text
         "type": "match"
       }
 ```
+
 #### Like
 Creates a free text box that will filter the database field value where the value contains the data provided in the free text box. 
 <br>By default this will search for your search term and a wildcard for anything following it ```search_term%```.
 <br> To search for the search term anywhere in the field, add ```leading_wildcard: true```. This will search for ```%search_term%```.
+
 ``` json  
 "filter": {
         "type": "like"
       }
 ```
+
 #### In
 Returns all distinct values from the database field, removing the need to hard-code them in the configuration. 
 <br>You can also specify to use a dropdown here rather than checkboxes.
+
 ``` json  
 "filter": {
         "type": "in",
@@ -807,13 +808,16 @@ Returns all distinct values from the database field, removing the need to hard-c
         "dropdown": true
       }
 ```
+
 #### Datetime
 Provides a filter using a calendar which includes both the date calendar and date time.
+
 ``` json  
 "filter": {
         "type": "datetime"
       }
 ```
+
 ### ObjectAssignFromField
 * This allows you to use a query to build a json_object that can then be passed into an object in the ```infoj```.
 * This is particularly useful if you wish to define the title using values that may change (ie you wish to display the year from a year field that can be updated). 
@@ -849,6 +853,7 @@ Editing is possible on locations, so the user could for instance alter a field n
 <br> This should be used as the default as it is much neater for the user.
 
 ### Location Editing 
+
 #### Adding New Locations
 Within the ```layer.json``` file adding an `draw` object at the top of the file will allow you to apply editing on the location. 
 <br>This means that you can allow users to add new geometries. 
@@ -921,6 +926,7 @@ It is also possible to edit field values within a location, and save these to th
     }
   ]
 ```
+
 #### Modifying Geometry
 * If you wish to edit geometry, then we must specify this in the `edit` object. 
 ``` json 
@@ -948,6 +954,7 @@ It is also possible to edit field values within a location, and save these to th
     }
 }
 ```
+
 ### Dependents
 Dependents allow us to set certain fields to be updated when another is edited. 
 <br>For instance, if the user can edit `type: geometry` we may wish to set the `type: pin` as a dependent, so that the pin is always shown in the correct location. 
@@ -1471,631 +1478,6 @@ Entry plugins are called within the ```layer.json``` file within the ```infoj```
           "type": "plugin_name"
  }
 ```
-
-## Reports
-This section will outline how we go about creating custom views (reports) using the XYZ Framework. 
-
-### Initial Set Up 
-#### Create HTML File
-* The first stage of the set-up is to create a `html` file that we will populate 
-``` js 
-<!DOCTYPE html>
-<html lang="{{language}}">
-
-<head data-dir="{{dir}}" data-user="{{user}}" data-login="{{login}}" data-locale="{{locale}}">
-  <title>Site Assessment Report</title>
-
-  <link rel="icon" type="image/x-icon" href="{{dir}}/public/icons/favicon.ico" />
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- The OL library is required for any map and should not be imported dynamically. -->
-  <script src="https://cdn.jsdelivr.net/npm/ol@v7.3.0/dist/ol.js" defer></script>
-
-  <!-- The MAPP library is required for the map control. -->
-  <link rel="stylesheet" href="{{dir}}/public/css/MAPP.css" />
-  <script type="module" src="{{dir}}/public/js/lib/MAPP.js" defer></script>
-
-  <!-- This report will use charts;
-    Dynamic import will be skipped if the chart library is already assigned to the window. -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-  <!-- The MAPP.ui library is required from interface elements such as data and location views. -->
-  <link rel="stylesheet" href="{{dir}}/public/css/ui.css" />
-  <script type="module" src="{{dir}}/public/js/lib/ui.js" defer></script>
-
-  <!-- Custom CSS will be added here to design the Report Layout -->
-  <style></style>
-  <!-- Custom HTML will be added here to set up the Report Layout -->
-
-<body>
-</body>
-<!-- Custom JS will be added here to add elements into the divs defined in the body -->
-<script>
-  window.onload = async () => { };
-</script>
-</head>
-</html>
-```
-#### Add HTML file link to Workspace
-* Add this to the `workspace.json` in the `templates` section. 
-``` json 
-"site_report": {
-      "src": "${TEMPLATES}/folder/report.html"
-    }
-```
-#### Add type:report to layer
-* Then call it in the `infoj` of the `layer.json` file. 
-``` json 
-  {
-      "type": "report",
-      "report": {
-        "label": "Report",
-        "template": "site_report"
-      }
-    },
-```
-### Commonly Used CSS / HTML
-
-#### Map Class
-
-#### CSS Code
-
-```css
-.map {
-      height: 100%; /* Needs a height to display */
-      min-height: 25vh; /* Ensures a minimum height */
-      width: 100%; /* Needs a width to display */
-      position: relative; /* Ensures elements can use it for absolute positioning */
-    }
-
-```
-
-#### Creating a header with SVG's on either side of a Title with a date beneath.
-
-#### CSS Code
-
-```css
-.header {
-    height: 40px; /* Sets the height of the header element to 40 pixels */
-    display: flex; /* Displays the elements within the header as a flex container */
-    align-items: center; /* Vertically aligns the elements within the header */
-    justify-content: space-between; /* Distributes the elements evenly along the horizontal axis */
-    padding: 0 10px; /* Adds 0 pixels of padding on the top and bottom, and 10 pixels of padding on the left and right */
-}
-
-.page {
-      width: 210mm; /* Sets dimensions for a4 page */
-      height: 297mm; /* Sets dimensions for a4 page */
-      margin: 5mm auto; /* Sets dimensions for a4 page */
-      padding: 5mm; /* Sets dimensions for a4 page */
-      page-break-after: auto; /* Sets dimensions for a4 page */
-      box-shadow: 1px 1px 5px #999; /* Gives a shadow effect for the page */
-      display: flex; /* Displays the elements within the title-container as a flex container */
-      flex-direction: column; /* Arranges the elements vertically within the title-container */
-      gap: 3mm; /* Sets dimensions for a4 page */
-    }
-
-.title-container {
-    display: flex; /* Displays the elements within the title-container as a flex container */
-    justify-content: center; /* Horizontally centers the elements within the title-container */
-    align-items: flex-start; /* Aligns the elements to the top within the title-container */
-    flex-direction: column; /* Arranges the elements vertically within the title-container */
-    margin-bottom: 5px; /* Adds 5 pixels of margin at the bottom of the title-container */
-}
-
-    .container {
-      display: flex; /* Displays the elements within the title-container as a flex container */
-      justify-content: center; /* Horizontally centers the elements within the title-container */
-      align-items: flex-start; /* Aligns the elements to the top within the title-container */
-      gap: 10px; /* Applies a gap around the container */
-    }
-
-    .container>* {
-      width: 50%; /* Items inside the container side by side take up half the page */
-    }
-
-    .container1-3 {
-      width: 40%; /* Change the width of the item to 40% */
-    }
-
-    .container2-3 {
-      width: 60%; /* Change the width of the item to 60% */
-    }
-
-h1 {
-    font-size: 2em; /* Sets the font size of h1 to 2em (equivalent to 32 pixels) */
-    font-weight: 600; /* Sets the font weight of h1 to 600 (bold) */
-    align-self: center; /* Horizontally centers the h1 element within its container */
-}
-
-.svg1,
-.svg2 {
-    max-height: 40px; /* Sets the maximum height of svg1 and svg2 to 40 pixels */
-    width: auto; /* Allows the width of the svg elements to adjust automatically */
-}
-
-.svg1 {
-    margin-right: 10px; /* Adds 10 pixels of margin on the right side of svg1 */
-}
-
-.svg2 {
-    margin-left: 10px; /* Adds 10 pixels of margin on the left side of svg2 */
-}
-
-@media print { /*Media queries for print to pdf */
-      @page {
-        size: A4 portrait;
-        margin: 0;
-      }
-
-      .page {
-        margin: 0;
-        box-shadow: none;
-        print-color-adjust: exact;
-        webkit-print-color-adjust: exact;
-      }
-
-      #backspacer {
-        display: none;
-      }
-    }
-
-```
-
-#### HTML Code
-
-```html
-
-<header>
-    <img class="svg1" viewBox="0 0 40 40" src="brand1.svg"></img>
-    <div class="title-container">
-        <h1>TITLE</h1>
-        <span class="date" style="align-self: center;"></span>
-    </div>
-    <img class="svg2" viewBox="0 0 40 40" src="brand2.svg"></img>
-</header>
-
-```
-
-#### Creating a subheader with a background and box shadow
-
-#### CSS Code
-
-```css
-        .subheader {
-            padding: 10px;
-            text-align: left;
-            background: #000; /* Replace with hex code of choice */
-            color: white;
-            font-size: 15px;
-            margin-bottom: 5px;
-            box-shadow: 1px 1px 5px #999; /* Adds a slight shadow to the box */
-        }
-
-```
-
-#### Overwriting Tabulator Colours
-
-#### CSS Code
-
-```css
-
-/* Overrides the background color of the column groups in the Tabulator component */
-.tabulator [role="columngroup"] {
-    background-color: #000 !important; /* Replace with hex code of choice */
-}
-
-/* Overrides the background color of the column headers in the Tabulator component */
-.tabulator [role="columnheader"] {
-    background-color: #000 !important; /* Replace with hex code of choice */
-}
-
-/* Overrides the color of the column titles in the Tabulator component */
-.tabulator-header .tabulator-col .tabulator-col-title {
-    color: #fff; /* Replace with hex code of choice */
-}
-
-/* end tabulator overrides */
-
-
-```
-
-
-
-### Initial JavaScript Set Up
-``` js 
- /////////////////////// INITIAL SET UP  ///////////////////////
-
-      // The view endpoint will assign the url path as dir parameter.
-      const host = document.head.dataset.dir;
-
-      // Assign the current date to the page header.
-      document.querySelectorAll(".date").forEach(
-        (element) =>
-          (element.textContent = new Date().toLocaleDateString("en-EN", {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-          }))
-      );
-
-      // Should be hardcoded if known which locale is used.
-      const locale = await MAPP.utils.xhr(
-        `${host}/api/workspace/locale?locale=UK`
-      );
-      // load locale from hook.
-      //.xhr(`${host}/api/workspace/locale?locale=${MAPP.hook.current.locale}`);
-
-      await MAPP.utils.loadPlugins([locale.plugins[0]]);
-
-      // Execute plugins
-      Object.keys(locale).forEach((key) => {
-        MAPP.plugins[key] && MAPP.plugins[key](locale[key], null);
-      });
-
-      // Load selected layers. Use locale.layers to load all.
-      const layers = await MAPP.utils.promiseAll(
-        [
-          "layer_name_one",
-          "layer_name_two",
-          "layer_name_three",
-          "sites"
-        ].map((layer) =>
-          MAPP.utils.xhr(
-            `${host}/api/workspace/layer?` +
-              `locale=${locale.key}&layer=${layer}`
-          )
-        )
-      );
-
-      // Create the sites layer as a hidden layer
-      hiddenLayersSites = new Set(["sites"]);
-```
-
-### Getting the Location and Create Mapviews
-*  To create a new Map in a report, you need to define the `target` which is a named div element in the html file body.
-* Then you need to add layers to this using `.addLayer` on the name of that map object, adding the name of all layers you wish to display on that map into the `new Set([])`. 
-* By default, the `sites` layer (this should be the layer the report is generated from), is set to display false. 
-* Then, we select the particular ID of the location (equivalent to clicking on it in the central MAPP window).
-* Then, we assign the new map created to the location we have just selected.
-
-``` js 
-  // Create mapview.
-      const locationMap = MAPP.Mapview({
-        host: host,
-        target: "location-map",
-        locale: locale,
-        scalebar: "metric",
-        scrollWheelZoom: true,
-      });
-
-      // Filter layers array and add layers for display
-      await locationMap.addLayer(
-        layers
-          .filter((layer) =>
-            new Set(["mapbox_base", "mapbox_label", "sites"]).has(layer.key)
-          )
-          .map((layer) => {
-            layer.display = !hiddenLayersSites.has(layer.key);
-            return layer;
-          })
-      );
-
-      // Get store location
-      const location = await MAPP.location.get({
-        layer: locationMap.layers["sites"],
-        id: MAPP.hooks.current.id,
-      });
-
-      // Assign mapview and layer to location.
-      location.layer = locationMap.layers["sites"];
-
-```
-
-#### Altering the zoom at which layers display for the report (Tables)
-
-``` js 
-
-        // Get the layer
-        const exampleLayer = layers.find(
-            (layer) => layer.key === "example_layer"
-        );
-
-        // Set the new layer zoom by providing a table for the query response
-        exampleLayer.tables = {
-            6: null,
-            7: "schema_name.example_table"
-        };
-
-```
-
-### Selecting Infoj Elements to Show
-* This section will first remove editable ability from `infoj` elements, as the Report should be a summary and not editable. 
-* Then, we create an array by filtering from the `infoj` all the entries we wish to display in the report using their field value to do so inside a `new Set([])`.
-* (optional) - We can then remove the group from the `infoj` elements, which will remove the Group Dropdown from display.
-* Then, we append this into a named div from the HTML file, in this case `location-info`. 
-``` js 
-  // Remove editable fields in report.
-      location.infoj.forEach((entry) => delete entry.edit);
-
-      // Create an array of filtered entries for the location view
-      const locationInfoArray = location.infoj.filter((entry) =>
-        new Set([
-          "field_one",
-          "field_two"
-        ]).has(entry.field)
-      );
-
-      // Remove groups from filtered entries
-      locationInfoArray.forEach((entry) => delete entry.group);
-
-      // Create and append location info.
-      document
-        .getElementById("location-info")
-        .append(MAPP.ui.locations.infoj(location, locationInfoArray));
-```
-
-### Enable Map Interactions
-* By default, `mapview` interactions are turned off on custom views. 
-* This means that hovering over locations on these mapviews will not do anything. 
-* It is possible to turn this on, so the user can hover over points to see `hover` labels and highlights for example.
-* You will need to change `Map` to the name of the `mapview` for each map you wish to enable interactions on.
-``` js
-// Enable hover interaction on the map
-    Map.interactions.highlight();
-```
-
-### Zooming to the Location 
-* It is possible to set the Zoom Level of the Report and centre on the location. 
-* set the zoom to 10 using `setZoom()`; 
-* Centre to the location pin, which needs to be in the projection `EPSG:3857`, so this example is transformed from `EPSG:4326`. 
-
-``` js 
-      // Set zoom...
-      locationMap.Map.getView().setZoom(10);
-
-      // and centre from location pin.
-      locationMap.Map.getView().setCenter(
-        ol.proj.transform(
-          location.infoj.find((entry) => entry.field === "pin").value,
-          "EPSG:4326",
-          "EPSG:3857"
-        )
-      );
-```
-
-### Adding Geometries
-* It is possible to add geometries from the `infoj` to the Maps on the Report. 
-* First, select the geometries from the `infoj` using `new Set([])` and filtering on the field value in the `infoj`.
-* Then, we draw them to the map. 
-* Then, we use `flyTo()` to fly to the extent of the geometries. 
-
-``` js 
- // Filter geometry entries from location.
-      let locationGeometryEntries = location.infoj.filter((entry) =>
-        new Set(["pin", "isoline_5min", "isoline_10min", "isoline_15min"]).has(
-          entry.field
-        )
- );
-
- // Draw geometries to map.
-    MAPP.ui.locations.infoj(location, locationGeometryEntries );
-
- // Fly to extent of the draw location geometries.
-    location.flyTo();
-```
-
-### Adding Geometries as Layers
-* It is possible to add `infoj` geometry elements to the maps in a Report. 
-* This is very useful as it allows the geometries to be shown in a legend, and also allows layer toggles to include geometries from that sites `infoj`.
-
-``` js 
-   // Grab the selected catchment from the location.
-      const selectedCatchmentChoice = location.infoj.find(
-        (entry) => entry.field === "comparison_isochrone"
-      );
-
-      // Lookup the selected catchment against the infoj field name
-      selectedCatchmentLookup = {
-        "Geom_1": {
-          geom: "geom_1",
-          type: "Geom_1",
-        },
-        "Geom_2": {
-          geom: "geom_2",
-          type: "Geom_1",
-        },
-      };
-
-      // Create a layer to hold the Selected Catchment
-      const selectedCatchment = {
-        key: "selectedCatchment",
-        name: "Report Isochrone",
-        display: true,
-        format: "geojson",
-        srid: "4326",
-        zIndex: 99,
-        style: {
-          theme: {
-            type: "categorized",
-            field: "type",
-            cat: {
-              "Geom 1": {
-                style: {
-                  strokeColor: "#000000",
-                  strokeWidth: 1,
-                  fillColor: "#F49D37",
-                  fillOpacity: 0.2,
-                },
-              },
-              "Geom 2": {
-                style: {
-                  strokeColor: "#000000",
-                  strokeWidth: 1,
-                  fillColor: "#F49D37",
-                  fillOpacity: 0.2,
-                },
-              },
-            },
-          },
-        },
-      };
-
-      // filter the infoj to get the selected catchment
-      let catchmentGeom = location.infoj.find(
-        (entry) =>
-          entry.field === 
-          selectedCatchmentLookup[selectedCatchmentChoice.value].geom
-      ).value;
-
-      catchmentGeom = JSON.parse(catchmentGeom)
-
-      // Add feature to layer source.
-      selectedCatchment.features = [{
-        type: 'Feature',
-        geometry: catchmentGeom,
-        id: 1,
-        properties: {
-          type: selectedCatchmentLookup[selectedCatchmentChoice.value].type,
-        }
-      }]
-
-      // Add the selected catchment to the map
-      await locationMap.addLayer([selectedCatchment]);
-```
-
-Steps to produce this: 
-* You will need to get the relevant value from the `infoj` of the `location`. This could be a field that holds the name of the geometry or just selecting a single geometry for use. 
-* Then, create a new `geoJSON` layer.
-* Then, create the layer config, giving the layer a `key`, `name`, `srid`, `format`, and `style` either using a default style if you don't have multiple options, or a `categoric` theme if you do.
-* Then, Get the value of that particular geometry from the `infoj`, either using a lookup where you have multiple options, or simply by selecting using the `field` from the `infoj`.
-* Then, parse the geometry to JSON to enable it to be drawn as a geometry on the map. 
-* Then, we add the geometry to the `features` of the layer, giving it an arbitrary id of 1, and providing the value to style on in the `properties`. 
-* Finally, we add the layer to the map (locationMap in this example) in question. 
-
-### Adding Legends
-* It is possible to add Legends to the maps in a Report. 
-* First, create a legend objectselecting the layer from the `locationMap` (in this case "sites") and selecting the style theme. 
-* Then, append this object to the `location-map` div element, with a class of "map legend box-shadow". 
-``` js 
-  // Create legend for map.
-      const locationMap_legend = MAPP.ui.layers.legends[
-        locationMap.layers["sites"].style.theme.type
-      ](locationMap.layers["sites"]);
-
-      // Add legend to retail map.
-      document.getElementById("location-map").append(MAPP.utils.html.node`
-        <div class="map legend box-shadow">${locationMap_legend }`);
-```
-
-#### Adding multiple layers to the same legend
-* Its possible to add multiple layers to the same legend
-* First, create a legend array of the layers. 
-* Then, append this object to the `location-map` div element, with a class of "map legend box-shadow". 
-``` js
-
-    // Add the layers needed for the legend and push them on the legend array
-    const poiLayers = new Set(["layer1", "layer2"])
-    
-    map_legend = [];
-      poiLayers.forEach(
-        entry => {
-          map_legend .push(MAPP.ui.layers.legends[
-            map.layers[entry].style.theme.type
-          ](map.layers[entry]));
-        }
-      );
-
-    // Add legend.
-    document.getElementById("location-map").append(MAPP.utils.html.node`
-    <div class="map legend poi box-shadow">${map_legend}`);
-```
-
-### Dataviews From Layer
-* It is possible to get `infoj` dataview elements from the location and call directly into the Report. 
-* As such, all queries used to create charts or tables should be added to the `layer.json` directly, tested and then add `skipEntry:true` to hide them from the `infoj` panel.
-* Here, you simply need to write the name of the target for the `dataview` into either the Tables section or Charts section below, and then will be drawn into the div element in the report directly. 
-
-``` js 
-  //////////////// DATAVIEWS ////////////////
-      // Create tables.
-      location.infoj
-        .filter((entry) =>
-          new Set([
-            "location-table",
-          ]).has(entry.target)
-        )
-        .forEach((entry) =>
-          MAPP.ui.Dataview(entry).then((table) => table.update())
-        );
-
-      // Create charts.
-      location.infoj
-        .filter((entry) =>
-          new Set([
-            "location-chart",
-          ]).has(entry.target)
-        )
-        .forEach((entry) =>
-          MAPP.ui.Dataview(entry).then((chart) => chart.update())
-        );
-```
-* Should you choose to change the colors of a chart to suit a report you must call ChartJs.update() rather than just chart.update() since the colours come from the datasets and not the chart options.
-
-``` js 
-        // Find Chart from infoj
-        const chartName = location.infoj.find((i) => i.target === "chart-target");
-
-        // Load chart
-        await MAPP.ui.Dataview(chartName);
-
-        // Load Data
-        await chartName.update();
-
-        // Change colour after a slight delay
-        chartName.ChartJS.config._config.data.datasets[0].borderColor = "#F2FC"; // Replace with chosen hex code
-        chartName.ChartJS.config._config.data.datasets[0].backgroundColor = "#F2FC"; // Replace with chosen hex code
-        chartName.ChartJS.update();
-```
-
-### Toggleable Layers
-This code section allows you to select multiple layers to toggle their display on the map within the report. 
-
-```js
-const layer_dropdown = MAPP.ui.elements.dropdown({
-      multi: true,
-
-      // Create entries from mapview.layers object values.
-
-      entries: Object.values(locationMap.layers).map(layer => ({
-        title: layer.name,
-        option: layer.key,
-        selected: layer.display
-      })),
-      
-      // Options are an array of selected layer keys.
-      callback: (e, options) => {
-
-        // Iterate through the mapview layer.
-        Object.values(locationMap.layers).forEach(layer => {
-
-          // Show layer if in set from options has layer.key
-          // Otherwise hide layer.
-          new Set(options).has(layer.key) ? layer.show() : layer.hide();
-        })
-
-      }
-    }); 
-
-// Output to report location
-document.getElementById("dropdown-element").innerHTML = layer_dropdown;
-
-```
-* Update `locationMap` to the name of the `Mapview` you have created, and this will be defined.
-
-* You will then need to output this dropdown element into a named `div` element.
 
 ## Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
