@@ -4,7 +4,7 @@ This page provides an overview of the different configuration blocks contained w
 
 # DBS
 
-A default `dbs` value can be set in the workspace root. This will be the fallback connection for any query which does not have an implicit `dbs` config value.
+A default `dbs` value can be set in the workspace root. This will be the fallback connection for any query which does not have an implicit `dbs` config value. Any dbs value must have a corresponding [DBS_* environment variable](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#dbs_).
 
 # Templates
 
@@ -179,6 +179,7 @@ MVT layers are typically used for polygon geometries, but can also be used for p
     "geom": "geom_4326",
     "srid": "4326"
 ```
+
 Here we can provide: 
 * ```name```(optional) - The name displayed on MAPP, default will be the layer_key
 * ```format``` - Which must be MVT
@@ -190,6 +191,7 @@ Here we can provide:
 
 ### WKT
 WKT layers are typically used for point data, and are the <b>preferred point layer format</b>. Clustering can be controlled which means you can control the number of points shown on MAPP.
+
 ``` json 
   "name": "Layer Name",
     "format": "wkt",
@@ -202,6 +204,7 @@ WKT layers are typically used for point data, and are the <b>preferred point lay
        "label": "field" 
      }
 ```
+
 Here we can provide: 
 * ```name```(optional) - The name displayed on MAPP, default will be the layer_key
 * ```format``` - Which must be `wkt`
@@ -212,7 +215,6 @@ Here we can provide:
 * `cluster` object which holds: 
 * ```distance``` - This maximum distance in pixel between features to be aggregated as cluster. An increase in distance will mean that more points are aggregated.
 * ```label``` - This is the field used for labelling when clicking on a cluster.
-
 
 ### Cluster
 The Cluster format endpoint applies the cluster aggregation in the database to reduce the payload between server and browser. Every viewport change will require to re-load the data. The cluster format should only be chosen if the payload would otherwise exceed the capabilities of the WKT format. Cluster layer can be limited to certain zoom level if the query would otherwise exceed the capabilities of the database process. The dataset for cluster must be point type geometries from EPSG/SRID 3857, X and Y coordinates.
@@ -229,6 +231,7 @@ The Cluster format endpoint applies the cluster aggregation in the database to r
   "fade": true
 }
 ```
+
 Here we can provide: 
 * ```name```(optional) - The name displayed on MAPP, default will be the layer_key
 * ```format``` - Which must be cluster
@@ -312,6 +315,7 @@ This requires us to use the `current` object in the filter - so the configuratio
 
 ### Filter gte
 A GTE (Greater Than or Equal To) Filter will include all locations that have a numeric value in that field of more than the defined numeric value. 
+
 ``` json 
 "filter": {
             "current": {
@@ -321,8 +325,10 @@ A GTE (Greater Than or Equal To) Filter will include all locations that have a n
             }
           }
 ```
+
 ### Filter lte
 A LTE (Less Than or Equal To) Filter will include all locations that have a numeric value in that field of less than the defined numeric value. 
+
 ``` json 
 "filter": {
             "current": {
@@ -332,6 +338,7 @@ A LTE (Less Than or Equal To) Filter will include all locations that have a nume
             }
           }
 ```
+
 ### Filter in
 An IN (In) Filter will include values in the information displayed in the layer. <br>This is useful as it will exclude all other values from the information displayed.
 ``` json 
@@ -346,9 +353,11 @@ An IN (In) Filter will include values in the information displayed in the layer.
             }
           }
 ```
+
 ### Filter ni
 
 An NI (Not In) Filter will exclude values from the information displayed in the layer. <br>This is useful if you have a long list of options and want to remove a few, rather than using a long Filter IN selection.
+
 ``` json 
 "filter": {
             "current": {
@@ -361,6 +370,7 @@ An NI (Not In) Filter will exclude values from the information displayed in the 
             }
           }
 ```
+
 ### Filter like
 A Like Filter will include values from the information displayed in the layer that are like the value defined. <br>This does not use an array, like IN or NI Filters do.
 ``` json 
@@ -1479,8 +1489,9 @@ Entry plugins are called within the ```layer.json``` file within the ```infoj```
  }
 ```
 
-## Configuration Changes in Releases
+# Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
+
 The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
 
 ### v4.5.0 
@@ -1565,12 +1576,8 @@ The Content Security Policy (CSP) for deployed instances will need updating to r
 
 ``` json
 "key": "Content-Security-Policy",
- "value": "connect-src 'self' api.mapbox.com;"
+"value": "connect-src 'self' api.mapbox.com;"
 ```
-
-#### OpenLayers Bump
-OpenLayers has been updated to v7.4.0 
-In custom views, please now update this to reflect the most recent version.
 
 #### Entry Roles
 Adding a `roles` object to any `infoj` entry will allow you to control values in that `infoj` entry. This works by merging the value you provide for that user role into the `infoj` entry. For example, you could set the `roles` object to use the `Super` role for editing only.
