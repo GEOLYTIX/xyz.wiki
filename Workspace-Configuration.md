@@ -18,9 +18,11 @@ The workspace is assembled and cached upon initialisation of an XYZ process. The
 
 * `https:` The template is loaded from a public URL.
 * `file:` The template is loaded from the local file system. The root being the application root, only files from the `/public/*` directory can be loaded as templates when deployed. On the localhost it is possible to prefix the file path with a double dot to step out of the XYZ repository and load templates from other folders like so: `file:../resources_repository/templates/etc`
-* `cloudflront:` The template will be loaded from the Cloudfront CDN. A [`KEY_CLOUDFRONT` environment variable]() is required to provide signed access to secured Cloudfront ressources.
+* `cloudflront:` The template will be loaded from the Cloudfront CDN. A [KEY_CLOUDFRONT environment variable](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#key_cloudfront) is required to provide signed access to secured Cloudfront ressources.
 
+### SRC_*
 
+The Workspace API which assembles and caches the workspace will interpolate src strings prior to loading templates. A variable defined within a interpolation expression (`${variable}`) will be substituted with the corresponding [SRC_* environment variable](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#src_).
 
 ## Query
 
@@ -53,7 +55,7 @@ e.g. https://geolytix.dev/latest/view/embedded
 }
 ```
 
-## Layer
+## Layer [template]
 
 Layer templates allow for the same layer to be used in multiple locales without the need to duplicate the layer JSON. The XYZ host will assign the layer JSON template to the layer JSON if referenced as layer.template key-value. Partials can be defined in the layer.templates[] array. Partials will be merged with the layer JSON instead of using Object.assign().
 
@@ -129,18 +131,11 @@ You can provide a datasets array to the gazetteer object which will allow you to
 * To alter the value displayed a fieldfx can be used e.g. ```concat(field_one, ',', field_two)```
 * Adding ```leading_wildcard: true``` after an altered label allows searching on either term
 
-## SRC_*
+## layers
 
-## Templates
-We must provide a templates array within the ```workspace.json``` file which contains the file paths and database connection we require for every layer used within the MAPP instance. The ```dbs``` name comes from the ```DBS_connectionname```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
 
-``` json
-"templates": {
-    "template_one": {
-      "src": "${TEMPLATES}/folder/file/layer.json",
-      "dbs": "NAME"
-    },
-```
+
+
 
 ## Workspace Layers 
 Within each locale in the ```workspace.json``` file we must call each template that we wish to display to the user within that locale. 

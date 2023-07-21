@@ -34,6 +34,10 @@ Open-source road routing library and server.
 ### Infoj
 Information displayed on side panel when a geometry is clicked on.
 
+### [String] Interpolation [Expression]
+
+String interpolation is evaluation of a template literal and expanding/substituting the interpolation expressions / variables in it for the string output.
+
 ### Key
 A key of an object. e.g. foo of O whereas `O = {foo: 'bar'}`
 
