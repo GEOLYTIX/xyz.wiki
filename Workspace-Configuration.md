@@ -2,31 +2,34 @@ The workspace is a JSON document which defines locales, layers, and locations av
 
 This page provides an overview of the different configuration blocks contained within the workspace.
 
-# DBS
+# .dbs
 
-A default `dbs` value can be set in the workspace root. This will be the fallback connection for any query which does not have an implicit `dbs` config value. Any dbs value must have a corresponding [DBS_* environment variable](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#dbs_).
+A default `workspace.dbs` is the fallback database connection for any query which does not have an implicit `dbs` parameter. The dbs key-value must have a corresponding [DBS_* environment variable](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#dbs_).
 
-# Templates
+# .templates{}
 
-Templates can be views, layers, queries, or modules. Templates are only available to the XYZ API and are used to assemble a JSON locale and layers for a mapview.
+The JSON `workspace.templates{}` holds template objects which can be referenced by their unique key.
 
-A template can be defined as a JSON object in the workspace or can be loaded from a `src`.
+## Template
 
-## src
+A template can be a view, layer, or query [module].
 
+Templates are only available to the XYZ API and are used to assemble a JSON locale and layers for the MAPP client.
+
+### .template
+The `.template` key-value is a string representation of a SQL [query] or html [view] template. If not implicit in the template definition a template string can be loaded from an external source.
+
+### .src
 The workspace is assembled and cached upon initialisation of an XYZ process. The template `src` is a reference for XYZ API to load the template from an external source. The source formats are supported:
-
 * `https:` The template is loaded from a public URL.
 * `file:` The template is loaded from the local file system. The root being the application root, only files from the `/public/*` directory can be loaded as templates when deployed. On the localhost it is possible to prefix the file path with a double dot to step out of the XYZ repository and load templates from other folders like so: `file:../resources_repository/templates/etc`
 * `cloudflront:` The template will be loaded from the Cloudfront CDN. A [KEY_CLOUDFRONT environment variable](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#key_cloudfront) is required to provide signed access to secured Cloudfront ressources.
 
-### SRC_*
-
+#### SRC_*
 The Workspace API which assembles and caches the workspace will interpolate src strings prior to loading templates. A variable defined within a interpolation expression (`${variable}`) will be substituted with the corresponding [SRC_* environment variable](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#src_).
 
-## Query
-
-A query template is referenced in parameterised request to prevent SQL injection. No SQL will ever be sent from the client to the database. Parameter for query templates must be validated by the XYZ API or substituted in the database.
+## Query [template]
+A query template is referenced in parameterised request to prevent SQL injection. The XYZ API will never directly accept SQL as a paramater. A SQL query template must be referenced in a query request with parameters for the query template string interpolation being validated by the XYZ API or substituted in the database.
 
 ```js
 "table_parameter_query": {
@@ -43,8 +46,13 @@ A query template is referenced in parameterised request to prevent SQL injection
 },
 ```
 
-## Views
+### .module
+A template flagged as a module (`.module = true`) must be loaded from an external source. The Workspace API will compile a JS module directly from the [file] source.
 
+### .render()
+A template render method cannot be assigned as a string value in the JSON workspace. The Workspace API will the `Module.exports` as the template .render() method when compiling a module from its source.
+
+## View [template]
 Application views are html templates available to the [View API](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#viewtemplate)
 
 e.g. https://geolytix.dev/latest/view/embedded
@@ -56,18 +64,25 @@ e.g. https://geolytix.dev/latest/view/embedded
 ```
 
 ## Layer [template]
-
 Layer templates allow for the same layer to be used in multiple locales without the need to duplicate the layer JSON. The XYZ host will assign the layer JSON template to the layer JSON if referenced as layer.template key-value. Partials can be defined in the layer.templates[] array. Partials will be merged with the layer JSON instead of using Object.assign().
 
-# Locales
+# .locale{}
+The `workspace.locale{}` is the master template for all locales in a workspace.
 
-A locale is what we call a separate dropdown in the left-hand panel of the MAPP view that allows you to swap to a different geographic extent or layer configuration - and can be controlled by roles.
+# .locales{}
+Each object referenced by its key in the `workspace.locales{}` object represents a locale available to the XYZ API. An array of available locales dependending on user role restrictions can be requested from the Workspace API. It is recommended to use simple [locale] keys for ease of programmatic use.
 
-Locales define the functional and geographical extent of a mapview. A locale JSON object can be retrieved from the Workspace API and must be passed to the _MAPP.Mapview_ decorator with the params argument. The default script will check whether any of the locale keys match MAPP.plugins and provide the mapview as well as the key argument to the plugin method.
+Available locales are listed for access in a dropdown in the default MAPP view. Without specifying a `locale` URL parameter.
 
-A locale is referenced by it's `key`. A `name` can be defined for display in the dropdown input to change the locale. The locale key is assigned as name if undefined. It is recommended to use a simple key without spaces for ease of programmatic use.
+## Locale
 
-### extent
+A locale defines the functional and geographical extent of a mapview. A locale JSON object can be retrieved from the Workspace API and must be passed to the _MAPP.Mapview_ decorator with the params argument. The default script will check whether any of the locale keys match MAPP.plugins and provide the mapview as well as the key argument to the plugin method.
+
+### .name
+
+A locale is referenced by it's `key`. A `name` can be defined for display in the locales dropdown. The locale key is assigned as name if undefined. 
+
+### .extent{}
 
 The locale `extent` defines the geopgraphic limits of the mapview. It is not possible to pan the viewport outside the defined extent. The extent will also limit the min zoom. It is not possible to zoom out to a level where the viewport would exceeed the extent. The mapview beyond the extent will covered with a shade if the `mask` flag is set in the extent configuration.
 
@@ -81,7 +96,7 @@ The locale `extent` defines the geopgraphic limits of the mapview. It is not pos
 }
 ```
 
-### view
+### .view{}
 
 The centre of the mapview view[port] will be set to the fit the locale extent. The `view` can be set to an implicit `lat`, `lng`, and `z`.
 
@@ -93,25 +108,18 @@ The centre of the mapview view[port] will be set to the fit the locale extent. T
 }
 ```
 
-The `MinZoom` integer value will limit the mapview's minimum zoom level. The relevant mapview zoom control will be disabled if the MinZoom level is matched by the current viewport.
+### .minZoom
+The `.minZoom` integer value will limit the mapview's minimum zoom level. The relevant mapview zoom control will be disabled if the MinZoom level is matched by the current viewport.
 
-The `MaxZoom` integer value will limit the mapview's maximum zoom level. The relevant mapview zoom control will be disabled if the MinZoom level is matched by the current viewport.
+### .maxZoom
+The `.maxZoom` integer value will limit the mapview's maximum zoom level. The relevant mapview zoom control will be disabled if the MinZoom level is matched by the current viewport.
 
-## roles
-Each locale can have roles associated with it to control access to the locale as a whole. 
-You can also control access to specific layers within a locale.
-
-``` json
-"roles": {
-	"role_name": null
-}
-```
-
-## gazetteer 
+### .gazetteer{}
 The Gazetteer is the location in which you search (the magnifying glass on the left-hand panel).
 
-### datasets 
-You can provide a datasets array to the gazetteer object which will allow you to select fields that the user can search on from configurable layers within the instance. 
+#### .datasets[]
+You can provide a datasets array to the gazetteer object which will allow you to select fields that the user can search on from configurable layers within the instance.
+
 ``` json 
 "gazetteer": {
 "datasets": [
@@ -123,6 +131,7 @@ You can provide a datasets array to the gazetteer object which will allow you to
 ]
 }
 ```
+
 * `layer` is the layer name used within the locale
 * `qterm` is the field to search on. 
 * `maxZoom` is the limit that will zoom into the location when selected via the gazetteer.
@@ -131,31 +140,76 @@ You can provide a datasets array to the gazetteer object which will allow you to
 * To alter the value displayed a fieldfx can be used e.g. ```concat(field_one, ',', field_two)```
 * Adding ```leading_wildcard: true``` after an altered label allows searching on either term
 
-## layers
+#### 3rd party [plugin] gazetteer
+It is possible to enable external gazetteer services through plugins. These services may require API keys and are documented in their respective plugin documentation.
 
+Plugins for access to Google [Places] and Mapbox [Geocoding] are available in the MAPP repository.
 
+### .roles{}
+The `locale.roles{}` defines which user roles have access to a locale. A role is referenced by its key in the roles{} object. A role key prefixed with an exlamation mark indicates a negated role. The role expression applies to all users which do not have the negated role.
 
+### .plugins[]
+Plugins are additional functionality we can provide to MAPP to produce different outputs.
 
-
-## Workspace Layers 
-Within each locale in the ```workspace.json``` file we must call each template that we wish to display to the user within that locale. 
-
-```js
-  "layers": {
-        "osm": {
-          "template":"template_one",
-          //"name": "Template One",
-          //"group": "Maps",
-          //"display": true,
-          // hidden: true,
-          // roles: {
-            //super: null
-            // lite role cannot see this layer
-          //},
-          //"toggleLocationViewEdits": true,
-        }
-}
+#### Plugin Types
+There are 3 main types of plugins: 
+* Mapview Plugins - these plugins work on the initial load of MAPP (for example adding a new button to the button drawer on the main MAPP display).<br>They can be signified by the reference to mapview in the parameters of the plugin.
+``` js
+ MAPP.plugins.plugin_name= (options, mapview) => {}
 ```
+* Layer Plugins - these plugins work on a layer on MAPP (for example adding an icon scale slider to the layer panel on MAPP).
+<br>They can be signified by the reference to entry in the parameters of the plugin.
+``` js
+  MAPP.ui.layers.panels.plugin_name= (layer) => {}
+```
+* Entry Plugins - thse plugins work on individual location entries, so when you click on a location and open up the infoj (for example adding a 'Run Model' button to an entry). They can be signified by the reference to entry in the parameters of the plugin.
+
+``` js
+ MAPP.ui.locations.entries.plugin_name= (entry) => {}
+```
+
+#### How to Call Plugins
+The ```plugins``` array is used to provide an array of plugins to the locale.
+<br>This must be provided inside the `workspace.json` file either as a default `plugins` array outside of a locale, or a separate `plugins` array within every locale you are creating. <br>You can also provide both a default list, and then merge extra plugins within each locale.
+
+``` json 
+"plugins": ["path_to_plugins/plugin_name.js"] 
+```
+
+#### Mapview Plugins
+Mapview plugins are called directly within the locale of that instance. These may require parameters to be provided too, or may just need an empty object. 
+``` json 
+   "plugin_name": {
+        "title": "Plugin"
+      }
+```
+
+#### Layer Plugins
+Layer plugins are called within the layer object within the locale of that instance. These may require parameters to be provided too, or may just need an empty object. 
+``` json
+ "icon_scaling": {}
+```
+The example provided above generates a panel on the layer for scaling the icons shown on MAPP.
+
+#### Entry Plugins
+Entry plugins are called within the ```layer.json``` file within the ```infoj```. Entry plugins are called using the ```type``` key, with the value being set as the name of the plugin. Any parameters can also be provided here.
+``` json
+ {
+          "group": "Infoj Group",
+          "type": "plugin_name"
+ }
+```
+
+### .layers{}
+
+Only layers within the `locale.layers{}` object are available within the context of a locale being used to initialise a mapview.
+
+A layer is referenced by its key in locale.layers{}. A JSON locale requested from the Workspace API will contain an array of layer [keys] available to the user requesting the locale for a mapview.
+
+A [layer] template whose key is matching a key in the `.layers{}` object will be assigned to the layer object when the JSON layer is requested from the Workspace API.
+
+# Layer
+Here we are referring to the configuration you apply within a `layer.json` file, or into the `layers` section of the `workspace.json` file.
 
 * ```template``` refers to the template inside the ```templates``` object you wish to call
 * ```name``` (optional) allows you to set the name to display on the map left hand panel (This can be provided within the ```layer.json``` file itself too)
@@ -164,9 +218,6 @@ Within each locale in the ```workspace.json``` file we must call each template t
 * ```hidden``` (optional) allows you to hide the layer from the left hand panel (This can be useful if you want to display specific information in a report but not to the end user).
 * ```roles``` (optional) allows you to specify the roles (from the user table) that are able to see this layer.
 * ```toggleLocationViewEdits``` (optional) allows you to specify that editing can be toggled on and off for a location within that layer using the spanner icon.
-
-# Layer Configuration
-Here we are referring to the configuration you apply within a `layer.json` file, or into the `layers` section of the `workspace.json` file.
 
 ## Layer Types 
 
@@ -1442,55 +1493,6 @@ Here we provide:
 * ```cat_arr``` which is an array of ```style``` for each geometry.
 * Within ```cat_arr``` we provide a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth```. 
 
-## Plugins
-Plugins are additional functionality we can provide to MAPP to produce different outputs.
-
-### Plugin Types
-There are 3 main types of plugins: 
-* Mapview Plugins - these plugins work on the initial load of MAPP (for example adding a new button to the button drawer on the main MAPP display).<br>They can be signified by the reference to mapview in the parameters of the plugin.
-``` js
- MAPP.plugins.plugin_name= (options, mapview) => {}
-```
-* Layer Plugins - these plugins work on a layer on MAPP (for example adding an icon scale slider to the layer panel on MAPP).
-<br>They can be signified by the reference to entry in the parameters of the plugin.
-``` js
-  MAPP.ui.layers.panels.plugin_name= (layer) => {}
-```
-* Entry Plugins - thse plugins work on individual location entries, so when you click on a location and open up the infoj (for example adding a 'Run Model' button to an entry).
-<br>They can be signified by the reference to entry in the parameters of the plugin.
-``` js
- MAPP.ui.locations.entries.plugin_name= (entry) => {}
-```
-### How to Call Plugins
-The ```plugins``` array is used to provide an array of plugins to the locale.
-<br>This must be provided inside the `workspace.json` file either as a default `plugins` array outside of a locale, or a separate `plugins` array within every locale you are creating. <br>You can also provide both a default list, and then merge extra plugins within each locale. 
-``` json 
-"plugins": ["path_to_plugins/plugin_name.js"] 
-```
-
-#### Mapview Plugins
-Mapview plugins are called directly within the locale of that instance. These may require parameters to be provided too, or may just need an empty object. 
-``` json 
-   "plugin_name": {
-        "title": "Plugin"
-      }
-```
-
-#### Layer Plugins
-Layer plugins are called within the layer object within the locale of that instance. These may require parameters to be provided too, or may just need an empty object. 
-``` json
- "icon_scaling": {}
-```
-The example provided above generates a panel on the layer for scaling the icons shown on MAPP.
-
-#### Entry Plugins
-Entry plugins are called within the ```layer.json``` file within the ```infoj```. Entry plugins are called using the ```type``` key, with the value being set as the name of the plugin. Any parameters can also be provided here.
-``` json
- {
-          "group": "Infoj Group",
-          "type": "plugin_name"
- }
-```
 
 # Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
