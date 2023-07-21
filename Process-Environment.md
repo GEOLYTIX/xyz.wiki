@@ -2,34 +2,6 @@ The XYZ Node [process](https://nodejs.org/api/process.html).[env](https://nodejs
 
 **The process.env contains sensitive information and must be kept secret at all times.**
 
-Below is an example for [geolytix.dev/latest](https://geolytix.dev/latest).
-
-```
-"env": {
- "TITLE": "XYZ v4.beta",
- "DIR": "/latest",
- "WORKSPACE": "file:public/workspaces/dev.json",
- "SRC_DIR": "/latest",
- "SRC_CDN": "dev.geolytix.io",
- "PUBLIC": "postgres://[user]:[password]@[host]:[port]/[database]|[schema]",
- "USER_DOMAINS": "geolytix,gmail",
- "PASSWORD_REGEXP": "(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])^.{12,}$",
- "SECRET": "Reason tatters, the forces tear loose from the axis",
- "TRANSPORT_HOST": "smtp-relay.gmail.com",
- "TRANSPORT_EMAIL": "address@mail.domain",
- "TRANSPORT_PASSWORD": "[password]",
- "DBS_MAPP": "postgres://[user]:[password]@[host]:[port]/[database]",
- "DBS_DEV": "postgres://[user]:[password]@[host]:[port]/[database]",
- "DBS_WEBSITE": "postgres://[user]:[password]@[host]:[port]/[database]",
- "KEY_MAPBOX": "[key]",
- "KEY_CLOUDFRONT": "[key]",
- "KEY_GOOGLE": "key=[key]",
- "KEY_HERE": "apiKey=[key]",
- "KEY_LOGFLARE": "[key]",
- "LOGS": "workspace,templates"
-}
-```
-
 ### TITLE
 
 The TITLE variable is passed by the [View API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#view) as title param to the view template. The TITLE is also used by the [Cookie API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#cookie) as name for cookies set as response header. TITLE defaults to 'GEOLYTIX | XYZ'.
@@ -105,7 +77,18 @@ Overwrites the default Regular Expression used to validate password complexity i
 
 ### DBS_*
 
-### KEY_*
+A collection of Postgres database connections can be defined as DBS_* environment variables. The `DBS_` prefix will be ommited from the name of the connection. A Postgres connection string must be provided as value an DBS_* env.
+
+`?sslmode=require` must be add to a connection string which requires a secure connection.
+
+```json
+"DBS_GLX": "postgres://dbauszus-glx:***@123.456.789.000:5432/mapp",
+"DBS_NEON": "postgresql://dbauszus-glx:***@ep-curly-base-242741.eu-central-1.aws.neon.tech/neondb?sslmode=require"
+```
+
+### KEY_CLOUDFRONT
+
+A key is required to created signed requests for a private Cloudfront CDN. A *.pem key file must be placed in the repository root. The name of the key file must match the `KEY_CLOUDFRONT` value.
 
 ### LOGS
 

@@ -10,9 +10,17 @@ A default `dbs` value can be set in the workspace root. This will be the fallbac
 
 Templates can be views, layers, queries, or modules. Templates are only available to the XYZ API and are used to assemble a JSON locale and layers for a mapview.
 
-A template can be directly defined as a JSON object in the workspace.
+A template can be defined as a JSON object in the workspace or can be loaded from a `src`.
 
-as template string key-value or loaded from a text file defined as src key-value. The src key-value may reference a local file a private cloudfront ressource, or any public URL.
+## src
+
+The workspace is assembled and cached upon initialisation of an XYZ process. The template `src` is a reference for XYZ API to load the template from an external source. The source formats are supported:
+
+* `https:` The template is loaded from a public URL.
+* `file:` The template is loaded from the local file system. The root being the application root, only files from the `/public/*` directory can be loaded as templates when deployed. On the localhost it is possible to prefix the file path with a double dot to step out of the XYZ repository and load templates from other folders like so: `file:../resources_repository/templates/etc`
+* `cloudflront:` The template will be loaded from the Cloudfront CDN. A [`KEY_CLOUDFRONT` environment variable]() is required to provide signed access to secured Cloudfront ressources.
+
+
 
 ## Query
 
@@ -121,7 +129,7 @@ You can provide a datasets array to the gazetteer object which will allow you to
 * To alter the value displayed a fieldfx can be used e.g. ```concat(field_one, ',', field_two)```
 * Adding ```leading_wildcard: true``` after an altered label allows searching on either term
 
-
+## SRC_*
 
 ## Templates
 We must provide a templates array within the ```workspace.json``` file which contains the file paths and database connection we require for every layer used within the MAPP instance. The ```dbs``` name comes from the ```DBS_connectionname```,  with the ```{TEMPLATES}``` from the ```SRC_TEMPLATES``` string in the client vercel-dev.json and vercel.json file in xyz_settings repository.
