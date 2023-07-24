@@ -209,19 +209,141 @@ A layer is referenced by its key in locale.layers{}. A JSON locale requested fro
 A [layer] template whose key is matching a key in the `.layers{}` object will be assigned to the layer object when the JSON layer is requested from the Workspace API.
 
 # Layer
-Here we are referring to the configuration you apply within a `layer.json` file, or into the `layers` section of the `workspace.json` file.
+A JSON layer is a configuration object which can be added to a mapview. The MAPP library will decorate the JSON layer when it is added to the mapview to create a functional layer object which can be accessed through the mapview.layers list object.
 
-* ```template``` refers to the template inside the ```templates``` object you wish to call
-* ```name``` (optional) allows you to set the name to display on the map left hand panel (This can be provided within the ```layer.json``` file itself too)
-* ```group``` (optional) allows you to set the group you wish to put this layer within.
-* ```display``` (optional) allow you to set the layer to be displayed automatically. The default is ```false```
-* ```hidden``` (optional) allows you to hide the layer from the left hand panel (This can be useful if you want to display specific information in a report but not to the end user).
-* ```roles``` (optional) allows you to specify the roles (from the user table) that are able to see this layer.
-* ```toggleLocationViewEdits``` (optional) allows you to specify that editing can be toggled on and off for a location within that layer using the spanner icon.
+## .template
+When requested from the Workspace API a matching `layer.template` from the workspace templates will be assigned to the JSON layer.
 
-## Layer Types 
+## .templates[]
+Multiple templates can be assigned to the JSON layer. The Workspace API will merge any templates from the workspace templates referenced in the `layer.templates[]` array.
 
-### MVT
+## .name
+If not set the JSON layer key will be assigned as the layer's name. The name is assigned to the header of a layer view.
+
+## .group
+Layer views will be grouped in a layer listview group drawer. The key-value of the `layer.group` property will be assigned as the group element header.
+
+## .display
+The `layer.display` will determine whether the layer is displayed as default when added to a mapview without a layers URL parameter overriding which set of layers should be displayed.
+
+## .hidden
+The `layer.hidden` flag controls whether a layer view is created and shown in the layers listview. A layer without a view element is still accessible programatically through the `mapview.layers{}` object.
+
+## .toggleLocationViewEdits
+By default all location [infoj] entries with an edit key are editable. Setting the `layer.toggleLocationViewEdits` will prefix all edit entries with an underscore character. A spanner icon will be added to the `location.view` header to toggle the edit entries.
+
+## .roles{}
+Role objects within the `layer.roles{}` define which user roles have access to a layer. Any role object referenced by its key in the `mapp.user.roles[]` array will be merged with the JSON layer when the layer is decorated by the MAPP library. Likewise any negated role object will be merged if the user does not have the referenced role.
+
+A `.filter{}` object can be defined within a role. This filter will always be applied by any query which references the layer.
+
+## .filter{}
+The `layer.filter{}` object will be created if undefined when a layer is decorated.
+
+`layer.filter.current{}` stores the currently applied filter to a layer. Current filter can be modified or removed through the `layer.view` filter panel.
+
+The XYZ sqlFilter.js module will turn JSON filter into SQL [Postgres] filter expression.
+
+### gte (greater than or equal) filter
+A gte filter will pass records where the filter field has a numeric value which is equal or greater than filter value. In a `gt` filter the value must be greater than.
+
+``` json 
+"field": {
+  "gte": 10000
+}
+```
+```SQL
+WHERE "field" >= 1000
+```
+
+### lte (lesser than or equal) filter
+A lte filter will pass records where the filter field has a numeric value which is equal or lesser than filter value. In a `lt` filter the value must be lesser than.
+
+``` json 
+"field": {
+  "lte": 10000
+}
+```
+```SQL
+WHERE "field" <= 1000
+```
+
+### in [array] filter
+Table records will be passed if the field value is in the filter array.
+
+``` json 
+"field": {
+  "in": ["A", "B", "C"]
+}
+```
+```SQL
+WHERE "field" = ANY(['A', 'B', 'C'])
+```
+
+### ni (not in [array]) filter
+Table records will be passed if the field value is not in the filter array.
+
+``` json 
+"field": {
+  "ni": ["A", "B", "C"]
+}
+```
+```SQL
+WHERE NOT "field" = ANY(['A', 'B', 'C'])
+```
+
+### match filter
+The match filter will pass if a string matches an ILIKE expression.
+
+``` json 
+"field": {
+  "match": "st pauls"
+}
+```
+```SQL
+WHERE "field" ILIKE 'st pauls'
+```
+
+### like filter
+Similar to the match filter, the like filter will add a wildcard character to the filter expression.
+
+``` json 
+"field": {
+  "like": "st"
+}
+```
+```SQL
+WHERE "field" ILIKE 'st%'
+```
+
+### boolean filter
+A record will pass the filter expression if the boolean field value matches the filter.
+
+``` json 
+"field": {
+  "boolean": true
+}
+```
+```SQL
+WHERE "field" IS true
+```
+
+### null filter
+A record will pass the filter expression if the field value is (or is not [false]) null.
+
+``` json 
+"field": {
+  "null": true
+}
+```
+```SQL
+WHERE "field" IS NULL
+```
+
+## .format
+The `layer.format` defines the nature of a layer when being added to a mapview and decorated.
+
+### MVT (Mapbox Vector Tile)
 MVT layers are typically used for polygon geometries, but can also be used for point geometries (remember NO clustering will occur so this is NOT suitable for large datasets).<br>We can also provide an mvt_cache here to speed up data load as the information can be cached.<br>IMPORTANT - If a layer has an mvt_cache please remember to TRUNCATE this table on the db after making any changes to the styling of the layer, as the style is stored in the cache.
 
 ``` json 
@@ -242,33 +364,6 @@ Here we can provide:
 * ```qID``` - The unique identifier for each location in the table
 * ```geom``` - The geometry to display on MAPP
 * ```srid``` - The coordinate system of the layer
-
-### WKT
-WKT layers are typically used for point data, and are the <b>preferred point layer format</b>. Clustering can be controlled which means you can control the number of points shown on MAPP.
-
-``` json 
-  "name": "Layer Name",
-    "format": "wkt",
-    "table":"table_name",
-    "qID": "id",
-    "geom": "geom_4326",
-    "srid": "4326",
-    "cluster": {
-       "distance": 10, 
-       "label": "field" 
-     }
-```
-
-Here we can provide: 
-* ```name```(optional) - The name displayed on MAPP, default will be the layer_key
-* ```format``` - Which must be `wkt`
-* ```table``` - The table on the db holding the information for the layer
-* ```qID``` - The unique identifier for each location in the table
-* ```geom``` - The geometry to display on MAPP
-* ```srid``` - The coordinate system of the layer
-* `cluster` object which holds: 
-* ```distance``` - This maximum distance in pixel between features to be aggregated as cluster. An increase in distance will mean that more points are aggregated.
-* ```label``` - This is the field used for labelling when clicking on a cluster.
 
 ### Cluster
 The Cluster format endpoint applies the cluster aggregation in the database to reduce the payload between server and browser. Every viewport change will require to re-load the data. The cluster format should only be chosen if the payload would otherwise exceed the capabilities of the WKT format. Cluster layer can be limited to certain zoom level if the query would otherwise exceed the capabilities of the database process. The dataset for cluster must be point type geometries from EPSG/SRID 3857, X and Y coordinates.
@@ -296,6 +391,33 @@ Here we can provide:
 * ```cluster.label``` - This is the field used for labelling when clicking on a cluster.
 * `hexgrid` - This will cluster based upon a hexgrid, which can help with clusters being closed to geometry boundaris. But this may cause slowdown. 
 * `fade` - This will fade in and out the clusters when you zoom in, which helps for the user experience. 
+
+### WKT
+WKT layers are typically used for point data, and are the <b>preferred point layer format</b>. Clustering can be controlled which means you can control the number of points shown on MAPP.
+
+``` json 
+  "name": "Layer Name",
+    "format": "wkt",
+    "table":"table_name",
+    "qID": "id",
+    "geom": "geom_4326",
+    "srid": "4326",
+    "cluster": {
+       "distance": 10, 
+       "label": "field" 
+     }
+```
+
+Here we can provide: 
+* ```name```(optional) - The name displayed on MAPP, default will be the layer_key
+* ```format``` - Which must be `wkt`
+* ```table``` - The table on the db holding the information for the layer
+* ```qID``` - The unique identifier for each location in the table
+* ```geom``` - The geometry to display on MAPP
+* ```srid``` - The coordinate system of the layer
+* `cluster` object which holds: 
+* ```distance``` - This maximum distance in pixel between features to be aggregated as cluster. An increase in distance will mean that more points are aggregated.
+* ```label``` - This is the field used for labelling when clicking on a cluster.
 
 ### GeoJSON
 GeoJSON layers are able to handle both polygon and point geometries. <br>They are appropriate for use when you want to prevent clustering on a point layer with a larger dataset. 
@@ -361,80 +483,6 @@ At the beginning of the ```layer.json``` file we provide a few values:
         "10": null,
         "11": "schema.table_name"
     } */ 
-```
-
-## Layer Filters
-We can apply filters to the layer when it is initially loaded. This allows us to filter out certain locations from the table from the db. 
-This requires us to use the `current` object in the filter - so the configuration is slightly different to `infoj` filters. 
-
-### Filter gte
-A GTE (Greater Than or Equal To) Filter will include all locations that have a numeric value in that field of more than the defined numeric value. 
-
-``` json 
-"filter": {
-            "current": {
-              "field_name": {
-                "gte": 10000
-              }
-            }
-          }
-```
-
-### Filter lte
-A LTE (Less Than or Equal To) Filter will include all locations that have a numeric value in that field of less than the defined numeric value. 
-
-``` json 
-"filter": {
-            "current": {
-              "field_name": {
-                "lte": 10000
-              }
-            }
-          }
-```
-
-### Filter in
-An IN (In) Filter will include values in the information displayed in the layer. <br>This is useful as it will exclude all other values from the information displayed.
-``` json 
-"filter": {
-            "current": {
-              "field_name": {
-                "in": [
-                  "Include Me",
-                  "Include Me Too"
-                ]
-              }
-            }
-          }
-```
-
-### Filter ni
-
-An NI (Not In) Filter will exclude values from the information displayed in the layer. <br>This is useful if you have a long list of options and want to remove a few, rather than using a long Filter IN selection.
-
-``` json 
-"filter": {
-            "current": {
-              "field_name": {
-                "ni": [
-                  "Exclude Me",
-                  "Exclude Me Too"
-                ]
-              }
-            }
-          }
-```
-
-### Filter like
-A Like Filter will include values from the information displayed in the layer that are like the value defined. <br>This does not use an array, like IN or NI Filters do.
-``` json 
-"filter": {
-            "current": {
-              "field_name": {
-                "like": "Include Me"
-              }
-            }
-          }
 ```
 
 # Location
