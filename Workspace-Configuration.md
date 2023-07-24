@@ -3,15 +3,12 @@ The workspace is a JSON document which defines locales, layers, and locations av
 This page provides an overview of the different configuration blocks contained within the workspace.
 
 # .dbs
-
 A default `workspace.dbs` is the fallback database connection for any query which does not have an implicit `dbs` parameter. The dbs key-value must have a corresponding [DBS_* environment variable](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#dbs_).
 
 # .templates{}
-
 The JSON `workspace.templates{}` holds template objects which can be referenced by their unique key.
 
 ## Template
-
 A template can be a view, layer, or query [module].
 
 Templates are only available to the XYZ API and are used to assemble a JSON locale and layers for the MAPP client.
@@ -200,6 +197,15 @@ Entry plugins are called within the ```layer.json``` file within the ```infoj```
  }
 ```
 
+### .svg_templates{}
+SVG templates defined in the `locale.svg_templates{}` are cached as string values available for parameter substitution through the svgSymbols utility.
+
+``` json
+"svg_templates": {
+  "template_pin": "https://geolytix.github.io/MapIcons/pins/pink_master_pin.svg"
+}
+```
+
 ### .layers{}
 
 Only layers within the `locale.layers{}` object are available within the context of a locale being used to initialise a mapview.
@@ -220,8 +226,14 @@ Multiple templates can be assigned to the JSON layer. The Workspace API will mer
 ## .name
 If not set the JSON layer key will be assigned as the layer's name. The name is assigned to the header of a layer view.
 
+## .meta
+The meta property value will be parsed as innerHTML for an element in the `layer.view` node.
+
 ## .group
 Layer views will be grouped in a layer listview group drawer. The key-value of the `layer.group` property will be assigned as the group element header.
+
+## .groupmeta
+The `layer.groupmeta` property value will be parsed as innerHTML for an element in the `layer.group` node which contains the `layer.view` node.
 
 ## .display
 The `layer.display` will determine whether the layer is displayed as default when added to a mapview without a layers URL parameter overriding which set of layers should be displayed.
@@ -340,39 +352,144 @@ A record will pass the filter expression if the field value is (or is not [false
 WHERE "field" IS NULL
 ```
 
+## .hover{}
+The `layer.hover{}` config object defines which field value should be queried and displayed in a tooltip when the cursor hovers over a layer feature in the mapview.
+
+## .qID
+Requests to the Location API require the field name for a unique location identifier.
+
+## .table
+The table name for the layer data at rest.
+
+## .tables{}
+Instead of the `layer.table` a `layer.tables{}` configuration object can be assigned to the JSON layer. The keys in the tables object representing an integer zoom level. The key-value is the table name for the keyed zoom level. A `null` value as the smallest or largest zoom key-value will make the layer unavailable at or beyond that zoom level. Without a null value the last defined table name in the tables object will be used.
+
+```json
+{
+  7: null,
+  8: "schema.table_1",
+  9: "schema.table_2",
+  10: "schema.table_3",
+  11: null
+}
+```
+
+## .geom
+The field name which stores the feature geometries in the layer table.
+
+## .geoms{}
+Instead of the `layer.geom` a `layer.geoms{}` configuration object can be assigned to the JSON layer. The keys in the geoms object representing an integer zoom level. The key-value being is the feature geometry field name for the keyed zoom level. The smallest or largest zoom level key-value will be assigned as geometry field in requests which are outside the specified zoom level range.
+
+```json
+{
+  8: "geom_50m",
+  9: "geom_10m",
+  10: "geom"
+}
+```
+
+## .srid
+The SRID/EPSG projection code for the layer geometry field.
+
+## .deleteLocations
+The `deleteLocations: true` flag indicates whether a location can be deleted from the layer's dataset.
+
+## .draw{}
+Entries in the `.draw{}` configuration define which types of geometry are created by the mapview draw interaction.
+
+A `.label` value can be assigned to each drawing method. The label will be displayed as button text which toggles the drawing interaction.
+
+``` json 
+"draw": {
+  "polygon": {
+    "label":"Add New Polygon"
+  }
+}
+```
+
+### .point
+
+### .line
+
+### .polygon
+
+### .rectangle
+
+### .circle_2pt
+
+### .circle
+
+### .locator
+
 ## .format
 The `layer.format` defines the nature of a layer when being added to a mapview and decorated.
 
 ### MVT (Mapbox Vector Tile)
-MVT layers are typically used for polygon geometries, but can also be used for point geometries (remember NO clustering will occur so this is NOT suitable for large datasets).<br>We can also provide an mvt_cache here to speed up data load as the information can be cached.<br>IMPORTANT - If a layer has an mvt_cache please remember to TRUNCATE this table on the db after making any changes to the styling of the layer, as the style is stored in the cache.
+The layer data is provided as tiles in the Mapbox Vector Tile format. Requests to the XYZ Layer API must reference the tile using /zoom/x/y slippy tile name. Tiles maybe cached in the `.mvt_cache` table. Cached tiles may not be used with layer filter and dynamic feature properties.
+
+MVT features can have any geometry type.
+
+MVT feature geometry must be `SRID:3857`.
 
 ``` json 
-  "name": "Layer Name",
-    "format": "mvt",
-    "mvt_cache": "table_name_cache",
-    "table":"table_name",
-    "qID": "id",
-    "geom": "geom_4326",
-    "srid": "4326"
+"format": "mvt",
+"mvt_cache": "table_name",
 ```
 
-Here we can provide: 
-* ```name```(optional) - The name displayed on MAPP, default will be the layer_key
-* ```format``` - Which must be MVT
-* ```mvt_cache```(optional)- The cache table for the information
-* ```table``` - The table on the db holding the information for the layer
-* ```qID``` - The unique identifier for each location in the table
-* ```geom``` - The geometry to display on MAPP
-* ```srid``` - The coordinate system of the layer
+### WKT (Well Known Text)
+The WKT format is more compact than [Geo]JSON. No keys are provided in the response from a WKT query. All features are provided as a Well Known Array with the feature ID being the first and the WKT geometry value, the second array value. All subsequent values are field values in the order of the fields array as request parameter.
 
-### Cluster
-The Cluster format endpoint applies the cluster aggregation in the database to reduce the payload between server and browser. Every viewport change will require to re-load the data. The cluster format should only be chosen if the payload would otherwise exceed the capabilities of the WKT format. Cluster layer can be limited to certain zoom level if the query would otherwise exceed the capabilities of the database process. The dataset for cluster must be point type geometries from EPSG/SRID 3857, X and Y coordinates.
+WKT layer data is requested without a viewport from the XYZ Query API. Changing the viewport will not require for additional data to be loaded, but layer data must be requested again if the current layer filter are changed.
+
+#### .cluster{}
+Features maybe clustered in the mapview by defining the `cluster.distance` as integer [pixel]. The `cluster.label` field will be displayed in the popup to get a location from multiple possible in a cluster.
 
 ``` json 
-"name": "Layer Name",
+"format": "wkt",
+"cluster": {
+  "distance": 30, //pixel
+  "label": "field" 
+}
+```
+
+### GeoJSON
+GeoJSON datasets are more verbose with all properties for each feature keyed in the `feature.properties{}` object. The GeoJSON format supports all geometry types and projections.
+
+GeoJSON data is requested without a viewport from the XYZ Query API. Changing the viewport will not require for additional data to be loaded, but layer data must be requested again if the current layer filter are changed.
+
+#### .properties{}
+The `layer.properties` object defines which feature properties are assigned by the XYZ layer query. The field defined as key is assigned as the key-value to the feature properties in the Query API response. A query template will be used instead of the field name if the key matches a [query] template in the `workspace.templates{}`.
+
+#### .cluster{}
+Features maybe clustered in the mapview by defining the `cluster.distance` as integer [pixel]. The `cluster.label` field will be displayed in the popup to get a location from multiple possible in a cluster.
+
+``` json 
+"format": "geojson",
+"properties": {
+  "field": "as"
+}
+"cluster": {
+  "distance": 30, //pixel
+  "label": "field"
+},
+    
+```
+
+### Cluster
+The [point] cluster format allows to query the viewport in larger dataset with point geometries in a cartographic projection [not lat/lng].
+
+Data must be requested from the XYZ API whenever the viewport or current layer filter are modified. Features will be clustered in the database query by grid aggregation. The individual features are not identifiable within the cluster feature. The cluster feature has a count property which is the number of aggregated features. In order to get a location from a cluster feature it is necessary to query the ids and the referenced `cluster.label` for the n [count] nearest features to the cluster feature's x/y origin.
+
+The `cluster.resolution` for the grid aggregation is a fraction of the average tile length at a given zoom level [z param].
+
+A hex grid aggregation will be applied if the `cluster.hexgrid` flag is set.
+
+The mapview render will fade the layer while requesting new data if the `cluster.fade` flag is set.
+
+The `cluster.label` field will be displayed in the popup to get a location from multiple possible in a cluster.
+
+``` json 
 "format": "cluster",
-"table":"table_name",
-"geom": "geom_p_3857",
 "cluster": {
   "resolution": 0.1,
   "label": "field", 
@@ -381,127 +498,340 @@ The Cluster format endpoint applies the cluster aggregation in the database to r
 }
 ```
 
-Here we can provide: 
-* ```name```(optional) - The name displayed on MAPP, default will be the layer_key
-* ```format``` - Which must be cluster
-* ```table``` - The table on the db holding the information for the layer
-* ```qID``` - The unique identifier for each location in the table. Required in order to get locations from the dataset.
-* ```geom``` - The geometry to display on MAPP. Must be point type geometries.
-* ```cluster.resolution``` - The resolution of the grid at zoom level to control the cluster aggregation. The default being 0.1. A higher value will increase the amount of clustering with fewer individual locations in the dataset response from the XYZ service.
-* ```cluster.label``` - This is the field used for labelling when clicking on a cluster.
-* `hexgrid` - This will cluster based upon a hexgrid, which can help with clusters being closed to geometry boundaris. But this may cause slowdown. 
-* `fade` - This will fade in and out the clusters when you zoom in, which helps for the user experience. 
+## .style{}
+The style object allows us to provide thematics, geometry styling and labelling to the map geometry.
 
-### WKT
-WKT layers are typically used for point data, and are the <b>preferred point layer format</b>. Clustering can be controlled which means you can control the number of points shown on MAPP.
+### .default{}
+The default style will be applied to every feature in a dataset. Other style objects will be assigned to this default style before sending the style object to the feature render.
 
-``` json 
-  "name": "Layer Name",
-    "format": "wkt",
-    "table":"table_name",
-    "qID": "id",
-    "geom": "geom_4326",
-    "srid": "4326",
-    "cluster": {
-       "distance": 10, 
-       "label": "field" 
-     }
-```
-
-Here we can provide: 
-* ```name```(optional) - The name displayed on MAPP, default will be the layer_key
-* ```format``` - Which must be `wkt`
-* ```table``` - The table on the db holding the information for the layer
-* ```qID``` - The unique identifier for each location in the table
-* ```geom``` - The geometry to display on MAPP
-* ```srid``` - The coordinate system of the layer
-* `cluster` object which holds: 
-* ```distance``` - This maximum distance in pixel between features to be aggregated as cluster. An increase in distance will mean that more points are aggregated.
-* ```label``` - This is the field used for labelling when clicking on a cluster.
-
-### GeoJSON
-GeoJSON layers are able to handle both polygon and point geometries. <br>They are appropriate for use when you want to prevent clustering on a point layer with a larger dataset. 
-``` json 
-  "name": "Layer Name",
-    "format": "geojson",
-    "table":"table_name",
-    "qID": "id",
-    "geom": "geom_4326",
-    "srid": "4326",
-    "cluster": {
-        "distance": 15,
-        "label": "field"
-    },
-    "properties": {
-        "field": "field"
-    }
-```
-Here we can provide: 
-* ```name```(optional) - The name displayed on MAPP, default will be the layer_key
-* ```format``` - Which must be cluster
-* ```table``` - The table on the db holding the information for the layer
-* ```qID``` - The unique identifier for each location in the table
-* ```geom``` - The geometry to display on MAPP
-* ```srid``` - The coordinate system of the layer
-* ```cluster``` - This controls the amount of clustering, with a higher value meaning more clusters, and a lower value meaning more points shown
-* ```properties``` - This is an object in which you provide the fields used for styling the data. This much match the value provided in any style thematics.
-* ```cluster_label``` - This is the field used for labelling when clicking on a cluster
-
-## Initial Layer Configuration
-At the beginning of the ```layer.json``` file we provide a few values: 
-* ```name``` this is the name that will be displayed in the left-hand panel (this can also be provided in the layers array)
-* ```meta```(optional) this will add a description to the layer
-* `hover`(optional) this will allow you to provide the `field` or a custom JavaScript query for the `hover` interaction
-* ```format``` this can be either ```mvt```, ```cluster``` or ```geojson```. 
-* ```qID``` this is the unique identifier for the geometry, that will allow return of information in the left-hand panel just for that geometry
-* ```geom``` this is the geometry to display on the map. This can be set to ```geoms``` if you wish the geometry to change with the zoom level 
-* ```srid``` this is the projected coordination system of the layer. This is most probably ```4326``` or ```3857```
-* ```mvt_cache``` for ```mvt``` layers only. This can be provided to cache the geometries on the map into a table. 
-<br>This will help speed up the loading of a layer with lots of polygons to display
-* ```table``` this is the table on the database to get the information from. This can be set to ```tables``` if you wish the table to change with the zoom level.
-
-```js 
-    "name": "Layer Name",
-    "format": "mvt", // "format": "cluster", "format":"geojson"
-    "qID": "id",
-    "geom": "geom_3857",
-    "srid": "3857",
-    "table": "schema.table_name",
-    //"mvt_cache": "schema.table_name__mvts",
-    "hover": {
-        "field": "field_name"
-    },
-    /* "geoms":
-    {
-        "10": null,
-        "11": "geom_3857_25m",
-        "12": "geom_3857"
-    } */       
-    //"mvt_cache": "xyz.x_mvts_uk_oa_acorn",
-   /* "tables":
-    {
-        "10": null,
-        "11": "schema.table_name"
-    } */ 
-```
-
-# Location
-
-## Infoj
-The infoj is the term used to describe the information we provide in the left-hand panel of the map window when you click on a geometry. This is an array of objects that make up what the user wishes to see. 
-
-### Basic Set Up
-The infoj should be set up with all fields and a title given to each infoj object. 
-There are a range of customisation options you can provide, however the minimum is a title and the field from the table.
-
-```json 
-{
-  "field": "id",
-  "title": "ID"
+``` json
+"default": {
+  "fillColor": "#d9d9d9",
+  "fillOpacity": 0.5,
+  "strokeWidth": 0.01,
+  "strokeColor":"#d9d9d9"
 }
 ```
 
-### Field Types
+### .highlight{}
+A highlight styling can be provided which is used when you hover over a geometry. This is useful to let the client know which geometry they are selecting. 
+
+``` json  
+ "highlight": {
+  "fillColor": "#DBD56E",
+  "strokeColor": "#000",
+  "strokeWidth":1,
+  "fillOpacity": 0.7,
+  "scale": 1.3
+}
+```
+
+### .cluster{}
+This is relevant only for layers that can cluster. You can provide a cluster style that is used when clustering points on the map.
+
+If the default styling is an SVG and the cluster as a non-SVG, make sure to add `svg: null` to the cluster object to allow this. You can provide `clusterScale: null` if you wish for the cluster to be a single size, and not resize based on how many points are within it.
+
+``` json
+"cluster": {
+  "clusterScale": 0.8
+}
+```
+
+### .label
+You can provide a label for geometries on a layer, which is accessed via the checkbox in the style panel.
+
+``` json
+"label": {
+  field": "field_name",
+  "title": "Toggle Label Display",
+  "overflow": true,
+  "display": true,
+  "count": true,
+  "fillColor": "#ee4b2b",
+  "strokeColor": "#fff",
+  "strokeWidth": 3,
+  "minZoom": 9,
+  "maxZoom": 15,
+  "offsetX": -10,
+  "offsetY": 10
+}
+```
+
+### .labels[]
+
+### .theme
+A layer can be styled according to its features' property values. The `theme.type` defines the lookup method for a style to be assigned to the layers default style for a feature.
+
+#### .title
+The theme title will displayed in theme legend or themes dropdown. The `style.themes{}` key will be assigned as name if not implicit. It is recommended to use simple keys for all themes in favour of assigning a theme name for display.
+
+#### .meta
+The meta value will be rendered as innerHTML in legend element below the title.
+
+#### .field / template
+The field which must be assigned as a feature property in the layer data. Depending on the theme type the feature style will be assigned from a lookup in the `theme.cat{}` or `theme.cat_array[]`. A query template will be used in the dataset query if the field matches a `workspace.templates{}` key.
+
+#### .type: "categorized"
+A categorized theme can be used to assign a style object from a `cat{}` where the cat key matches a feature's [field] property value. The cat `.label` can be set for display in the theme legend. Keys must be decoded in order to be matched with field values that contain special characters. e.g. "Red%20%26%20Blue" instead of "Red & Blue".
+
+``` json
+"type": "categorized",
+"field": "colour",
+"cat": {
+  "red": {
+    "label": "Red"
+    "style": {
+      "fillColor": "#f00"
+    }
+  },
+  "green": {
+    "label": "Green"
+    "style": {
+      "fillColor": "#0f0"
+    }
+  },
+  "blue": {
+    "label": "Blue"
+    "style": {
+      "fillColor": "#00f"
+    }
+  }
+}
+```
+
+#### .type: "graduated"
+A graduated theme can be used to assign a style object from a `cat_array[]` entry where feature's [field] property value is below the entry `.value`.
+
+``` json
+"type": "graduated",
+"field": "rank",
+"cat_arr": [
+  {
+    "value": 0,
+    "label": "Nought",
+    "style": {
+      "fillOpacity": 0.1
+    }
+  },
+  {
+    "value": 10,
+    "label": "below 10",
+    "style": {
+      "fillOpacity": 0.3
+    }
+  },
+  {
+    "value": 100,
+    "label": "10 to 100",
+    "style": {
+      "fillOpacity": 0.6
+    }
+  },
+  {
+    "value": 999999999,
+    "label": "above 100",
+    "style": {
+      "fillOpacity": 1
+    }
+  }
+]
+```
+
+#### .type: "distributed"
+A distributed theme will assign style objects from the `.cat_array[]` array in a manner the reduces the likelihood of the same style being applied to neighbouring features. The theme method will distribute each style equally among the layer features.
+
+``` json
+"type": "distributed",
+"cat_arr": [
+  {
+    "fillColor": "red"
+  },
+  {
+    "fillColor": "green"
+  },
+  {
+    "fillColor": "blue"
+  }
+]
+```
+
+### .themes[]
+
+An array of `theme{}` objects can be provided as `layer.style.themes[]`. The first entry will be assigned as `layer.style.theme{}` when the JSON layer is decorated by the MAPP library. Another theme for styling the layer data can be selected from a dropdown in the layer view style drawer.
+
+# Style
+
+## style{}
+
+### .icon{}
+
+#### .type
+
+`type: "target"`
+
+`type: "diamond"`
+
+`type: "dot"`
+
+`type: "svg"`
+
+`type: "template"`
+
+### .icon[]
+The icon style may be providered as an array with the first entry being rendered first and subsequent icon entries being rendered on top.
+
+# Location
+A location is associated with the features that make up a layer. It is possible to get a location from the XYZ Location API by sending a request providing the `locale`, `layer`, and a location's unique ID.
+
+## .infoj[entry]
+The infoj is the term used to describe the information we provide in the left-hand panel of the map window when you click on a geometry. This is an array of objects that make up what the user wishes to see. 
+
+### .field
+
+### .fieldfx
+Fieldfx allows you to alter the value displayed in the infoj. This is particularly useful if you wish to apply formatting to a number, convert values or change the field `"ROUND(numeric_value,2)"`. This can be provided as an SQL query, but must all be provided on a single line. If you wish to provide an SQL query, you must ensure the `WHERE` clause includes `WHERE id= $1`.
+
+```SQL
+SELECT ROUND(numeric_value2,2) FROM table_2 LEFT JOIN table_1 ON t1.id = t2.id WHERE id=$1
+```
+
+### .title
+
+### .inline
+You can display infoj fields as inline using ```inline: true```, which means they will display in a 2x1 grid on the row in the infoj, with the title and field information on the same row. 
+If you do not provide ```inline: true``` it will be set to ```false``` (default) which means they will display underneath the infoj field title. 
+
+### .prefix
+Prefix allows you to add a prefix to the start of the field value in the infoj. This is useful if you are displaying currencies.
+```prefix: '£' ```
+
+### .suffix
+Suffix allows you to add a suffix to the end of the field value in the infoj. This is useful if you are displaying percentages.
+```suffix: '%' ```
+
+### .group
+You can put infoj objects into a group to help break up the information. You must provide a group name to do this, which will be displayed above the first infoj object with that group associated to it.
+
+#### .expanded
+The group drawer will be expanded if any of the entries which are added to a location view group have the `.expanded: true` flag set.
+
+### Hiding Fields
+You may wish to hide fields from display to the user, perhaps they are used just in a report or they are used in a thematic.
+<br> You can also hide fields based on conditions, such as ```skipNullValue``` and ```skipFalsyValue```.
+#### skipEntry
+```skipEntry: true``` will skip this entry from being generated in the ```infoj``` completely. 
+<br> This can be useful for report creation, as we may create ```dataview``` on a ```layer.json``` we wish to refer to in a report.
+
+#### CSS class: display-none
+```class:'display-none'``` will hide the field from the users view using CSS, but in contrast to ```skipEntry``` this field is generated, and just not displayed.
+
+#### Skip Null Values
+```skipNullValue: true``` will skip the display of an infoj field in which the field value is ```null``` or ```NaN``` or is empty.
+The default is ```skipNullValue: false``` meaning these fields with ```null``` or ```NaN``` or empty fields will still be displayed.
+
+#### Skip Falsy Values
+```skipFalsyValue: true``` will skip the display of an infoj field in which the field value is ```0``` or ```false``` or is empty.
+The default is ```skipFalsyValue: false``` meaning these fields with  ```0``` or ```false``` or empty fields will still be displayed.
+
+### .filter
+If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - apply the max and min settings and make sure to apply an index to that field on the table on the database.
+
+#### Numeric
+Creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values. For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+``` json
+"filter": {
+        "type": "numeric",
+        "min": 123.45678,
+        "max": 123456.78
+      }
+```
+
+#### Integer
+Creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values. Only works if the field to be filtered on is of ```type: integer```, For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+``` json 
+"filter": {
+        "type": "integer",
+        "min": 123,
+        "max": 123456
+      }
+```
+
+#### Match
+Creates a free text box that will filter on exactly what is provided in the text box with the database field value.
+<br>By default this will search for your search term only ```search_term```.
+<br> To search for the search term and anything before it, add ```leading_wildcard: true```. This will search for ```%search_term```.
+
+``` json  
+"filter": {
+        "type": "match"
+      }
+```
+
+#### Like
+Creates a free text box that will filter the database field value where the value contains the data provided in the free text box. 
+<br>By default this will search for your search term and a wildcard for anything following it ```search_term%```.
+<br> To search for the search term anywhere in the field, add ```leading_wildcard: true```. This will search for ```%search_term%```.
+
+``` json  
+"filter": {
+        "type": "like"
+      }
+```
+
+#### In
+Returns all distinct values from the database field, removing the need to hard-code them in the configuration. 
+<br>You can also specify to use a dropdown here rather than checkboxes.
+
+``` json  
+"filter": {
+        "type": "in",
+        "distinct": true,
+        "dropdown": true
+      }
+```
+
+#### Datetime
+Provides a filter using a calendar which includes both the date calendar and date time.
+
+``` json  
+"filter": {
+        "type": "datetime"
+      }
+```
+
+### .objectAssignFromField
+This allows you to use a query to build a json_object that can then be passed into an object in the `infoj`.
+
+This is particularly useful if you wish to define the title using values that may change (ie you wish to display the year from a year field that can be updated). 
+
+Here, you first create an `infoj` object to define the title, and set it to display-none (so the user cannot see). This `infoj` object will have a fieldfx to create the json object.
+
+Then, you create a second `infoj` object for the field value (perhaps a count for a year), and assign the objectAssignFromField to this.
+
+This will then assign your title object to the `infoj` object.
+
+If you wish to use the field from this within a filter you will need to provide a label for the filter within the filter block.
+
+``` json 
+{
+  "field": "pass_yr_minus_1_title",
+  "fieldfx": "json_build_object('title',  concat(('April ',(current_year - 2)))",
+  "type": "json",
+  "class": "display-none"
+},
+{
+  "field": "pass_yr_minus_1",
+  "objectAssignFromField": "pass_yr_minus_1_title",
+  "type": "integer",
+  "inline": true,
+  "filter": {
+    "title": "Passengers (past year)",
+    "type": "numeric"
+  }
+}
+```
+
+### .type
 
 #### Key
 ```type: key```  This will add the layer name as a label to the location in the top right of the infoj when you click on the geometry. 
@@ -626,7 +956,6 @@ There are a range of customisation options you can provide, however the minimum 
   "title": "This is a title",
   "css_title": "font-weight:400"
 }
-
 ```
 
 #### Textarea
@@ -816,231 +1145,24 @@ You must provide:
 * ```params``` which contains the ```update_field``` that you wish to store the email address into. 
 * ```params``` which contains the ```include_if_updated``` which is a list of all the fields that IF updated, cause the ```last_change_user``` field to update. <br>Any other fields that are updated, will NOT cause the ```update_field``` to change. 
 
-### Inline
-You can display infoj fields as inline using ```inline: true```, which means they will display in a 2x1 grid on the row in the infoj, with the title and field information on the same row. 
-If you do not provide ```inline: true``` it will be set to ```false``` (default) which means they will display underneath the infoj field title. 
-
-### Fieldfx
-* Fieldfx allows you to alter the value displayed in the infoj. 
-* This is particularly useful if you wish to apply formatting to a number, convert values or change the field ``` "ROUND(numeric_value,2)" ```
-* This can be provided as an SQL query, but must all be provided on a single line.
-* If you wish to provide an SQL query, you must ensure the ```WHERE``` clause includes ```WHERE id= $1```.
-* ``` SELECT ROUND(numeric_value2,2) FROM table_2 LEFT JOIN table_1 ON t1.id = t2.id WHERE id=$1```
-
-### Suffix
-Suffix allows you to add a suffix to the end of the field value in the infoj. This is useful if you are displaying percentages.
-```suffix: '%' ```
-
-### Prefix
-Prefix allows you to add a prefix to the start of the field value in the infoj. This is useful if you are displaying currencies.
-```prefix: '£' ```
-
-### Groups
-You can put infoj objects into a group to help break up the information. 
-* You must provide a group name to do this, which will be displayed above the first infoj object with that group associated to it.
-* On one of the infoj objects with that group, you can provide ```expanded: true```. 
-<br>This will set the group to be expanded automatically, so you can see each entry. 
-<br> By default it will be collapsed.
-``` js
-group: 'Group Name'
-// expanded: true
-```
-
-### Hiding Fields
-You may wish to hide fields from display to the user, perhaps they are used just in a report or they are used in a thematic.
-<br> You can also hide fields based on conditions, such as ```skipNullValue``` and ```skipFalsyValue```.
-#### skipEntry
-```skipEntry: true``` will skip this entry from being generated in the ```infoj``` completely. 
-<br> This can be useful for report creation, as we may create ```dataview``` on a ```layer.json``` we wish to refer to in a report.
-
-#### CSS class: display-none
-```class:'display-none'``` will hide the field from the users view using CSS, but in contrast to ```skipEntry``` this field is generated, and just not displayed.
-
-#### Skip Null Values
-```skipNullValue: true``` will skip the display of an infoj field in which the field value is ```null``` or ```NaN``` or is empty.
-The default is ```skipNullValue: false``` meaning these fields with ```null``` or ```NaN``` or empty fields will still be displayed.
-
-#### Skip Falsy Values
-```skipFalsyValue: true``` will skip the display of an infoj field in which the field value is ```0``` or ```false``` or is empty.
-The default is ```skipFalsyValue: false``` meaning these fields with  ```0``` or ```false``` or empty fields will still be displayed.
-
-### Filter Types
-If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - apply the max and min settings and make sure to apply an index to that field on the table on the database.
-
-#### Numeric
-Creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values. For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
-``` json
-"filter": {
-        "type": "numeric",
-        "min": 123.45678,
-        "max": 123456.78
-      }
-```
-
-#### Integer
-Creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values. Only works if the field to be filtered on is of ```type: integer```, For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
-``` json 
-"filter": {
-        "type": "integer",
-        "min": 123,
-        "max": 123456
-      }
-```
-
-#### Match
-Creates a free text box that will filter on exactly what is provided in the text box with the database field value.
-<br>By default this will search for your search term only ```search_term```.
-<br> To search for the search term and anything before it, add ```leading_wildcard: true```. This will search for ```%search_term```.
-
-``` json  
-"filter": {
-        "type": "match"
-      }
-```
-
-#### Like
-Creates a free text box that will filter the database field value where the value contains the data provided in the free text box. 
-<br>By default this will search for your search term and a wildcard for anything following it ```search_term%```.
-<br> To search for the search term anywhere in the field, add ```leading_wildcard: true```. This will search for ```%search_term%```.
-
-``` json  
-"filter": {
-        "type": "like"
-      }
-```
-
-#### In
-Returns all distinct values from the database field, removing the need to hard-code them in the configuration. 
-<br>You can also specify to use a dropdown here rather than checkboxes.
-
-``` json  
-"filter": {
-        "type": "in",
-        "distinct": true,
-        "dropdown": true
-      }
-```
-
-#### Datetime
-Provides a filter using a calendar which includes both the date calendar and date time.
-
-``` json  
-"filter": {
-        "type": "datetime"
-      }
-```
-
-### ObjectAssignFromField
-* This allows you to use a query to build a json_object that can then be passed into an object in the ```infoj```.
-* This is particularly useful if you wish to define the title using values that may change (ie you wish to display the year from a year field that can be updated). 
-* Here, you first create an ```infoj``` object to define the title, and set it to display-none (so the user cannot see). This ```infoj``` object will have a fieldfx to create the json object.
-* Then, you create a second ```infoj``` object for the field value (perhaps a count for a year), and assign the objectAssignFromField to this.
-* This will then assign your title object to the ```infoj``` object.
-* If you wish to use the field from this within a filter you will need to provide a label for the filter within the filter block. 
-``` json 
-   {
-      "field": "pass_yr_minus_1_title",
-      "fieldfx": "json_build_object('title',  concat(('April ',(current_year - 2)))",
-      "type": "json",
-      "class": "display-none"
-    },
-    {
-      "field": "pass_yr_minus_1",
-      "objectAssignFromField": "pass_yr_minus_1_title",
-      "type": "integer",
-      "inline": true,
-      "filter": {
-        "title": "Passengers (past year)",
-        "type": "numeric"
-      }
-    }
-```
-
-## Editing
+### .edit
 Editing is possible on locations, so the user could for instance alter a field name, add a comment or move a geometry and this would be stored to the database.
-<br>We have two controls for editing available: 
-* If you set ```edit:true``` on fields in a ```layer.json``` file, then by default editing will be toggled on with no way to toggle it off.
-* Adding ```toggleLocationViewEdits: true``` will add a spanner to the location entry that can be toggled for editing. This can be placed either in the ```workspace.json``` file or directly within the ```layer.json``` file. 
-<br> This is particularly useful if any of your fields use formatting or ```fieldfx```.
-<br> This should be used as the default as it is much neater for the user.
 
-### Location Editing 
+Adding `toggleLocationViewEdits: true` will add a spanner to the location entry that can be toggled for editing.
 
-#### Adding New Locations
-Within the ```layer.json``` file adding an `draw` object at the top of the file will allow you to apply editing on the location. 
-<br>This means that you can allow users to add new geometries. 
-```json 
-"draw": {
-    "polygon": {},
-    "circle": {
-        "radiusMax": 10000,
-    },
-    "circle_2pt": {
-        "tooltip": {
-            "metric": "distance"
-        }
-    },
-    "rectangle": {},
-    "line": true,
-    "point": true
-}
-```
+This is particularly useful if any of your fields use formatting or `fieldfx`.
 
-* `polygon' - This allows the user to draw a new polygon onto the layer and save it to the database.
-* 'circle` - This allows the user to draw a new circle onto the layer and save it to the database. <br>You can provide a maximum radius allowed here.
-* `circle_2pt` - This allows the user to draw a circle by clicking two points, with a tooltip of the size of the circle, and save it to the database. 
-* `rectangle` - This allows the user to draw a rectangle and save it to the database. 
-* 'line' - This allows the user to draw a line and save it to the database.
-* 'point' - This allows the user to draw a point and save it to the database. 
+This should be used as the default as it is much neater for the user.
 
-##### Optional Draw Method Parameters
-* `label`- You can provide a label to all of the `draw` methods to specify the label that will be used for the button instead of the default. 
-``` json 
-"draw": {
-    "polygon": {
-        "label":"Add New Polygon"
-    }
-}
-```
-* `defaults`- You can provide the `defaults` object to all of the `draw` methods to specify a field or fields on the database that should be updated when a new location is added of that type. <br>A use case for this would be a Catchment Statistics layer that allowed the user to draw circles, polygons or rectangles - and you wish to theme on the type of geometry added. 
-``` json
-"draw": {
-    "polygon": {
-        "defaults": {
-            "field": "polygon"
-        }
-    },
-    "circle": {
-        "defaults": {
-            "field": "circle"
-        }
-    }
-}
-```
-
-#### Deleting Locations
-* To delete locations, we must provide `deleteLocations: true` to the layer. 
-* This will add a bin icon to the location toolbar when added selected. 
-* Allowing you to remove the geometry. 
-
-### Location Info Editing 
-It is also possible to edit field values within a location, and save these to the database. 
-<br>To do this, within the `infoj` object for that particular field, we add `edit: true`. 
-<br>This will allow the user to edit, and when they finished if the press the cloud icon then changes will be stored into the database.
+It is also possible to edit field values within a location, and save these to the database.
 
 ``` json 
-  "infoj": [
-    {
-      "field": "field_name",
-      "title": "Field Name",
-      "inline": true,
-      "edit": true
-    }
-  ]
+"edit": true
 ```
 
 #### Modifying Geometry
-* If you wish to edit geometry, then we must specify this in the `edit` object. 
+If you wish to edit geometry, then we must specify this in the `edit` object.
+
 ``` json 
   "infoj": [
      {
@@ -1054,10 +1176,12 @@ It is also possible to edit field values within a location, and save these to th
     }
   ]
 ```
+
 ##### ModifyBtnOnly
 * When you edit a geometry, you open up a panel to click modify geometry and then an extra button. 
 * To avoid this, you can specify `ModifyBtnOnly` as true, which will give the user a single click to modify geometries.
 * The added benefit of this is that you can control the label defined on the button, giving the user a tailored label rather than the default 'Modify Geometry'.
+
 ``` json
 "edit": {
     "geometry": true,
@@ -1067,7 +1191,7 @@ It is also possible to edit field values within a location, and save these to th
 }
 ```
 
-### Dependents
+### .dependents
 Dependents allow us to set certain fields to be updated when another is edited. 
 <br>For instance, if the user can edit `type: geometry` we may wish to set the `type: pin` as a dependent, so that the pin is always shown in the correct location. 
 <br> We also set `dependents` on a field that is not editable by the user, but will be edited via a trigger on the database side.
@@ -1085,12 +1209,12 @@ Dependents allow us to set certain fields to be updated when another is edited.
     },
 ```
 
-## Layer Dataview
+# Dataviews
 A Layer Dataview (chart or table) is linked to a particular layer. Here the query used to create the dataview would likely select all rows from the table associated with the layer.
 
 These Layer Dataviews are created within the `dataviews` object in the `layer.json` file.
 
-### Table Dataview
+## Table [dataview]
 A Table Dataview returns a table to the `tabview`. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
 
 ```json 
@@ -1211,6 +1335,7 @@ This returns a free text box for filtering.
 The field to use this on must be of type `bigint`.
 This returns two input boxes Min and Max for date filtering.
 A full list of formatterParams for dates can be found [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat).
+
 ``` json 
 {
     "title": "Field",
@@ -1227,7 +1352,7 @@ A full list of formatterParams for dates can be found [here](https://developer.m
 }
 ```
 
-### Chart Dataview
+## Chart [dataview]
 A Chart Dataview returns a table to the ```tabview```. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.
 
 ```json 
@@ -1254,293 +1379,6 @@ Here we can provide:
 * ```queryparams``` - This provides the parameters you wish to pass to a query. 
 <br> You can provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. <br> This requires the SQL query to contain ```FROM ${table}``` to ensure it only returns information from the relevant table location.
 <br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
-
-## Style
-The style object allows us to provide thematics, geometry styling and labelling to the map geometry.
-
-### Default 
-A default styling can be provided which will be used if a geometry does not meet the criteria for any thematic, or no thematic is defined.
-``` json
- "default": {
-            "fillColor": "#d9d9d9",
-            "fillOpacity": 0.5,
-            "strokeWidth": 0.01,
-            "strokeColor":"#d9d9d9"
-        }
-```
-
-### Highlight
-A highlight styling can be provided which is used when you hover over a geometry. This is useful to let the client know which geometry they are selecting. 
-
-For polygons we recommend using a ```fillColor``` and ```strokeWidth```
-``` json  
- "highlight": {
-            "fillColor": "#DBD56E",
-            "strokeColor": "#000",
-            "strokeWidth":1,
-            "fillOpacity": 0.7
-        }
-```
-
-For points we recommend using a ```scale```
-``` json  
-    "highlight": {
-            "scale": 1.3
-        }
-```
-
-### Cluster
-This is relevant only for layers that can cluster. You can provide a cluster style that is used when clustering points on the map.<br>If the default styling is an SVG and the cluster as a non-SVG, make sure to add ```svg: null``` to the ```cluster``` object to allow this.<br>You can provide `clusterScale: null` if you wish for the cluster to be a single size, and not resize based on how many points are within it. 
-``` json
-"cluster": {
-            "fillColor": "#0090C1",
-            "clusterScale": 0.8
-}
-```
-### Template Lookup for Fieldfx Equivalent 
-Within the style object we can also use a `template` lookup from the `workspace.json` to do the equivalent of a `fieldfx`.
-This is configured using `field: template_name`. Where `template_name` exists as in the `workspace.json`.
-This allows us to select a different field, round a field or perhaps ensure that null values are set to 0 as `fieldfx:"coalesce(field_name,0)"`
-
-### Style Types
-There is a range of types we can provide to ```cluster``` layers, that will alter the shape displayed on the map.
-
-#### Target
-* ```type: target``` - This will draw a circle onto the map.
-
-#### Diamond
-* ```type: diamond``` - This will draw a diamond onto the map.
-
-#### Dot
-* ```type: dot``` - This will draw a dot onto the map.
-
-#### SVG
-* ```type: svg``` - This will allow you to draw an svg onto the map. 
-```  json 
-    "style": {
-              "svg": "https://geolytix.github.io/MapIcons/brands_2023/brands/brand.svg"
-            }
-```
-* You can also stack multiple SVG icons, so you can provide a background and foreground SVG. 
-```  json 
-    "style": {
-              "icon": [
-                {
-                  "svg": "https://geolytix.github.io/MapIcons/background.svg"
-                },
-                {
-                  "svg": "https://geolytix.github.io/MapIcons/foreground.svg"
-                }
-              ]
-            }
-```
-
-#### Template
-* This requires a `svg_templates` object in the `workspace.json` file, that contains the URL and a key to the SVG you wish to use. 
-``` json
- "svg_templates": {
-        "template_pin": "https://geolytix.github.io/MapIcons/pins/pink_master_pin.svg"
-      }
-```
-* ```type: template``` - This will allow you to substitute the properties of an SVG defined in the ```svg_templates``` section of the ```workspace.json``` file.
-``` json 
-     "style": {
-              "type": "template",
-              "template": "pin",
-              "substitute": {
-                "#FF69B4": "#006BFF"
-              }
-            }
-```
-Here we provide: 
-* ```type: template``` 
-* ```"template": "pin"``` - Which will point at the pin entry in the ```svg_templates``` section of the ```workspace.json``` 
-* ```"substitute"``` - Which we say the hex colour we want to substitute, and then what we want to change it to. <br> This is useful as it allows us to have one SVG that can be edited in the configuration. 
-
-### Labels
-You can provide a label for geometries on a layer, which is accessed via the checkbox in the style panel.
-``` jsonc 
-   "label": {
-            "field": "field_name", // "field": "concat(field_name, field_type)"
-            "template": "stores_label", // needs to be in workspace file
-            "title": "Toggle Label Display",
-            "overflow": true,
-            "display": true,
-            "count": true,
-            "fillColor": "#ee4b2b",
-            "strokeColor": "#fff",
-            "strokeWidth": 3,
-            "minZoom": 9,
-            "maxZoom": 15,
-            "offsetX": -10,
-            "offsetY": 10
-        },
-```
-
-* ```field: 'field_name'``` will provide a single field as the label. 
-* ```display: true``` will set the label to display automatically. 
-* ```title``` will provide the label displayed on the checkbox, if not provided then the default is 'Display labels'.
-* ```overflow: true``` for use on ```format: mvt``` layers, this will allow labels to expand beyond the polygon boundaries. 
-* ```minZoom``` will provide the minimum zoom of the map required to display labels.
-* ```maxZoom``` will provide the maximum zoom of the map required to display labels.
-* ```count: true``` for use on ```format: cluster``` layers, this will add a count of the points within a cluster as the label.
-* ```fillColor``` will provide the label colour.
-* ```strokeColor``` will provide the label highlight colour.
-* ```strokeWidth``` will provide the stroke highlight width around the label.
-* ```offsetY``` will move the label on the Y axis. <br>A negative value will move the label up from the centre of the geometry. <br>A positive value will move the label down from the centre of the geometry.
-* ```offsetX``` will move the label on the X axis. <br>A negative value will move the label left from the centre of the geometry. <br>A positive value will move the label right from the centre of the geometry.
-
-#### MVT Layers Labels
-* You can provide an SQL query directly to the `field`, such as `"field": "concat(field_name, field_type)"`. 
-* You CANNOT use `template` - so you must provide the SQL query using the `field` key. 
-
-#### Cluster and Geojson Layers Labels
-* You CANNOT provide an SQL query directly to the `field`, and instead need to use a `template` if you wish to display multiple fields or change the displayed fields. 
-* This `template` should be provided in the `templates` section of the `workspace.json` file, e.g. `"template": "concat(field_name, field_type)"`.
-
-### Themes
-The themes object allows us to provide a list of thematics to style on. 
-Theme types available for use: 
-* ```type: categorized``` - For categoric (text) breaks in the data
-* ```type: graduated``` - For graduated (numeric) breaks in the data
-* ```type: distributed``` - For styling neighbouring geometries in different colours
-
-#### Meta Tag 
-Within each thematic option we can provide a ````meta: "Text to Display"````. <br> This will provide a description to the user of the thematic style, and allows extra information to be given. 
-``` json 
-  "themes": {
-              "Retail - Simple": {
-                "type": "categorized",
-                "meta": "Text to Display",
-                "field": "retailer",
-                "cat": {
-                  "A": {
-                    "style": {
-                      "svg": null,
-                      "type": "target",
-                      "fillColor": "#ffbf45",
-                      "layers": {
-                        "0.875": "#fa6f08",
-                        "0.75": "#ef3c11",
-                        "0.625": "#001f79",
-                        "0.5": "#02bee3",
-                        "0.25": "ffffff"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-```
-
-#### Categorized Themes
-Categorized themes are used for categoric data, often this will be a list of distinct text values from a field on the database. 
-``` json
-"themes": {
-            "Theme Name": {
-                "type": "categorized",
-                "field": "field_name",
-                "cat": {
-                    "Text 1": {
-                        "style": {
-                            "fillColor": "#8dd3c7"
-                        }
-                    },
-                    "Text 2": {
-                        "style": {
-                            "fillColor": "#ffffb3"
-                        }
-                    },
-  "Text 2": {
-                        "style": {
-                            "fillColor": "#ffffb3"
-                        }
-                    },
-                     "Text 2%20%26%203": {
-                        "label": "Text 2 & 3",
-                        "style": {
-                            "fillColor": "#ffffb3"
-                        }
-                    }
-                }
-            }
-        }
-```
-Here we provide: 
-* ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
-* ```field: 'field_name'``` which is the field we wish to theme on.
-* ```cat``` which is an object of distinct categoric themes. 
-* Within ```cat``` we provide distinct categoric themes, and a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth``` and a ```label```. 
-
-Please remember categoric values CANNOT have `&` within them, however we can replace this with `%26` and then use a label to display the `&`.
-<br>If the categoric values contains ' & ', this must be fully encoded using `%20` for spaces, and `%26` for the `&`. 
-<br>So, 'Hello & Goodbye' would need to 'Hello%20%26%20Goodbye'.
-<br> For encoding values for all special characters see [here](https://www.w3schools.com/tags/ref_urlencode.ASP).
-
-#### Graduated Themes
-Graduated themes are used for numeric data, where we provide the numeric breaks for the thematic.
-``` json
- "themes": {
-      "Theme Name": {
-        "type": "graduated",
-        "field": "field_name",
-        "cat_arr": [
-          {
-            "value": 0,
-            "label": "0 to 8k",
-            "style": {
-              "fillColor": "#053061",
-              "fillOpacity": 0.5
-            }
-          },
-          {
-            "value": 8000,
-            "label": "8 to 15k",
-            "style": {
-              "fillColor": "#2166ac",
-              "fillOpacity": 0.5
-            }
-          }
-        ]
-      }
-    }
-```
-Here we provide: 
-* ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
-* ```field:'field_name'``` which is the field we wish to theme on.
-* ```cat_arr``` which is an array of ```value```, ```label``` and a ```style``` for each break.
-* Within ```cat_arr``` we provide values for breaks, and a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth``` and a ```label```. 
-
-#### Distributed Themes
-A distributed theme allows us to ensure that neighbouring geometries are displayed in different colours to the user. 
-``` json
-	"themes": {
-			"Theme Name": {
-				"type": "distributed",
-				"field": "field_name",
-				"cat_arr": [
-					{
-						"fillColor": "#E57373"
-					},
-					{
-						"fillColor": "#AB47BC"
-					},
-					{
-						"fillColor": "#5C6BC0"
-					},
-					{
-						"fillColor": "#29B6F6"
-					}
-				]
-			}
-           }
-```
-Here we provide: 
-* ```Theme Name``` which is what will be displayed to the user in the thematic dropdown on MAPP.
-* ```field:'field_name'``` which is the field we wish to theme on (this doesn't actually do anything here as it uses the geometries instead of a field).
-* ```cat_arr``` which is an array of ```style``` for each geometry.
-* Within ```cat_arr``` we provide a ```style``` for each. This can include ```fillColor```,```fillOpacity```,```strokeColor```, ```strokeWidth```. 
-
 
 # Configuration Changes in Releases
 This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
@@ -1698,15 +1536,6 @@ The `"maxZoom": 10` is optional but sets a limit on how close to zoom in to loca
   }
 }
 ```
-
-#### Proxy Removal
-The Proxy module has been removed. <br>To check if this exists in your application, just search for 'proxy' in your files. If this exists you will need to rewrite where it is used (using a plugin).
-
-Calls to third-party APIs now require an `apiKey` to work without proxy. 
-Previously the `"type": "isoline_here"` method worked with proxy, so now in both the `type` and `draw` method for this you must provide the `apiKey`. Previously the `"type": "streetview "` method worked with proxy, so now you must provide the `apiKey`. The streetview entry requires a Google key.
-
-#### Cluster Layer Fade 
-Cluster layers now support a fade value, which can be `true` or can be set to a numeric value in milliseconds.
 
 ### v4.4.0 [11/05/2023]
 
@@ -2222,12 +2051,3 @@ This allows you to add an infoj entry that will set the email address of the cli
   "include_if_updated": ["site_name","comments"]
 }
 ```
-
-More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration/#update-entry)
-
-#### Removed build files 
-Build library files were removed from the directory to reduce conflicts in Pull Requests. The library files can be build with the esbuild `_build` script defined in the package file. This script can be executed with `npm run _build`.
-
-### v4.0.0 [18/11/2022]
-
-This is the new framework version we will build all new instances on - V1,V2,V3 of the framework are no longer maintained.
