@@ -112,35 +112,62 @@ The `.minZoom` integer value will limit the mapview's minimum zoom level. The re
 The `.maxZoom` integer value will limit the mapview's maximum zoom level. The relevant mapview zoom control will be disabled if the MinZoom level is matched by the current viewport.
 
 ### .gazetteer{}
-The Gazetteer is the location in which you search (the magnifying glass on the left-hand panel).
+A gazetteer can be configured for a locale to provide a query tool for locations referenced by a location property matching a search term. The mapp.ui library provides an input interface to display the gazetteer query response in a dropdown for selection.
 
-#### .datasets[]
-You can provide a datasets array to the gazetteer object which will allow you to select fields that the user can search on from configurable layers within the instance.
+#### .layer
+A `layer` must be referenced by its `mapview.layers` key in order to query and get a location from the layer. Any current [layer] filter as well as role restrictions will apply.
 
-``` json 
+#### .qterm
+The `qterm` defines the field which will be queried for the search term.
+
+```json
 "gazetteer": {
-"datasets": [
-  {
-    "layer": "layer_name",
-    "qterm": "name",
-    "maxZoom": 10
-  }
-]
+  "layer": "retailpoints",
+  "qterm": "store_name"
 }
 ```
+Optional configuration keys are:
 
-* `layer` is the layer name used within the locale
-* `qterm` is the field to search on. 
-* `maxZoom` is the limit that will zoom into the location when selected via the gazetteer.
-* By default this will search for your search term and a wildcard for anything following it ```search_term%```.
-* To search for the search term anywhere in the field, add ```leading_wildcard: true```. This will search for ```%search_term%```.
-* To alter the value displayed a fieldfx can be used e.g. ```concat(field_one, ',', field_two)```
-* Adding ```leading_wildcard: true``` after an altered label allows searching on either term
+#### .table
+Query this `table` instead of the layer table.
 
-#### 3rd party [plugin] gazetteer
+#### .placeholder
+Set the gazetteer input placeholder. Can not be set within `.datasets[]`.
+
+#### .label
+The field which will be returned in the results. By default this is the `qterm`, however it is possible to query one field but display a different field as label in the gazetteer results.
+
+#### .title
+The title is shown next to the records in the gazetteer results. The title tag will default to `layer.name`, or `provider` is not implicit.
+
+#### .leading_wildcard
+Whether the SQL search term should be prefixed with a wildcard [%].
+
+#### .limit
+Limits the maximum number of results per search/dataset. Defaults to 10.
+
+#### .provider [plugin]
 It is possible to enable external gazetteer services through plugins. These services may require API keys and are documented in their respective plugin documentation.
 
-Plugins for access to Google [Places] and Mapbox [Geocoding] are available in the MAPP repository.
+Plugins for access to [Google [Places]](https://github.com/GEOLYTIX/mapp/blob/main/plugins/googleMaps.md) and [Mapbox [Forward-Geocoding]](https://github.com/GEOLYTIX/mapp/blob/main/plugins/gazetteer_mapbox.md) are available in the MAPP repository.
+
+A new location is being created from the external gazetteer response. The `gazetteer.layer` and `qterm` will be ignored for provider queries.
+
+#### .datasets[]
+Additional queries are made for each dataset defined in the datasets array. A `placeholder` or `provider` can not be defined in a dataset. The `layer` and `limit` parameter will be taken from the gazetteer configuration if not implicit in the dataset configuration.
+
+```json
+"gazetteer": {
+  "layer": "retailpoints",
+  "qterm": "store_name",
+  "leading_wildcard": true,
+  "limit": 5,
+  "datasets": [{
+    "title": "Postcode"
+    "qterm": "postcode"
+  }]
+}
+```
 
 ### .roles{}
 The `locale.roles{}` defines which user roles have access to a locale. A role is referenced by its key in the roles{} object. A role key prefixed with an exlamation mark indicates a negated role. The role expression applies to all users which do not have the negated role.
