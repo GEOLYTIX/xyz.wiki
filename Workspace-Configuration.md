@@ -174,6 +174,9 @@ Additional queries are made for each dataset defined in the datasets array. A `p
 ## .roles{}
 The `locale.roles{}` defines which user roles have access to a locale. A role is referenced by its key in the roles{} object. A role key prefixed with an exlamation mark indicates a negated role. The role expression applies to all users which do not have the negated role.
 
+## .locator
+The `.locator:true` flag can be set to add a locator button to the MAPP default view button column.
+
 ## .plugins[]
 Plugins are javascript modules which are loaded and executed from src strings in the `locale.plugins[]` array.
 
@@ -235,6 +238,29 @@ By default all location [infoj] entries with an edit key are editable. Setting t
 Role objects within the `layer.roles{}` define which user roles have access to a layer. Any role object referenced by its key in the `mapp.user.roles[]` array will be merged with the JSON layer when the layer is decorated by the MAPP library. Likewise any negated role object will be merged if the user does not have the referenced role.
 
 A `.filter{}` object can be defined within a role. This filter will always be applied by any query which references the layer.
+
+```json
+"roles": {
+  "foo": null,
+  "!point": {
+    "draw": {
+      "polygon": true
+    }
+  },
+  "draw_role": {
+    "draw": {
+      "point": true
+    }
+  },
+  "fascia_filter": {
+    "filter": {
+      "fascia": {
+        "in": ["Budgens", "Waitrose"]
+      }
+    }
+  }
+}
+```
 
 ## .filter{}
 The `layer.filter{}` object will be created if undefined when a layer is decorated.
@@ -398,18 +424,40 @@ A `.label` value can be assigned to each drawing method. The label will be displ
 ```
 
 ### .point
+Creates a single point geometry.
+There are no additional configuration keys for the point geometry draw interaction.
 
 ### .line
+Creates a single linestring geometry.
 
 ### .polygon
+Creates a single polygon geometry.
 
 ### .rectangle
+Creates a single rectangular polygon by defining two opposing corner points.
 
 ### .circle_2pt
+Creates a single circular polygon by defining the centre and a point on the circle edge.
 
 ### .circle
+Creates a single circular polygon from a centre point and parameters that describe the extent of the circle.
+Default params for the circle configuration panel can be overwritten.
+
+```json
+"circle": {
+  "units": "meter",
+  "radius": 100,
+  "radiusMin": 1,
+  "radiusMax": 1000
+}
+```
 
 ### .locator
+Creates a single point geometry on the current locator position.
+There are no additional configuration keys for the rectangle geometry draw interaction.
+
+### .[custom]{} layer.draw plugin
+A custom draw method can be created by assigning the method to `mapp.ui.elements.drawing{}`.
 
 ## .format
 The `layer.format` defines the nature of a layer when being added to a mapview and decorated.
