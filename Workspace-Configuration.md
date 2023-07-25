@@ -146,6 +146,9 @@ Whether the SQL search term should be prefixed with a wildcard [%].
 #### .limit
 Limits the maximum number of results per search/dataset. Defaults to 10.
 
+#### .maxZoom
+Limits the zoom level when setting the mapview viewport for a location from a gazetteer search. 
+
 #### .provider [plugin]
 It is possible to enable external gazetteer services through plugins. These services may require API keys and are documented in their respective plugin documentation.
 
