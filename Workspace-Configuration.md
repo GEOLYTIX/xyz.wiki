@@ -71,15 +71,14 @@ Each object referenced by its key in the `workspace.locales{}` object represents
 
 Available locales are listed for access in a dropdown in the default MAPP view. Without specifying a `locale` URL parameter.
 
-## Locale
-
+# Locale
 A locale defines the functional and geographical extent of a mapview. A locale JSON object can be retrieved from the Workspace API and must be passed to the _MAPP.Mapview_ decorator with the params argument. The default script will check whether any of the locale keys match MAPP.plugins and provide the mapview as well as the key argument to the plugin method.
 
-### .name
+## .name
 
 A locale is referenced by it's `key`. A `name` can be defined for display in the locales dropdown. The locale key is assigned as name if undefined. 
 
-### .extent{}
+## .extent{}
 
 The locale `extent` defines the geopgraphic limits of the mapview. It is not possible to pan the viewport outside the defined extent. The extent will also limit the min zoom. It is not possible to zoom out to a level where the viewport would exceeed the extent. The mapview beyond the extent will covered with a shade if the `mask` flag is set in the extent configuration.
 
@@ -93,7 +92,7 @@ The locale `extent` defines the geopgraphic limits of the mapview. It is not pos
 }
 ```
 
-### .view{}
+## .view{}
 
 The centre of the mapview view[port] will be set to the fit the locale extent. The `view` can be set to an implicit `lat`, `lng`, and `z`.
 
@@ -105,19 +104,19 @@ The centre of the mapview view[port] will be set to the fit the locale extent. T
 }
 ```
 
-### .minZoom
+## .minZoom
 The `.minZoom` integer value will limit the mapview's minimum zoom level. The relevant mapview zoom control will be disabled if the MinZoom level is matched by the current viewport.
 
-### .maxZoom
+## .maxZoom
 The `.maxZoom` integer value will limit the mapview's maximum zoom level. The relevant mapview zoom control will be disabled if the MinZoom level is matched by the current viewport.
 
-### .gazetteer{}
+## .gazetteer{}
 A gazetteer can be configured for a locale to provide a query tool for locations referenced by a location property matching a search term. The mapp.ui library provides an input interface to display the gazetteer query response in a dropdown for selection.
 
-#### .layer
+### .layer
 A `layer` must be referenced by its `mapview.layers` key in order to query and get a location from the layer. Any current [layer] filter as well as role restrictions will apply.
 
-#### .qterm
+### .qterm
 The `qterm` defines the field which will be queried for the search term.
 
 ```json
@@ -128,35 +127,35 @@ The `qterm` defines the field which will be queried for the search term.
 ```
 Optional configuration keys are:
 
-#### .table
+### .table
 Query this `table` instead of the layer table.
 
-#### .placeholder
+### .placeholder
 Set the gazetteer input placeholder. Can not be set within `.datasets[]`.
 
-#### .label
+### .label
 The field which will be returned in the results. By default this is the `qterm`, however it is possible to query one field but display a different field as label in the gazetteer results.
 
-#### .title
+### .title
 The title is shown next to the records in the gazetteer results. The title tag will default to `layer.name`, or `provider` is not implicit.
 
-#### .leading_wildcard
+### .leading_wildcard
 Whether the SQL search term should be prefixed with a wildcard [%].
 
-#### .limit
+### .limit
 Limits the maximum number of results per search/dataset. Defaults to 10.
 
-#### .maxZoom
+### .maxZoom
 Limits the zoom level when setting the mapview viewport for a location from a gazetteer search. 
 
-#### .provider [plugin]
+### .provider [plugin]
 It is possible to enable external gazetteer services through plugins. These services may require API keys and are documented in their respective plugin documentation.
 
 Plugins for access to [Google [Places]](https://github.com/GEOLYTIX/mapp/blob/main/plugins/googleMaps.md) and [Mapbox [Forward-Geocoding]](https://github.com/GEOLYTIX/mapp/blob/main/plugins/gazetteer_mapbox.md) are available in the MAPP repository.
 
 A new location is being created from the external gazetteer response. The `gazetteer.layer` and `qterm` will be ignored for provider queries.
 
-#### .datasets[]
+### .datasets[]
 Additional queries are made for each dataset defined in the datasets array. A `placeholder` or `provider` can not be defined in a dataset. The `layer` and `limit` parameter will be taken from the gazetteer configuration if not implicit in the dataset configuration.
 
 ```json
@@ -172,62 +171,20 @@ Additional queries are made for each dataset defined in the datasets array. A `p
 }
 ```
 
-### .roles{}
+## .roles{}
 The `locale.roles{}` defines which user roles have access to a locale. A role is referenced by its key in the roles{} object. A role key prefixed with an exlamation mark indicates a negated role. The role expression applies to all users which do not have the negated role.
 
-### .plugins[]
-Plugins are additional functionality we can provide to MAPP to produce different outputs.
+## .plugins[]
+Plugins are javascript modules which are loaded and executed from src strings in the `locale.plugins[]` array.
 
-#### Plugin Types
-There are 3 main types of plugins: 
-* Mapview Plugins - these plugins work on the initial load of MAPP (for example adding a new button to the button drawer on the main MAPP display).<br>They can be signified by the reference to mapview in the parameters of the plugin.
-``` js
- MAPP.plugins.plugin_name= (options, mapview) => {}
-```
-* Layer Plugins - these plugins work on a layer on MAPP (for example adding an icon scale slider to the layer panel on MAPP).
-<br>They can be signified by the reference to entry in the parameters of the plugin.
-``` js
-  MAPP.ui.layers.panels.plugin_name= (layer) => {}
-```
-* Entry Plugins - thse plugins work on individual location entries, so when you click on a location and open up the infoj (for example adding a 'Run Model' button to an entry). They can be signified by the reference to entry in the parameters of the plugin.
-
-``` js
- MAPP.ui.locations.entries.plugin_name= (entry) => {}
+```json
+"plugins": ["path/script.js"]
 ```
 
-#### How to Call Plugins
-The ```plugins``` array is used to provide an array of plugins to the locale.
-<br>This must be provided inside the `workspace.json` file either as a default `plugins` array outside of a locale, or a separate `plugins` array within every locale you are creating. <br>You can also provide both a default list, and then merge extra plugins within each locale.
+## .[custom]{} mapview plugin
+The MAPP default view script checks any locale keys against the `mapp.plugins{}` after a locale is used to initialise the mapview, but *before* layers are added to the mapview. The [custom] locale key-value is provided as first argument to the plugin method, and the mapview itself is provided as second argument.
 
-``` json 
-"plugins": ["path_to_plugins/plugin_name.js"] 
-```
-
-#### Mapview Plugins
-Mapview plugins are called directly within the locale of that instance. These may require parameters to be provided too, or may just need an empty object. 
-``` json 
-   "plugin_name": {
-        "title": "Plugin"
-      }
-```
-
-#### Layer Plugins
-Layer plugins are called within the layer object within the locale of that instance. These may require parameters to be provided too, or may just need an empty object. 
-``` json
- "icon_scaling": {}
-```
-The example provided above generates a panel on the layer for scaling the icons shown on MAPP.
-
-#### Entry Plugins
-Entry plugins are called within the ```layer.json``` file within the ```infoj```. Entry plugins are called using the ```type``` key, with the value being set as the name of the plugin. Any parameters can also be provided here.
-``` json
- {
-          "group": "Infoj Group",
-          "type": "plugin_name"
- }
-```
-
-### .svg_templates{}
+## .svg_templates{}
 SVG templates defined in the `locale.svg_templates{}` are cached as string values available for parameter substitution through the svgSymbols utility.
 
 ``` json
@@ -236,7 +193,7 @@ SVG templates defined in the `locale.svg_templates{}` are cached as string value
 }
 ```
 
-### .layers{}
+## .layers{}
 
 Only layers within the `locale.layers{}` object are available within the context of a locale being used to initialise a mapview.
 
@@ -420,6 +377,9 @@ Instead of the `layer.geom` a `layer.geoms{}` configuration object can be assign
 
 ## .srid
 The SRID/EPSG projection code for the layer geometry field.
+
+## .[custom]{} layer plugin
+Any layer keys are checked against the `mapp.plugins{}` and `mapp.layer{}` methods when a layer is decorated. The decorated layer object which must have a mapview property is provided as only argument to the plugin/layer method.
 
 ## .deleteLocations
 The `deleteLocations: true` flag indicates whether a location can be deleted from the layer's dataset.
