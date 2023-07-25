@@ -489,7 +489,7 @@ The `cluster.label` field will be displayed in the popup to get a location from 
 ```
 
 ## .style{}
-The style object allows us to provide thematics, geometry styling and labelling to the map geometry.
+The style object defines how layer features are styled.
 
 ### .default{}
 The default style will be applied to every feature in a dataset. Other style objects will be assigned to this default style before sending the style object to the feature render.
@@ -517,7 +517,7 @@ A highlight styling can be provided which is used when you hover over a geometry
 ```
 
 ### .cluster{}
-This is relevant only for layers that can cluster. You can provide a cluster style that is used when clustering points on the map.
+The cluster style is applied to features which account for multiple locations in close proximity which form a location cluster.
 
 If the default styling is an SVG and the cluster as a non-SVG, make sure to add `svg: null` to the cluster object to allow this. You can provide `clusterScale: null` if you wish for the cluster to be a single size, and not resize based on how many points are within it.
 
@@ -646,7 +646,6 @@ A distributed theme will assign style objects from the `.cat_array[]` array in a
 ```
 
 ### .themes[]
-
 An array of `theme{}` objects can be provided as `layer.style.themes[]`. The first entry will be assigned as `layer.style.theme{}` when the JSON layer is decorated by the MAPP library. Another theme for styling the layer data can be selected from a dropdown in the layer view style drawer.
 
 # Style
@@ -821,7 +820,8 @@ If you wish to use the field from this within a filter you will need to provide 
 }
 ```
 
-### .type
+### .type:"[custom]"{} location entry plugin
+A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These entry methods behave the same as any entry method and will receive the entry itself as only argument. The location, layer, and mapview can all be inferred from the entry object.
 
 #### Key
 ```type: key```  This will add the layer name as a label to the location in the top right of the infoj when you click on the geometry. 

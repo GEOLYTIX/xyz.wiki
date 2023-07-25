@@ -87,9 +87,55 @@ A collection of Postgres database connections can be defined as DBS_* environmen
 ```
 
 ### KEY_CLOUDFRONT
-
 A key is required to created signed requests for a private Cloudfront CDN. A *.pem key file must be placed in the repository root. The name of the key file must match the `KEY_CLOUDFRONT` value.
 
 ### LOGS
+A comma seperated string of log keys. Every log point provides a key with the message to be logged. Only if the key is found in the split LOGS env will the message be logged.
 
-A comma seperated string of terms for the [logger](https://github.com/GEOLYTIX/xyz/wiki/XYZ#logger) utility.
+```json
+"LOGS": "req,req_url,query_params,query,view-req-url,mvt,saml_response,mailer,templates,workspace"
+```
+
+* **req**: Logs the request object from the API module.
+* **req-url**: Logs the req.url from the API module.
+* **query_params**: Logs the req.params object from the query module.
+* **query**: Logs the query object from the query module.
+* **view-req-url**: Logs the req.url from the view module.
+* **mvt**: Logs the z/x/y of the requested tile from the MVT module.
+* **saml_response**: Logs the saml_response from the service provider assertion in the SAML module.
+* **mailer**: Logs the transporter result from the mailer module.
+* **templates**: Logs an array of loaded template keys and whether the load has been resolved or rejected from workspace.templates module.
+* **workspace**: Logs whether the workspace has been cached and how long the process took from the workspace module.
+
+### LOGGER
+By default logs are written to the stdout of the node process. Connection details can be provided in the LOGGER env to write the log messages to an external store.
+
+#### Logflare
+The `apikey` and `source` must be provided in order to send logs to Logflare.
+
+```json
+"LOGGER": "logflare:apikey=***&source=***-***-***-***-***"
+```
+
+#### Postgres
+For logging to a PostgreSQL dbs a corresponding `DBS_*` env must be set.
+
+The account for the dbs connection string must have write permission.
+
+The table schema for logging in PostgreSQL must be like so:
+
+```SQL
+CREATE TABLE IF NOT EXISTS table_name
+(
+   process varchar,
+   datetime bigint,
+   key varchar,
+   log text
+);
+```
+
+The `dbs` and `schema.table` must be provided as parameters in the LOGGER env.
+
+```
+"LOGGER": "postgresql:dbs=NEON&table=schema.table_name"
+```
