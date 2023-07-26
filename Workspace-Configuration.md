@@ -575,16 +575,44 @@ If the default styling is an SVG and the cluster as a non-SVG, make sure to add 
 }
 ```
 
-### .label
-You can provide a label for geometries on a layer, which is accessed via the checkbox in the style panel.
+### .label{}
+Label can be used to display feature properties as text elements in the mapview.
+
+#### .title
+The `label.title` will be displayed in the dropdown to switch the label or as title for the display toggle with a single label.
+
+#### .display
+Whether the label is displayed by default.
+
+#### .field
+The feature property to be displayed as label.
+
+#### .count
+Whether the location count should be displayed on cluster features which do not have a single property value.
+
+#### .font
+The size and font family to use. Defaults to `"12px sans-serif"`.
+
+#### .fillColor
+The font colour.
+
+#### .strokeColor & .strokeWidth
+The colour and width of a halo for the text.
+
+#### .minZoom & .maxZoom
+Limits the zoom level range at which the label can be displayed.
+
+#### .offsetX & .offsetY
+The offset of the text from the feature geometry [centre].
 
 ``` json
 "label": {
-  field": "field_name",
+  "field": "name",
   "title": "Toggle Label Display",
-  "overflow": true,
   "display": true,
+  "overflow": true,
   "count": true,
+  "font": "12px sans-serif",
   "fillColor": "#ee4b2b",
   "strokeColor": "#fff",
   "strokeWidth": 3,
@@ -595,10 +623,13 @@ You can provide a label for geometries on a layer, which is accessed via the che
 }
 ```
 
-### .labels[]
+### .labels{}
+A label with the key matching a `style.label` string will be assigned as default, otherwise the first of multiple `style.labels{}` will be assigned as `style.label{}` when the layer is decorated.
 
 ### .theme
 A layer can be styled according to its features' property values. The `theme.type` defines the lookup method for a style to be assigned to the layers default style for a feature.
+
+*A theme will be assigned from `style.themes{}` if the theme key matches a `style.theme` string value.*
 
 #### .title
 The theme title will displayed in theme legend or themes dropdown. The `style.themes{}` key will be assigned as name if not implicit. It is recommended to use simple keys for all themes in favour of assigning a theme name for display.
@@ -693,8 +724,8 @@ A distributed theme will assign style objects from the `.cat_array[]` array in a
 ]
 ```
 
-### .themes[]
-An array of `theme{}` objects can be provided as `layer.style.themes[]`. The first entry will be assigned as `layer.style.theme{}` when the JSON layer is decorated by the MAPP library. Another theme for styling the layer data can be selected from a dropdown in the layer view style drawer.
+### .themes{}
+Multiple `theme{}` configurations can be provided as `layer.style.themes{}`. With `layer.style.theme` defined as a string value a theme with matching key will be assigned as default when the layer is decorated. Otherwise the first entry will be assigned as the default theme. The theme can be changed with a dropdown input in the layer style panel.
 
 # Style
 
