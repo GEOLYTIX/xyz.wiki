@@ -670,9 +670,15 @@ A categorized theme can be used to assign a style object from a `cat{}` where th
 
 #### .type: "graduated"
 A graduated theme can be used to assign a style object from a `cat_array[]` entry where feature's [field] property value is below the entry `.value`.
-
+* The `legend` object allows the legend to be styled differently. <br>`layout:flex` will turn the legend into a flexbox instead of grid.<br>`alignContents` will allow the contents to be aligned.<br>`horizontal: true` will turn the legend from vertical to horizontal.<br>`nowrap: true` will force all legend entries onto one line, rather than wrapping.
 ``` json
 "type": "graduated",
+  "legend": {
+        "layout": "flex",
+        "alignContents": "centered",
+        "horizontal": true,
+        "nowrap": true
+},
 "field": "rank",
 "cat_arr": [
   {
