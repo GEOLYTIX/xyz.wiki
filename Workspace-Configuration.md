@@ -365,9 +365,6 @@ A record will pass the filter expression if the field value is (or is not [false
 WHERE "field" IS NULL
 ```
 
-## .hover{}
-The `layer.hover{}` config object defines which field value should be queried and displayed in a tooltip when the cursor hovers over a layer feature in the mapview.
-
 ## .qID
 Requests to the Location API require the field name for a unique location identifier.
 
@@ -624,7 +621,28 @@ The offset of the text from the feature geometry [centre].
 ```
 
 ### .labels{}
-A label with the key matching a `style.label` string will be assigned as default, otherwise the first of multiple `style.labels{}` will be assigned as `style.label{}` when the layer is decorated.
+A `label{}` config with the key matching a `style.label` string will be assigned as default, otherwise the first of multiple `style.labels{}` will be assigned as `style.label{}` when the layer is decorated.
+
+### .hover{}
+The `style.hover{}` config object defines a feature hover method. `mapp.layer.featureHover()` will be defined as `style.hover.method()` if not already defined.
+
+#### .method{}
+The hover method receives the feature, and layer as arguments from the `mapview.highlight` interaction.
+
+#### .display
+The display flag controls whether the query in the default `featureHover()` method will be executed.
+
+#### .field
+The field will be provided as parameter for the default infotip query template.
+
+#### .query
+The query template for the `featureHover()` method. Defaults to the 'infotip' template.
+
+#### .title
+The title for the hover interface in the layer style panel.
+
+### .hovers{}
+A `hover{}` config with the key matching a `style.hover` string will be assigned as default, otherwise the first of multiple `style.hovers{}` will be assigned as `style.hover{}` when the layer is decorated.
 
 ### .theme
 A layer can be styled according to its features' property values. The `theme.type` defines the lookup method for a style to be assigned to the layers default style for a feature.
