@@ -174,6 +174,9 @@ Additional queries are made for each dataset defined in the datasets array. A `p
 ## .roles{}
 The `locale.roles{}` defines which user roles have access to a locale. A role is referenced by its key in the roles{} object. A role key prefixed with an exlamation mark indicates a negated role. The role expression applies to all users which do not have the negated role.
 
+## .queryparams{}
+The `locale.queryparams{}` will be assigned to the `layer.queryparams{}` and location `entry.queryparams{}`.
+
 ## .locator
 The `.locator:true` flag can be set to add a locator button to the MAPP default view button column.
 
@@ -533,6 +536,9 @@ The `cluster.label` field will be displayed in the popup to get a location from 
 }
 ```
 
+## .queryparams{}
+The `layer.queryparams` will be used assigned to layer queries and to location `entry.queryparams{}`. The `locale.queryparams{}` will be assigned to the `layer.queryparams{}`.
+
 ## .style{}
 The style object defines how layer features are styled.
 
@@ -786,6 +792,18 @@ Fieldfx allows you to alter the value displayed in the infoj. This is particular
 ```SQL
 SELECT ROUND(numeric_value2,2) FROM table_2 LEFT JOIN table_1 ON t1.id = t2.id WHERE id=$1
 ```
+
+### .query
+The query template to use for a query which will populate the `entry.value`
+
+### .queryparams{}
+The queryparams are used to create the url params for a request to the Query API. The `layer.queryparams{}`, and `locale.queryparams{}` will be assigned to the `entry.queryparams{}`.
+
+### .run / .queryCheck
+A query will be run by the infoj process and the response will be assigned as `entry.value` before the `entry.type` method is called.
+
+### .value
+The `entry.value` will be populated from the field or fieldfx value in location get response, or from a `entry.query` response.
 
 ### .title
 
