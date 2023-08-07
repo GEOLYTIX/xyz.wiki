@@ -806,10 +806,16 @@ A query will be run by the infoj process and the response will be assigned as `e
 The `entry.value` will be populated from the field or fieldfx value in location get response, or from a `entry.query` response.
 
 ### .title
+The value to be rendered into the title element which is appended to the entry.node.
+
+### .css_title
+The `entry.css_title` value will be applied as inline style to the title element inside the entry.node.
+
+### .val_title
+The `entry.val_title` value will be applied as inline style to the val element inside the entry.node.
 
 ### .inline
-You can display infoj fields as inline using ```inline: true```, which means they will display in a 2x1 grid on the row in the infoj, with the title and field information on the same row. 
-If you do not provide ```inline: true``` it will be set to ```false``` (default) which means they will display underneath the infoj field title. 
+The value element will be displayed in a separate row below the title element. If `entry.inline: true` the title and value will be rendered in the same row in the location view entry.node.
 
 ### .prefix
 Prefix allows you to add a prefix to the start of the field value in the infoj. This is useful if you are displaying currencies.
@@ -825,23 +831,23 @@ You can put infoj objects into a group to help break up the information. You mus
 #### .expanded
 The group drawer will be expanded if any of the entries which are added to a location view group have the `.expanded: true` flag set.
 
-### Hiding Fields
-You may wish to hide fields from display to the user, perhaps they are used just in a report or they are used in a thematic.
-<br> You can also hide fields based on conditions, such as ```skipNullValue``` and ```skipFalsyValue```.
-#### skipEntry
-```skipEntry: true``` will skip this entry from being generated in the ```infoj``` completely. 
-<br> This can be useful for report creation, as we may create ```dataview``` on a ```layer.json``` we wish to refer to in a report.
+### .class
+The `entry.class` value will be concatenated as class[List] property for the creation of the `entry.node` element. Assigning the `display-none` class prevent the entry.node from being displayed.
 
-#### CSS class: display-none
-```class:'display-none'``` will hide the field from the users view using CSS, but in contrast to ```skipEntry``` this field is generated, and just not displayed.
+### .nullValue
+If configured `null` will be replaced as `entry.value` with the `entry.nullValue`.
 
-#### Skip Null Values
-```skipNullValue: true``` will skip the display of an infoj field in which the field value is ```null``` or ```NaN``` or is empty.
-The default is ```skipNullValue: false``` meaning these fields with ```null``` or ```NaN``` or empty fields will still be displayed.
+### .skipEntry
+The entry will not be processed by the infoj method if flagged as true.
 
-#### Skip Falsy Values
-```skipFalsyValue: true``` will skip the display of an infoj field in which the field value is ```0``` or ```false``` or is empty.
-The default is ```skipFalsyValue: false``` meaning these fields with  ```0``` or ```false``` or empty fields will still be displayed.
+### .skipNullValue
+The entry will not be processed by the infoj method if the entry value is null (`entry.value === null`).
+
+### .skipFalsyValue
+The entry will not be processed by the infoj method if the entry.value is falsy, e.g. undefined, null ,NaN ,0 ,"" (`!entry.value`).
+
+### .skipUndefinedValue
+The entry will not be processed by the infoj method if the entry.value is undefined (`typeof entry.value === 'undefined'`).
 
 ### .filter
 If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - apply the max and min settings and make sure to apply an index to that field on the table on the database.
