@@ -814,6 +814,9 @@ The `entry.css_title` value will be applied as inline style to the title element
 ### .val_title
 The `entry.val_title` value will be applied as inline style to the val element inside the entry.node.
 
+### .tooltip
+The value to show as a tooltip when hovering over the title.<br>This will also append an SVG of a question mark to the end of the title so the user is aware that it has a tooltip. 
+
 ### .inline
 The value element will be displayed in a separate row below the title element. If `entry.inline: true` the title and value will be rendered in the same row in the location view entry.node.
 
