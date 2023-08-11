@@ -69,6 +69,8 @@ The `workspace.locale{}` is the master template for all locales in a workspace.
 # .locales{}
 Each object referenced by its key in the `workspace.locales{}` object represents a locale available to the XYZ API. An array of available locales dependending on user role restrictions can be requested from the Workspace API. It is recommended to use simple [locale] keys for ease of programmatic use.
 
+A template matching the locale key will be assigned to the locale JSON.
+
 Available locales are listed for access in a dropdown in the default MAPP view. Without specifying a `locale` URL parameter.
 
 # Locale
@@ -212,6 +214,8 @@ A JSON layer is a configuration object which can be added to a mapview. The MAPP
 
 ## .template
 When requested from the Workspace API a matching `layer.template` from the workspace templates will be assigned to the JSON layer.
+
+Any template matching the layer key will be assigned to the layer JSON.
 
 ## .templates[]
 Multiple templates can be assigned to the JSON layer. The Workspace API will merge any templates from the workspace templates referenced in the `layer.templates[]` array.
@@ -401,6 +405,13 @@ Instead of the `layer.geom` a `layer.geoms{}` configuration object can be assign
 }
 ```
 
+## .z_field [filter]
+Features will be filtered if the `.z_field` integer value is below the current zoom level.
+
+```json
+"z_field": "field"
+```
+
 ## .srid
 The SRID/EPSG projection code for the layer geometry field.
 
@@ -419,6 +430,20 @@ A `.label` value can be assigned to each drawing method. The label will be displ
 "draw": {
   "polygon": {
     "label":"Add New Polygon"
+  }
+}
+```
+
+### .defaults{}
+The field values defined as `.defaults{}` will set for the fields for a newly created location.
+The `.defaults{}` can be set directly in the `.draw{}` config or within the individual drawing method configurations.
+
+``` json 
+"edit": {
+  "point": true,
+  "delete": true,
+  "defaults": {
+    "field": "default_value"
   }
 }
 ```
@@ -536,8 +561,38 @@ The `cluster.label` field will be displayed in the popup to get a location from 
 }
 ```
 
+### MapLibre
+The maplibre library will be dynamically loaded if not found as global. An `.accessToken` must be provided to access private datasets and styles hosted by mapbox.
+
+``` json 
+"mapbox_light": {
+  "format": "maplibre",
+  "accessToken": "XXXXX",
+  "preserveDrawingBuffer": true,
+  "style": {
+    "zIndex": 98,
+    "URL": "mapbox://styles/XXX/XXX"
+  }
+}
+```
+
 ## .queryparams{}
 The `layer.queryparams` will be used assigned to layer queries and to location `entry.queryparams{}`. The `locale.queryparams{}` will be assigned to the `layer.queryparams{}`.
+
+## .panelOrder[]
+The order of layer panel in the layer view can be controlled with the `.panelOrder[]` array. 
+
+The default order is:
+
+```json
+.panelOrder: [
+  'draw-drawer',
+  'dataviews-drawer',
+  'filter-drawer',
+  'style-drawer',
+  'meta'
+]
+```
 
 ## .style{}
 The style object defines how layer features are styled.
@@ -647,10 +702,20 @@ The query template for the `featureHover()` method. Defaults to the 'infotip' te
 #### .title
 The title for the hover interface in the layer style panel.
 
+#### .legend{}
+The `.layout` and alignment of the content for a theme legend can be configured in the `theme.legend{}` JSON.
+
+```json
+"legend": {
+  "layout": "flex",
+  "alignContents": "centered"
+}
+```
+
 ### .hovers{}
 A `hover{}` config with the key matching a `style.hover` string will be assigned as default, otherwise the first of multiple `style.hovers{}` will be assigned as `style.hover{}` when the layer is decorated.
 
-### .theme
+### .theme{}
 A layer can be styled according to its features' property values. The `theme.type` defines the lookup method for a style to be assigned to the layers default style for a feature.
 
 *A theme will be assigned from `style.themes{}` if the theme key matches a `style.theme` string value.*
@@ -781,6 +846,17 @@ The icon style may be providered as an array with the first entry being rendered
 # Location
 A location is associated with the features that make up a layer. It is possible to get a location from the XYZ Location API by sending a request providing the `locale`, `layer`, and a location's unique ID.
 
+## .infoj_skip[]
+The infoj_skip array allows you to define a list of keys, fields, or queries to be skipped from the infoj of that layer.
+
+```json
+"infoj_skip": [
+  "field_to_skip",
+  "key_to_skip",
+  "query_to_skip"
+]
+```
+
 ## .infoj[entry]
 The infoj is the term used to describe the information we provide in the left-hand panel of the map window when you click on a geometry. This is an array of objects that make up what the user wishes to see. 
 
@@ -798,6 +874,24 @@ The query template to use for a query which will populate the `entry.value`
 
 ### .queryparams{}
 The queryparams are used to create the url params for a request to the Query API. The `layer.queryparams{}`, and `locale.queryparams{}` will be assigned to the `entry.queryparams{}`.
+
+The following queryparams flags are reserved.
+```json
+"queryparams": {
+  // Will resolve to layer key.
+  "layer": true,
+  // Will resolve to the current layer table.
+  "table": true,
+  // Will resolve to the layer current filter.
+  "filter": true,
+  // Will resolve to locale key.
+  "locale": true,
+  // Will resolve to current mapview zoom level.
+  "z": true,
+  // Will resolve to [west,south,east,north] bounds.
+  "viewport": true
+}
+```
 
 ### .run / .queryCheck
 A query will be run by the infoj process and the response will be assigned as `entry.value` before the `entry.type` method is called.
@@ -830,6 +924,20 @@ You can put infoj objects into a group to help break up the information. You mus
 
 #### .expanded
 The group drawer will be expanded if any of the entries which are added to a location view group have the `.expanded: true` flag set.
+
+### .objectMergeFromEntry
+The `.objectMergeFromEntry` value can be used to look up an entry with matching type. The lookup entry will be merged into the entry.
+
+``` json
+{
+  "title": "Merge into this entry",
+  "objectMergeFromEntry": "mergeEntry"
+},
+{
+  "type": "mergeEntry"
+  "title": "This title will overwrite the original entry title."
+}
+```
 
 ### .class
 The `entry.class` value will be concatenated as class[List] property for the creation of the `entry.node` element. Assigning the `display-none` class prevent the entry.node from being displayed.
@@ -904,6 +1012,15 @@ Returns all distinct values from the database field, removing the need to hard-c
         "distinct": true,
         "dropdown": true
       }
+```
+
+#### ni [not in]
+
+``` json 
+"filter": {
+  "type": "ni",
+  "ni": ["X", "Y", "Z"]
+}
 ```
 
 #### Datetime
@@ -1086,16 +1203,27 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 ```
 
 #### Images
-`type: images` This will allow you to display images in the infoj.
-You must provide the `cloudinary_folder`, which is the folder on Cloudinary to store the image into.
-You should also have a `CLOUDINARY_URL` key in the `env` settings of the application. 
+The `type: images` entry will be displayed as a gallery of thumbnails in the location view. The thumbnails can be previewed by clicking. An interface to upload or delete images is available with the `entry.edit: true` flag.
+
+A `cloudinary_folder` must be provided to determine the location where the images are stored.
+
+
 ``` json 
 {
   "field": "field_name",
   "type": "images",
-  "cloudinary_folder": "folder_name"
+  "cloudinary_folder": "folder_name",
+  "edit": true
 }
 ```
+
+The field to store references for cloudinary resources must be defined as a text array in the layer table.
+
+```sql
+images text[] DEFAULT '{}'::text[]
+```
+
+A valid `CLOUDINARY_URL` must be in the process env in order to upload or remove images.
 
 #### Dataview
 ```type: dataview``` This will allow you to output a chart or table to the infoj, tabview or a HTML location within a custom view (report).
@@ -1181,8 +1309,7 @@ Here we can provide:
 <br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 
 #### Geometry
-```type:geometry``` This will allow you to output a geometry onto the map and toggle its display from the infoj. 
-<br>Within an infoj object of ```type: geometry``` you must provide a fieldfx of the geometry. ```fieldfx: ST_asGeoJSON(geom_4326)```
+Within an infoj object of `type: "geometry"` you must provide a fieldfx of the geometry. `fieldfx: ST_asGeoJSON(geom_4326)`
 
 ``` json 
 {
@@ -1195,6 +1322,13 @@ Here we can provide:
     "fillColor": "#e65100",
     "strokeWidth": 2,
     "fillOpacity": 0.2
+  },
+  "dependents": ["pin"],
+  "edit": {
+    "geometry": true,
+    "modifyBtnOnly": {
+      "label": "Move Site"
+    }
   }
 }
 ```
@@ -1262,7 +1396,7 @@ You must provide:
 * ```params``` which contains the ```update_field``` that you wish to store the email address into. 
 * ```params``` which contains the ```include_if_updated``` which is a list of all the fields that IF updated, cause the ```last_change_user``` field to update. <br>Any other fields that are updated, will NOT cause the ```update_field``` to change. 
 
-### .edit
+### .edit{}
 Editing is possible on locations, so the user could for instance alter a field name, add a comment or move a geometry and this would be stored to the database.
 
 Adding `toggleLocationViewEdits: true` will add a spanner to the location entry that can be toggled for editing.
@@ -1275,6 +1409,15 @@ It is also possible to edit field values within a location, and save these to th
 
 ``` json 
 "edit": true
+```
+#### .placeholder
+If configured a placeholder will be set on the edit input element where available (eg. text, textarea, options)
+
+``` json 
+"edit": {
+  "placeholder": "Select from list",
+  "options": ["A", "B"]
+}
 ```
 
 #### Modifying Geometry
@@ -1335,48 +1478,48 @@ These Layer Dataviews are created within the `dataviews` object in the `layer.js
 A Table Dataview returns a table to the `tabview`. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.
 
 ```json 
- "dataviews": {
-    "Dataview Name": {
-              "target": "tabview",
-              "display": true,
-              "query": "query_name",
-              "placeholder": "No Data Available",
-              "queryparams": {
-                "table": true,
-                "filter": true
-              },
-              "viewport": true,
-              "mapChange": true,
-              "events": {
-                  "rowClick": {
-                        "util": "select",
-                        "layer": "uk_health",
-                        "zoomToLocation": true
-                  },
-                  "rowDblClick": {
-                     "util": "select",
-                     "zoomToLocation": true
-                  }
-              },
-              "table": {
-                "selectable": true,
-                "layout": "fitColumns",
-                "columns": [
-                  {
-                    "title": "Field",
-                    "field": "field",
-                    "headerSort": false,
-                  },
-                  {
-                    "title": "Count",
-                    "field": "value",
-                    "headerSort": false,
-                    "formatter": "toLocaleString"
-                  }
-                ]
-              }
+"dataview_key": {
+  "target": "tabview",
+  "display": true,
+  "query": "query_name",
+  "placeholder": "No Data Available",
+  "queryparams": {
+    "table": true,
+    "filter": true
+  },
+  "viewport": true,
+  "mapChange": true,
+  "events": {
+    "rowClick": {
+      "util": "select",
+      "layer": "uk_health",
+      "zoomToLocation": true
+    },
+    "rowDblClick": {
+      "util": "select",
+      "zoomToLocation": true
+    }
+  },
+  "table": {
+    "selectable": true,
+    "layout": "fitColumns",
+    "columns": [
+      {
+        "title": "Field",
+        "field": "field",
+        "headerSort": false
+      },
+      {
+        "title": "Count",
+        "field": "value",
+        "headerSort": false,
+        "formatter": "toLocaleString"
+      }
+    ]
+  }
 }
 ```
+
 Here we can provide: 
 * `Dataview Name` - This generates a checkbox with the name provided in the Dataviews pane of the layer.
 * `target: tabview` - This generates the dataview in the bar on the bottom of the MAPP window.
@@ -1396,7 +1539,7 @@ Here we can provide:
 <br>But can provide whatever we want, perhaps a ```table``` or ```filter: true``` to ensure all filters are applied to the dataview.
 * ```formatter: toLocaleString```- This will add thousand separators to the number (1000 becomes 1,000).
 
-#### HeaderFilters 
+### HeaderFilters 
 headerFilters are provided to allow the user to filter the information in the Tabulator tables. 
 <br> We have 3 headerFilters: 
 * `set`
@@ -1404,7 +1547,7 @@ headerFilters are provided to allow the user to filter the information in the Ta
 * `like` 
 * `date`
 
-##### Set 
+#### Set 
 This returns a dropdown with multiple options of which any number can be selected. 
 ``` json 
   {
@@ -1426,7 +1569,7 @@ The headerFilterParams allow you to provide:
 * `layerFilter: true` which will update the map with the filters applied within the table.
 * `type: ni` which will remove from the table those values selected. The default is `type: in`.
 
-##### Numeric 
+#### Numeric 
 This returns two input boxes Min and Max for numeric filtering.
 ``` json 
   {
@@ -1437,7 +1580,7 @@ This returns two input boxes Min and Max for numeric filtering.
    }   
 ```
 
-##### Like
+#### Like
 This returns a free text box for filtering.
 ``` json 
   {
@@ -1448,7 +1591,7 @@ This returns a free text box for filtering.
    }   
 ```
 
-##### Date
+#### Date
 The field to use this on must be of type `bigint`.
 This returns two input boxes Min and Max for date filtering.
 A full list of formatterParams for dates can be found [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat).
@@ -1466,6 +1609,36 @@ A full list of formatterParams for dates can be found [here](https://developer.m
             "day": "numeric"
         }
     }
+}
+```
+
+### .toolbar{}
+
+#### .clear_table_filters
+Adds a toolbar button which will clear all current headerFilter.
+
+``` json 
+"toolbar": {
+  "clear_table_filters": true
+}
+```
+
+#### .download_csv{}
+The `.download_csv` JSON will configure the export to a csv file from the dataview `.data`.
+
+``` json 
+"download_csv": {
+  "title": "DOWNLOAD_TITLE",
+  "fields": [
+    {
+      "field": "field_1",
+      "title": "Field 1"
+    },
+    {
+      "field": "field_2",
+      "title": "Field 2"
+    }
+  ]
 }
 ```
 
@@ -1496,675 +1669,3 @@ Here we can provide:
 * ```queryparams``` - This provides the parameters you wish to pass to a query. 
 <br> You can provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. <br> This requires the SQL query to contain ```FROM ${table}``` to ensure it only returns information from the relevant table location.
 <br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
-
-# Configuration Changes in Releases
-This section will outline the framework changes in each release, and what they mean for those configuring instances using the XYZ Framework.
-
-The technical release notes can be found [here](https://github.com/GEOLYTIX/xyz/releases).
-
-### v4.5.0 
-
-#### Key Changes
-`"type": "isoline_here"`, `"type": "mapbox"` in both the `draw` method and `infoj` entries will now require `apiKey`. [See Proxy Removal](https://github.com/GEOLYTIX/xyz/wiki/Configuration#proxy-removal)
-
-Gazetteer module has been changed - and will need a plugin to use `google` searching now. [See Gazetteer Changes](https://github.com/GEOLYTIX/xyz/wiki/Configuration#gazetteer-changes)
-
-#### Isoline HERE 
-Isoline HERE was removed from the XYZ framework, but assuming you use a plugin for this functionality now, in v4.5.0 you will need to make some changes. All references to `type: isoline_here`, in the `draw` method will now require an `apiKey` providing, alongside any other parameters your plugin allows.
-
-``` json
-"draw": {
-  "isoline_here": {
-    "apiKey": "XXX"
-  }
-}
-```
-
-All references to `type: isoline_here`, in an `infoj` entry will now require an `apiKey` providing, alongside any other parameters your plugin allows.
-
-``` json
-"label": "Isoline Here",
-"field": "iso_here",
-"fieldfx": "ST_asGeoJson(iso_here)",
-"type": "isoline_here",
-"display": true,
-"edit": true,
-"params": {
-  "apiKey": "XXXXX"
-},
-"style": {
-  "strokeColor": "#f4511e",
-  "fillColor": "#fff",
-  "strokeWidth": 3,
-  "fillOpacity": 0
-}
-```
-
-##### Before Deploying - Content Security Policy
-The Content Security Policy (CSP) for deployed instances will need updating to reflect this new API call. You will need to add to the connect-src before the word `workers-self` and the semi-colon paste this code `isoline.router.here.api.com`
-
-``` json
-"key": "Content-Security-Policy",
-"value": "connect-src 'self' isoline.router.hereapi.com;"
-```
-
-#### Isoline Mapbox
-Isoline Mapbox was removed from the XYZ framework, but assuming you use a plugin for this functionality now, in v4.5.0 you will need to make some changes. All references to `type: isoline_mapbox`, in the `draw` method will now require an `access_token` providing, alongside any other parameters your plugin allows.
-
-``` json
-"draw": {
-  "isoline_mapbox": {
-    "access_token": "XXX"
-  }
-}
-```
-
-All references to `type: isoline_mapbox`, in an `infoj` entry will now require an `access_token` providing, alongside any other parameters your plugin allows.
-
-``` json
-"label": "Isoline Here",
-"field": "iso_here",
-"fieldfx": "ST_asGeoJson(iso_here)",
-"type": "isoline_here",
-"display": true,
-"edit": true,
-"params": {
-  "access_token": "XXXXX"
-},
-"style": {
-  "strokeColor": "#f4511e",
-  "fillColor": "#fff",
-  "strokeWidth": 3,
-  "fillOpacity": 0
-}
-```
-
-##### Before Deploying - Content Security Policy
-The Content Security Policy (CSP) for deployed instances will need updating to reflect this new API call. You will need to add to the connect-src before the word `workers-self` and the semi-colon paste this code `api.mapbox.com`
-
-``` json
-"key": "Content-Security-Policy",
-"value": "connect-src 'self' api.mapbox.com;"
-```
-
-#### Entry Roles
-Adding a `roles` object to any `infoj` entry will allow you to control values in that `infoj` entry. This works by merging the value you provide for that user role into the `infoj` entry. For example, you could set the `roles` object to use the `Super` role for editing only.
-
-``` json
-"title": "note_1",
-"field": "note_1",
-"type": "textarea",
-"roles": {
-  "Super": {
-    "edit": true
-  }
-}
-```
-
-#### Gazetteer Changes
-
-##### New Features
-`maxZoom` is the limit that will zoom into the location when selected via the gazetteer.
-
-##### Client Data Searching
-The gazetteer now only supports XYZ endpoint calls - using [Client Data Gazetteer](https://github.com/GEOLYTIX/xyz/wiki/Configuration#client-data-gazetteer). 
-
-All calls to third-party APIs within the gazetteer have been removed, and must now be provide within a plugin that can use `apiKey`.
-
-The gazetteer now supports a `maxZoom` entry, that will limit the zoom of the `flyToLocation` method.
-
-##### Google Searching + Extensions
-It is possible to provide plugins to the gazetteer to enable searching via other third-party APIs.
-
-The `google` search option for the gazetteer has been removed. But assuming you now use plugin for this, the configuration would be as follows.
-
-The `key` is the api Key required to query the Google Maps API.
-
-The `libraries` is the Google Libraries to query.
-
-``` json
-"googleMaps": {
-  "key": "***",
-  "v": "weekly",
-  "libraries": "places"
-}
-```
-
-You can add the google search back into the gazetteer with this methodology.
-
-`provider`: "GOOGLE"`
-The `"maxZoom": 10` is optional but sets a limit on how close to zoom in to locations.
-
-`streetview` is optional but adds the streetview image to the infoj panel when selecting a location.
-
-`options` is optional but adds a country restriction to the searching to limit responses.
-
-``` json
-"gazetteer": {
-  "provider": "GOOGLE",
-  "maxZoom": 10,
-  "streetview": {
-    "key": "***"
-  },
-  "options": {
-    "componentRestrictions": {
-    "country": "UK"
-    }
-  }
-}
-```
-
-### v4.4.0 [11/05/2023]
-
-#### Fieldfx in Themes Removed
-Themes do no longer support `fieldfx`. A query `template` must be used to calculate a field to be used in a theme.
-
-In the following example `theme_thematic` is defined as `"case when field is null then 0 else field*100 end"` in the workspace templates.
-
-``` json 
-"title": "Theme",
-"type": "graduated",
-"field": "theme_thematic",
-"cat_arr": []
-```
-
-#### Merge Locale Templates
-We used to put the locale set up for every locale within the `workspace.json` file in the `locales` section. It is now possible to separate the locales into separate files and provide those templates in the `templates` section of the `workspace.json` file. This helps to limit the size of the `workspace.json` file. 
-
-``` json
-"templates": {
-  "uk": {
-    "src": "file_path/uk.json"
-  }
-},
-"locales": {
-  "uk": {}
-}
-```
-
-#### Default Locale
-It is now possible to provide a default locale via the `locale` object in the `workspace.json`. This default locale will then be merged into every locale you provide in the `locales` section. This is highly useful for multi-country instances that follow a standard structure. 
-
-#### Default Plugins
-It is now possible to provide a default array of plugins via the `plugin` object in the `workspace.json`. The default plugins array will be merged into every locale you provide in the `plugins` section. This is highly useful for removing code duplication where you provide the same `plugins` array to every locale.
-
-#### Added flexbox CSS to Legends
-By default, the legend will be drawn as inline with the icon and text next to each other. However, it is now possible to use flexbox CSS to change the way this is displayed. Typically we suggest using this set up when you have a longer legend, as it fills the space better.
-
-This is configured as follows within the `style.theme` you wish to alter the legend for:
-
-``` json 
-"style": {
-  "themes": {
-    "theme_key": {
-      "name": "theme_name",
-      "type": "categorized",
-      "field": "field_namer",
-      "legend": {
-        "layout": "flex",
-        "alignContents": "centered"
-      },
-      "cat": {}
-    }
-  }
-}
-```
-
-#### Layer Z Filter
-A `z_field` key has been added to the layer options. This allows you to provide a field on the database for controlling which geometries are shown.
-
-The `z_field` on the database must be an `integer` field, and the value shown on the database is the value at which that data will begin being shown.
-
-This is configured as follows:
-
-```json
-"z_field": "zoomlevel"
-```
-
-#### Tabulator Date Formatter and Filter
-A formatter of `date` has been added to the Tabulator tables options.
-
-This requires a `bigint` format field to be used.
-
-A headerFilter of `date` has been added too, to subset the data shown in the table.
-
-A full list of formatterParams for dates can be found [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat).
-
-This is configured as follows:
-
-``` json
-{
-    "field": "date_bigint",
-    "title": "Date (Bigint)",
-    "headerFilter": "date",
-    "formatter": "date",
-    "formatterParams": {
-        "options": {
-            "year": "numeric",
-            "month": "numeric",
-            "day": "numeric"
-        }
-    }
-}
-```
-
-#### Layer.edit to Layer.draw
-`layer.edit` has been replaced with `layer.delete`.
-
-You will see a console warning for this to update if incorrectly configured. 
-
-#### Layer.edit.delete to Layer.deleteLocation
-`layer.edit.delete` has been replaced with `layer.deleteLocation`.
-
-You will see a console warning for this to update if incorrectly configured. 
-
-#### Labelling Modify Geometry Button and Draw Options
-It is now possible to provide labels via the configuration to the ModifyBtnOnly object on an `infoj` `geometry` entry. 
-This is configured as follows:
-
-``` json
-  {
-            "type": "geometry",
-            "display": true,
-            "field": "geom_p_4326",
-            "fieldfx": "ST_asGeoJSON(geom_p_4326)",
-            "dependents": [
-                "pin"
-            ],
-            "edit": {
-                "geometry": true,
-                "modifyBtnOnly": {
-                    "label": "Move Site"
-                }
-            }
-   }
-```
-
-You can also provide labels to the `layer.draw` types too. This is configured as follows using the `label` within the method.
-
-``` json  
-"draw": {
-  "polygon": {
-    "label": "Add Polygon Now"
-  }
-}
-```
-
-#### WKT Layer Format
-`format: wkt` should now be the default layer format for point data as this is much faster than cluster.
-
-`format: cluster` should only be used if the layer crashes when using `format: wkt`.
-
-The configuration for this is as follows:
-
-``` json 
-"format": "wkt",
-"table": "schema.table_name",
-"geom": "geom_p_4326",
-"srid": "4326",
-"qID": "id",
-"cluster": {
-  "label": "field",
-  "distance": 10
-}
-```
-
-#### Cluster Layer Changes
-`cluster_dbscan` and `cluster_kmeans` have been removed in favour of `cluster.resolution`. 
-
-Cluster layers must now be in the 3857 projection, 4326 projection is no longer supported.
-
-### v4.3.0 [22/03/2023]
-
-#### MapLibre Format
-The Mapbox Tiles `format:"mbtiles"` has been retired in favour of `format:"maplibre"`.
-
-You will now see a console warning if you are still using the old format. <br>PLEASE DO NOT ignore this, and update format.
-
-The new format is as follows:
-``` json 
- "mapbox_light": {
-      "format": "maplibre",
-      "accessToken": "XXXXX",
-      "preserveDrawingBuffer": true,
-      "style": {
-        "zIndex": 98,
-        "URL": "mapbox://styles/XXX/XXX"
-      }
-    }
-```
-
-`"mbStyle": "mapbox://styles/XXX/XXX"` is replaced with:
-
-```json
-"style": {
-  "URL: "mapbox://styles/XXX/XXX"
-}
-```
-
-#### ObjectMergeFromEntry
-This key will allow you to look up an entry type with a value, and then merge new information into this. This will allow you to provide `queryparams` directly from the workspace for example into templates. The original field you want to merge into will need to have a `objectMergeFromEntry` key with a unique value.
-
-``` json 
-"type":"dataview",
-"label": "Rail Stations",
-"target": "tabview",
-"display": true,
-"query": "query",
-"objectMergeFromEntry": "regions_bus_stop_tableview",
-"queryparams": {
-  "id": true,
-  "group_field": "stat_type",
-  "table": "geodata.uk_glx_geodata_transport_rail_stations a",
-  "table_geom": "a.geom_p_4326",
-  "boundary_table": "geodata.uk_glx_geodata_metrics_region b",
-  "boundary_geom": "b.geom_4326"
-},
-"toolbar": {
-  "download_csv": true
-},
-"table": {
-  "layout": "fitColumns",
-  "selectable": true,
-  "columns": [
-    {
-      "field": "count",
-      "title": "Count",
-      "hozAlign": "right"
-    },
-    {
-      "field": "value",
-      "title": "Category"
-    }
-  ]
-}
-```
-
-The merging `infoj` field will need to have a `type` that is the same value as the value of the `objectMergeFromEntry`. Here, we are just merging different `queryparams` into the Rail Stations Dataview.
-
-``` json 
-"label": "Rail Stations",
-"queryparams": {
-  "id": true,
-  "group_field": "stat_type",
-  "table": "geodata.uk_glx_geodata_transport_rail_stations a",
-  "table_geom": "a.geom_p_4326",
-  "boundary_table": "geodata.uk_glx_geodata_metrics_region b",
-  "boundary_geom": "b.geom_4326"
-}
-```
-
-#### Defaults
-You can now define default values for specific fields in the `edit` object of a layer. This is useful as it may potentially prevent the need for a trigger on the db-side.
-
-``` json 
-"edit": {
-  "point": true,
-  "delete": true,
-  "defaults": {
-    "field": "default_value"
-  }
-}
-```
-
-#### Layer Panel Ordering
-You can now control the ordering of the panels shown in the layer using the `panelOrder` array. This is useful as you can control where layer plugins (Icon Scaling or Cluster Scaling for example) appear in the panel order. You MUST provide the order with the one you want at the bottom as the first entry in the array.
-The default ordering is `['draw-drawer', 'dataviews-drawer', 'filter-drawer', 'style-drawer', 'meta']`
-
-#### Edit Placeholders 
-You can now provide a placeholder in the `edit` object of an infoj entry.
-
-``` json 
-"title": "title",
-"field": "field_name",
-"edit": {
-  "placeholder": "Select from list",
-  "options": ["A", "B"]
-}
-```
-
-### v4.2.1 [02/03/2023]
-
-#### infoj_skip 
-The infoj_skip array allows you to define a list of keys, fields or queries to be skipped from the infoj of that layer.
-
-```json 
-"layers":{
-  "layer_key":{
-    "infoj_skip": [
-      "field_to_skip",
-      "key_to_skip",
-      "query_to_skip"
-    ]
-  }
-}
-```
-
-#### Template from Layer Key
-When compiling the workspace a template object which matches the layer key will be assigned to the layer object.
-
-``` json
-"templates": {
-  "layer_key": { 
-    "src":"layer.json",
-    "dbs": "XYZ"
-  }
-},
-"locales": {
-  "layers": {
-    "layer_key":{}
-  }
-}
-```
-
-#### Default DBS Connection
-A default `dbs` can be defined in the workspace root. This will be used as fallback if the dbs is not implicitly set for a layer, or query.
-
-```json
-"dbs": "XYZ",
-"templates": {},
-"locales": {}
-```
-
-#### Not In (NI) Filter
-A Not In (NI) filter can now be used.
-
-``` json 
-"title": "title",
-"field": "field",
-"filter": {
-  "type": "ni",
-  "ni": ["X", "Y", "Z"]
-}
-```
-
-#### Themes 
-All themes must now have a title provided, they will no longer default to the layer_key.
-
-``` json 
-"themes": {
-  "theme_key": {
-    "title": "Theme Title",
-    "type": "categorized",
-    "field": "field",
-    "cat": {
-      "Cinema": {
-        "svg": "X"
-      },
-      "Stadia": {
-        "svg": "Y"
-      }
-    }
-  }
-}
-```
-
-#### Categoric Themes
-Categoric theme keys must be encoded in order to match the feature lookup property.
-
-e.g. The feature property "Sport & Leisure" must be encoded as "Sport%20%26%20Leisure".
-
-``` json 
-"themes": {
-  "theme_key": {
-    "title": "Theme Title",
-    "type": "categorized",
-    "field": "field",
-    "cat": {
-      "Cinema": {
-        "svg": "X"
-      },
-      "Stadia": {
-        "svg": "Y"
-      },
-      "Sport%20%26%20Leisure": {
-        "label": "Sport & Leisure",
-        "svg": "Z"
-      }
-    }
-  }
-}
-```
-
-#### CSV Download via Tabulator
-Instead of `download_csv:true`, a configuration object must be provided for the csv download method.
-
-``` json 
-"download_csv": {
-  "title": "DOWNLOAD_TITLE",
-  "fields": [
-    {
-      "field": "field_1",
-      "title": "Field 1"
-    },
-    {
-      "field": "field_2",
-      "title": "Field 2"
-    }
-  ]
-}
-```
-
-#### Core Plugins Location Change
-Plugins have been removed from the public directory and this repository. Some common plugins are hosted in the [GEOLYTIX/MAPP](https://geolytix.github.io/MAPP) repository.
-
-#### Tabulator Clear Filters
-A button has been added that you can configure to display on Tabulator tableviews that allows headerfilters to be cleared.
-
-``` json 
-"toolbar": {
-   "clear_table_filters": true
-}
-```
-
-### v4.2.0 [03/02/2023]
-
-#### Cloudinary Folder
-You must now provide the `cloudinary_folder` on any infoj entries that wish to store information to Cloudinary.
-
-``` json 
-"field": "images",
-"type": "images",
-"edit": true,
-"cloudinary_folder": "dev"
-```
-
-#### edit:isoline_here parameters
-On layers that have the ability to add `isoline_here` polygons, parameters you provide will override the defaults.
-
-``` json 
-"edit": {
-  "polygon": true,
-  "circle": true,
-  "isoline_here": {
-    "transportMode": "pedestrian",
-    "optimizeFor": "balanced"
-  },
-  "delete": true
-}
-```
-
-#### Provide default theme from the workspace
-If you are using a templated layer but want to merge a style to the layer, you are now able to force this merged style to be the default style drawn on the layer.
-This is very useful as it allows you more flexibility when using templates.
-To do this, you just provide a `theme` value inside the style you are merging onto a templated layer.
-
-``` json 
-"regions_style": {
-  "style": {
-    "theme": "regions",
-    "themes": {
-      "regions": {
-        "title": "Regions",
-        "type": "categorized",
-        "field": "regionname",
-        "cat": {
-          "East Midlands": {
-            "style": {
-              "fillColor": "#87C38F",
-              "fillOpacity": 0.5
-            }
-          },
-          "Eastern": {
-            "style": {
-              "fillColor": "#006666",
-              "fillOpacity": 0.2
-            }
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-### v4.1.1 [13/01/2023]
-
-#### tabulator - formatter: toLocaleString
-This will add thousand separators to the number (1000 becomes 1,000).
-
-#### Meta tag for style thematics 
-You are able to provide a meta tag within style thematics to give more information.
-More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration#meta-tag)
-
-#### offsetY and offsetX for style labels
-This means that you can move the location of labels - which is useful if they hide the icons in their current position. 
-* offsetY will move the label on the Y axis.
-<br>A negative value will move the label up from the centre of the geometry.
-<br>A positive value will move the label down from the centre of the geometry.
-* offsetX will move the label on the X axis.
-<br>A negative value will move the label left from the centre of the geometry.
-<br>A positive value will move the label right from the centre of the geometry.
-
-More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration#labels)
-
-### v4.1.0 [19/12/2022]
-
-#### longClick functionality as default.
-This mean that if you longClick (hold left-mouse click over overlapping geometries) then a new custom popup will appear that will return the Layer Key and the ID of any overlapping geometries.
-
-#### table:true queryparam.
-This now allows you to assign `table:true` as a `queryparams` entry, which will be passed to a query.
-
-``` json 
-"queryparams": {
-  "id": true,
-  "table": true,
-  "filter": true
-}
-```
-
-This means that queries can be more flexible - written as `select * from ${table}` rather than hard-coding the table name and needing a different query for each different table name. 
-
-More information can be found [here](https://github.com/GEOLYTIX/xyz/wiki/Configuration#table-infoj-dataview)
-
-#### Update Entry Plugin
-This allows you to add an infoj entry that will set the email address of the client who last edited a subset of fields of a location on the database.
-
-``` json 
-"type": "update_entry",
-"params": {
-  "update_field": "last_change_user",
-  "include_if_updated": ["site_name","comments"]
-}
-```
