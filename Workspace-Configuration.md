@@ -826,6 +826,25 @@ Multiple `theme{}` configurations can be provided as `layer.style.themes{}`. Wit
 
 ## style{}
 
+### .icon[]
+The icon can be defined as an array where the first item in the array will be rendered first and subsequent items will be rendered on top. Default legend icons are rendered 24 by 24px. A legendScale must be applied to scale down the icons to fit into the default sized canvas.
+
+```js
+"icon": [
+  {
+    "svg": "https://geolytix.github.io/MapIcons/pins/mint.svg",
+    "scale": 2,
+    "legendScale": 0.35,
+    "anchor": [0.5, 1]
+  },
+  {
+    "svg": "https://geolytix.github.io/mapp/icons/emblem.svg",
+    "scale": 0.03,
+    "anchor": [0.5, 1.6]
+  }
+]
+```
+
 ### .icon{}
 
 #### .type
