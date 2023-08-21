@@ -130,7 +130,8 @@ CREATE TABLE IF NOT EXISTS table_name
    process varchar,
    datetime bigint,
    key varchar,
-   log text
+   log text,
+   message text
 );
 ```
 
