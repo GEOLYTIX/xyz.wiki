@@ -1213,6 +1213,16 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
   "css_title": "font-weight:400"
 }
 ```
+#### text
+`type:text` is the default entry type which will be assigned if not implicit. The edit config supports a placeholder for the input element and to define the maxlength for the input.
+
+```js
+"type": "text",
+"edit": {
+  "placeholder": "Input placeholder text",
+  "maxlength": 7
+}
+```
 
 #### Textarea
 ```type: textarea``` This will expand the output to ensure the whole data within that field is shown.
