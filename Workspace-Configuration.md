@@ -1216,7 +1216,7 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 #### text
 `type:text` is the default entry type which will be assigned if not implicit. The edit config supports a placeholder for the input element and to define the maxlength for the input.
 
-```js
+```json
 "type": "text",
 "edit": {
   "placeholder": "Input placeholder text",
@@ -1225,12 +1225,13 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 ```
 
 #### Textarea
-```type: textarea``` This will expand the output to ensure the whole data within that field is shown.
+`type:textarea` will provid a multiline textarea input for editing. The edit config supports a placeholder for the input element and to define the maxlength for the input.
 
-``` json 
-{
-  "field": "field_name",
-  "type": "textarea"
+```json
+"type": "textarea",
+"edit": {
+  "placeholder": "Input placeholder text",
+  "maxlength": 7
 }
 ```
 
