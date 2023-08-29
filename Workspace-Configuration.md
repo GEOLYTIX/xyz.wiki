@@ -201,6 +201,26 @@ SVG templates defined in the `locale.svg_templates{}` are cached as string value
 }
 ```
 
+## .listview_records[]
+An array for the symbol and colour being assigned to `mapview.locations{}` when the location [view] is added to a `locations.listview`. This defaults to a list A to J with a non repetitive rainbow spectrum for the colours.
+
+```json
+"listview_records": [
+  {
+    "symbol": "1",
+    "colour": "#000000"
+  },
+  {
+    "symbol": "2",
+    "colour": "#DD0000"
+  },
+  {
+    "symbol": "3",
+    "colour": "#FFCE00"
+  }
+],
+```
+
 ## .layers{}
 
 Only layers within the `locale.layers{}` object are available within the context of a locale being used to initialise a mapview.
