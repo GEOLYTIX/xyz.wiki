@@ -140,3 +140,11 @@ The `dbs` and `schema.table` must be provided as parameters in the LOGGER env.
 ```
 "LOGGER": "postgresql:dbs=NEON&table=schema.table_name"
 ```
+
+### CUSTOM_TEMPLATES
+
+Any default template getting assigned when the workspace is being assembled can be overriden by assigning a custom template to the same key in the templates object. A JSON file with multiple templates mapped to their respective keys can be assigned as `CUSTOM_TEMPLATES` process env variable.
+
+```JSON
+"CUSTOM_TEMPLATES": "https://geolytix.github.io/mapp/views/custom_admin_view.json"
+```
