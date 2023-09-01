@@ -1,8 +1,16 @@
-# Authentication Strategy
+# Access
+Access to the XYZ Host is controlled through `process.env` variables. By default access is public. Making access implicitly `PUBLIC` by providing an Access Control List (ACL) allows user to register and login to the application with their account. This allows for elevated access privileges defined as user roles.
 
+## Registration
 
+### Verification
+
+### Approval
+
+## Password Reset
 
 # ACL
+The Access Control List (ACL) is a table of user account records. The password is never stored as clear text.
 
 ```sql
 CREATE TABLE acl_schema.acl_table (
@@ -22,12 +30,23 @@ CREATE TABLE acl_schema.acl_table (
   roles text[] default '{}'::text[],
   admin boolean default false,
   language text default 'en',
+  expires_on bigint,
   session text
 );
 ```
 
-# SAML SSO
+# Roles
 
+# Authentication Strategy
+The Authentication Strategy describes the process of authentication requests to the XYZ API.
+
+## Login
+
+### Cookie
+
+## Logout
+
+# SAML SSO
 Single Sign On (SSO) is possible via [SAML 2.0](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language).
 
 Rewrites to the SAML endpoints must be provided.

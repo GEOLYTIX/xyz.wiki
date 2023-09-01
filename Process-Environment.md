@@ -3,19 +3,15 @@ The XYZ Node [process](https://nodejs.org/api/process.html).[env](https://nodejs
 **The process.env contains sensitive information and must be kept secret at all times.**
 
 ### TITLE
-
 The TITLE variable is passed by the [View API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#view) as title param to the view template. The TITLE is also used by the [Cookie API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#cookie) as name for cookies set as response header. TITLE defaults to 'GEOLYTIX | XYZ'.
 
 ### DIR
-
 DIR is the path which extends the domain for all requests. Run locally with a DIR value '/latest' the XYZ API would be accessible on **localhost:3000/latest/api/***. The DIR default is an empty string.
 
 ### PORT
-
 The PORT can be set for instances which use express. The default PORT is 3000.
 
 ### WORKSPACE
-
 A resource locator for the [Workspace API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#workspace-1).
 
 ```
@@ -42,14 +38,14 @@ The `cloudfront:` prefix will request the workspace document through the [Cloudf
 
 The `mongodb:` prefix will request the workspace document from the [mongodb provider](https://github.com/GEOLYTIX/xyz/wiki/XYZ#mongodb).
 
+### WORKSPACE_AGE
+The time in milliseconds before the workspace cache will be retired from the [Workspace API cache](https://github.com/GEOLYTIX/xyz/wiki/XYZ#cache).
+
 ```
 WORKSPACE_AGE: 60000
 ```
 
-The time in milliseconds before the workspace cache will be retired from the [Workspace API cache](https://github.com/GEOLYTIX/xyz/wiki/XYZ#cache).
-
 ### SRC_*
-
 SRC_* wildcards are matched to request parameter or SRC_* parameter in the workspace for substitution.
 
 SRC_DIR: "/latest" will replace any occurance of ${DIR} in the workspace.
@@ -62,21 +58,36 @@ SRC_DIR: "/latest" will replace any occurance of ${DIR} in the workspace.
 ```
 
 ### PUBLIC | PRIVATE
+The `PUBLIC` or `PRIVATE` value is a DBS connection string for the [Access Control List (ACL)](https://github.com/GEOLYTIX/xyz/wiki/Security#acl).
 
-Directive for the XYZ instance [authentication strategy](https://github.com/GEOLYTIX/xyz/wiki/Security#authentication-strategy). The PUBLIC or PRIVATE value is a DBS connection string for the [Access Control List (ACL)](https://github.com/GEOLYTIX/xyz/wiki/Security#acl).
+### SECRET
+A `SECRET` must provided in combination with an Access Control List (ACL). The `SECRET` is used to sign and verify user cookies.
+
+### APPROVAL_EXPIRY
+The time in days before a newly registered account will automatically expire. The expiry date can be reset or removed in the user admin console.
 
 ### USER_DOMAINS
-
 Comma seperated list of valid email domains for user registration.
 
 ### PASSWORD_REGEXP
-
 Overwrites the default Regular Expression used to validate password complexity in the user/register endpoint. Defaults to `(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])^.{10,}$` if not specified.
 
 ### TRANSPORT
+An smtps connection string which includes the email address seprated with a colon from the password @host. The @ in the email address must be escaped. The transport must be defined to allow the XYZ host sending emails for account verification and approval.
+
+```json
+"TRANSPORT": "smtps:xyz%40geolytix.co.uk:***@smtp.gmail.com"
+```
+
+The transport components can also be defined individually.
+
+```json
+"TRANSPORT_EMAIL": "xyz@geolytix.co.uk",
+"TRANSPORT_HOST": "smtp-relay.gmail.com",
+"TRANSPORT_PASSWORD": "***",
+```
 
 ### DBS_*
-
 A collection of Postgres database connections can be defined as DBS_* environment variables. The `DBS_` prefix will be ommited from the name of the connection. A Postgres connection string must be provided as value an DBS_* env.
 
 `?sslmode=require` must be add to a connection string which requires a secure connection.
@@ -142,7 +153,6 @@ The `dbs` and `schema.table` must be provided as parameters in the LOGGER env.
 ```
 
 ### CUSTOM_TEMPLATES
-
 Any default template getting assigned when the workspace is being assembled can be overriden by assigning a custom template to the same key in the templates object. A JSON file with multiple templates mapped to their respective keys can be assigned as `CUSTOM_TEMPLATES` process env variable.
 
 ```JSON
