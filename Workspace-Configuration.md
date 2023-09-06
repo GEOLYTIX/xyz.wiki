@@ -221,6 +221,26 @@ An array for the symbol and colour being assigned to `mapview.locations{}` when 
 ],
 ```
 
+## .layer{}
+The layer JSON will be merged with the `locale.layer{}` when a layer is added to a mapview. The `locale.layer{}` acts as a master template for all layers in a locale. This allows to assign the same filter or draw defaults to every layer in a locale.
+
+```json
+"layer": {
+  "filter": {
+    "current": {
+      "country_code": {
+        "match": "GBR"
+      }
+    }
+  },
+  "draw": {
+    "defaults": {
+      "country_code": "GBR"
+    }
+  }
+}
+```
+
 ## .layers{}
 
 Only layers within the `locale.layers{}` object are available within the context of a locale being used to initialise a mapview.
