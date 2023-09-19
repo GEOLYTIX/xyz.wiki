@@ -1219,15 +1219,33 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 ```
 
 #### Report
-```type: report``` This will add a hyperlink to the text and a report icon on the infoj entry. 
-<br>Within an infoj object of ```type: report``` you must provide a template for the html report. ```template:'report_name'```
+`type:"report"` will create a node containing an icon and anchor tag (link). The default icon class is `mask-icon wysiwyg`. The default label for the link is "Report". The default url path will refer to the XYZ View API. The URL parameter are constructed from the params object. The location ID, layer and locale key are assigned as default for `type:"report"` link entries.
 
 ``` json 
 {
-  "field": "field_name",
   "type": "report",
+  "icon_class": "mask-icon wysiwyg",
+  "label": "Report",
   "report": {
     "template": "city_report"
+  },
+  "params": {
+    "param": "value"
+  }
+} 
+```
+
+#### Link
+`type:link` will create a node containing an icon and anchor tag (link). The default icon class is `mask-icon open-in-new`. The default label for the link is "Link". An URL path must be defined as `entry.url`. The URL parameter are constructed from the params object.
+
+``` json 
+{
+  "type": "link",
+  "icon_class": "mask-icon open-in-new",
+  "label": "Link",
+  "url": "https://geolytix.com",
+  "params": {
+    "param": "value"
   }
 } 
 ```
