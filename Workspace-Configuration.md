@@ -1220,6 +1220,7 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 
 #### Report
 `type:"report"` will create a node containing an icon and anchor tag (link). The default icon class is `mask-icon wysiwyg`. The default label for the link is "Report". The default url path will refer to the XYZ View API. The URL parameter are constructed from the params object. The location ID, layer and locale key are assigned as default for `type:"report"` link entries.
+The icon style can be set as inline style provided as `icon_style` string value.
 
 ``` json 
 {
@@ -1237,6 +1238,7 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 
 #### Link
 `type:link` will create a node containing an icon and anchor tag (link). The default icon class is `mask-icon open-in-new`. The default label for the link is "Link". An URL path must be defined as `entry.url`. The URL parameter are constructed from the params object.
+The icon style can be set as inline style provided as `icon_style` string value.
 
 ``` json 
 {
