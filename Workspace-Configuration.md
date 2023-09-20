@@ -769,6 +769,12 @@ The meta value will be rendered as innerHTML in legend element below the title.
 #### .field / template
 The field which must be assigned as a feature property in the layer data. Depending on the theme type the feature style will be assigned from a lookup in the `theme.cat{}` or `theme.cat_array[]`. A query template will be used in the dataset query if the field matches a `workspace.templates{}` key.
 
+#### .setLabel
+A label with the `setLabel` key value will be set as the `style.label{}` from the `style.labels{}` object.
+
+#### .setHover
+A label with the `setHover` key value will be set as the `style.hover{}` from the `style.hovers{}` object.
+
 #### .type: "categorized"
 A categorized theme can be used to assign a style object from a `cat{}` where the cat key matches a feature's [field] property value. The cat `.label` can be set for display in the theme legend. Keys must be decoded in order to be matched with field values that contain special characters. e.g. "Red%20%26%20Blue" instead of "Red & Blue".
 
