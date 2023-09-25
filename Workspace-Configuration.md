@@ -1442,7 +1442,7 @@ Within an infoj object of `type: "geometry"` you must provide a fieldfx of the g
 * `label` - This is the label associated with the checkbox in the infoj.
 * `query` - This is a query to select only the relevant geometries from the same table as is used in the layer to clone. <br> For instance if you click on a polygon and want to clone the thematic for hexagons that have a polygon_id associated to them, the query would be `SELECT hexagons FROM table WHERE polygon_id=%{id}`.
 * `queryparams` - This is the parameters for the query.
-* `theme` - This is the theme you wish to clone from the layer, just copy it from the `layer.json` file directly. 
+* `style` - If left off will default to the style from the layer you are cloning from, otherwise will use the style provided.
 
 ``` json 
 {
@@ -1455,6 +1455,7 @@ Within an infoj object of `type: "geometry"` you must provide a fieldfx of the g
   "queryparams": {
     "id": true
   },
+"style": {
   "theme": {
     "type": "graduated",
     "field": "glx_ff_21",
@@ -1475,6 +1476,40 @@ Within an infoj object of `type: "geometry"` you must provide a fieldfx of the g
       }
     ]
   }
+ }
+}
+```
+
+#### Vector Layer
+`type: vector_layer` allows you to create an infoj object from a query (this is the equivalent of `mvt_clone` but for point data).
+<br>This infoj object will then create a tickbox and when checked will draw the points to the mapview.
+* `zIndex` (optional) - This allows control of the order of drawing. If the `zIndex` for the `type: mvt_clone` is higher than for the geometries on the location, then the `type:mvt_clone` thematic will be drawn on top. 
+* `display` (optional) - When set to `true` the points will load automatically when you click on a location.
+* `label` - This is the label associated with the checkbox in the `infoj`.
+* `query` - This is a query to select only the relevant geometries, e.g. `SELECT ST_AsText(geom_p_4326) FROM table WHERE site_id=%{id}`.
+* `queryparams` - This is the parameters for the query.
+* `style` - The style for the points, can use a default point or use thematics here. 
+
+``` json 
+{
+    "label": "Nearest to Catchments",
+    "type": "vector_layer",
+    "format": "wkt",
+    "srid": "4326",
+    "display": true,
+    "query": "uk_site_catchment",
+    "queryparams": {
+        "id": true,
+        "reduce": true
+    },
+    "style": {
+        "default": {
+            "icon": {
+                "type": "dot",
+                "fillColor": "#f2fc"
+            }
+        }
+    }
 }
 ```
 
