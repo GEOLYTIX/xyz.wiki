@@ -1483,7 +1483,7 @@ Within an infoj object of `type: "geometry"` you must provide a fieldfx of the g
 #### Vector Layer
 `type: vector_layer` allows you to create an infoj object from a query (this is the equivalent of `mvt_clone` but for point data).
 <br>This infoj object will then create a tickbox and when checked will draw the points to the mapview.
-* `zIndex` (optional) - This allows control of the order of drawing. If the `zIndex` for the `type: mvt_clone` is higher than for the geometries on the location, then the `type:mvt_clone` thematic will be drawn on top. 
+* `zIndex` (optional) - This allows control of the order of drawing. 
 * `display` (optional) - When set to `true` the points will load automatically when you click on a location.
 * `label` - This is the label associated with the checkbox in the `infoj`.
 * `query` - This is a query to select only the relevant geometries, e.g. `SELECT ST_AsText(geom_p_4326) FROM table WHERE site_id=%{id}`.
