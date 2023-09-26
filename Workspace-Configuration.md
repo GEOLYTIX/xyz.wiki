@@ -1488,7 +1488,7 @@ Within an infoj object of `type: "geometry"` you must provide a fieldfx of the g
 * `label` - This is the label associated with the checkbox in the `infoj`.
 * `query` - This is a query to select only the relevant geometries, e.g. `SELECT ST_AsText(geom_p_4326) FROM table WHERE site_id=%{id}`.
 * `queryparams` - This is the parameters for the query.
-* `style` - The style for the points, can use a default point or use thematics here. 
+* `style` - The style for the points, can use a default point only.
 
 ``` json 
 {
