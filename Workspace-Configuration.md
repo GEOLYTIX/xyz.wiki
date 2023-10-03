@@ -1178,7 +1178,12 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 {
   "field": "field_name",
   "type": "numeric",
-  "precision": 5
+  "formatterParams": {
+      "options": {
+          "maximumFractionDigits": 5
+      },
+      "locale": "en-GB"
+  }
 } 
 ```
 
