@@ -1171,11 +1171,12 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 
 #### Numeric
 ```type: numeric``` This will keep the number as it exists on the database.
-
+* `precision` Will allow you to set the number of decimal places, defaults to 2.
 ``` json 
 {
   "field": "field_name",
-  "type": "numeric"
+  "type": "numeric",
+  "precision": 5
 } 
 ```
 
