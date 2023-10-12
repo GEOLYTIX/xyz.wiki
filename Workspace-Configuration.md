@@ -1311,9 +1311,24 @@ The icon style can be set as inline style provided as `icon_style` string value.
   "maxlength": 7
 }
 ```
+#### image
+The `type:image` entry will show a thumbnail of an image from a cloudinary url stored as the entry.field value. If editable it is possible to delete the image or upload an image if the value is null.
 
-#### Images
-The `type: images` entry will be displayed as a gallery of thumbnails in the location view. The thumbnails can be previewed by clicking. An interface to upload or delete images is available with the `entry.edit: true` flag.
+A `cloudinary_folder` must be provided to determine the location where the images are stored.
+
+``` json 
+{
+  "field": "field_name",
+  "type": "image",
+  "cloudinary_folder": "folder_name",
+  "edit": true
+}
+```
+
+A valid `CLOUDINARY_URL` must be in the process env in order to upload or remove images.
+
+#### images
+The `type:images` entry will be displayed as a gallery of thumbnails in the location view. The thumbnails can be previewed by clicking. An interface to upload or delete images is available with the `entry.edit:true` flag.
 
 A `cloudinary_folder` must be provided to determine the location where the images are stored.
 
@@ -1418,13 +1433,16 @@ Here we can provide:
 <br> You can also provide ```table: true``` which will provide the table defined on the layer. This is especially useful when using a template but defining the table for each locale within the layer.json. <br> This requires the SQL query to contain ```FROM ${table}``` to ensure it only returns information from the relevant table location.
 <br> You can provide ```filter: true``` which will pass the filters selected on the layer to the query. This requires ```WHERE true ${filter}``` to be added to the query.
 
-#### Geometry
-Within an infoj object of `type: "geometry"` you must provide a fieldfx of the geometry. `fieldfx: ST_asGeoJSON(geom_4326)`
+#### geometry
+The type `type:geometry` field value must be geojson. The geometry will be added to the mapview with the provided style. The location style will be assigned to the entry.style. The `location.layer.srid` will be assumed as projection if not implicit as `entry.srid`. A fieldfx function can be used to generate the required format in the location.get() request.
+
+A draw config block can be defined in the entry root or within the edit block. Drawing will always be available if defined on the root or can be toggled with editing if defined in the edit block.
 
 ``` json 
 {
   "label": "Label",
   "field": "field_name",
+  "srid": "4326",
   "fieldfx": "ST_asGeoJson(geom_4326)",
   "type": "geometry",
   "style": {
@@ -1435,9 +1453,11 @@ Within an infoj object of `type: "geometry"` you must provide a fieldfx of the g
   },
   "dependents": ["pin"],
   "edit": {
-    "geometry": true,
     "modifyBtnOnly": {
       "label": "Move Site"
+    },
+    "draw": {
+      "polygon": true
     }
   }
 }
