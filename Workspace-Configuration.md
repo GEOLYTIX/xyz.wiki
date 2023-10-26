@@ -1152,17 +1152,23 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 ```
 
 #### Date
-`type: date`  Adds a date `infoj` entry. <br>Database field must be of type bigint.
+`type: date`  Adds a date `infoj` entry. <br>Database field must be of type bigint. <br>By default this will show as dd/mm/yyyy, hh:mm:ss.<br> To return just the date in format dd/mm/yyyy add the `locale` and `options` object.
 ```json 
 {
       "field": "date",
       "title": "Date",
-      "type": "date"
+      "type": "date",
+      "locale": "en-UK",
+      "options": {
+        "year": "numeric",
+        "month": "2-digit",
+        "day": "2-digit"
+      }
 }
 ```
 
 #### Date Time
-`type: datetime` Adds a datetime `infoj` entry. <br>Database field must be of type bigint.
+`type: datetime` Adds a datetime `infoj` entry. <br>Database field must be of type bigint.<br>By default this will show as dd/mm/yyyy, hh:mm:ss.<br>You can control this with the `locale` and `options` object.
 ``` json 
 {
       "field": "date",
