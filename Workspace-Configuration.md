@@ -851,19 +851,20 @@ A graduated theme can be used to assign a style object from a `cat_array[]` entr
 ```
 
 #### .type: "distributed"
-A distributed theme will assign style objects from the `.cat_array[]` array in a manner the reduces the likelihood of the same style being applied to neighbouring features. The theme method will distribute each style equally among the layer features.
+A distributed theme will assign style objects from the `.cat_array[]` array in a manner the reduces the likelihood of the same style being applied to neighbouring features. The theme method will distribute each style equally among the layer features. A field can be assigned to distribute cat values. The same field value will be assigned the same cat style. This is optional by default the feature property `id` will be used to distribute cat styles.
 
 ``` json
 "type": "distributed",
+"field": "id",
 "cat_arr": [
   {
-    "fillColor": "red"
+    "fillColor": "#f00"
   },
   {
-    "fillColor": "green"
+    "fillColor": "#0f0"
   },
   {
-    "fillColor": "blue"
+    "fillColor": "#00f"
   }
 ]
 ```
