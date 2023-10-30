@@ -541,68 +541,29 @@ MVT feature geometry must be `SRID:3857`.
 "format": "mvt",
 "mvt_cache": "table_name",
 ```
+#### Vector (WKT, Geojson, Cluster)
+The Vector format should be used for `wkt`, `geojson` and `cluster` formats. 
+As of v4.7.2 the methods have been combined into `vector.mjs` for ease of maintainability. 
 
-### WKT (Well Known Text)
-The WKT format is more compact than [Geo]JSON. No keys are provided in the response from a WKT query. All features are provided as a Well Known Array with the feature ID being the first and the WKT geometry value, the second array value. All subsequent values are field values in the order of the fields array as request parameter.
-
-WKT layer data is requested without a viewport from the XYZ Query API. Changing the viewport will not require for additional data to be loaded, but layer data must be requested again if the current layer filter are changed.
-
-#### .cluster{}
-Features maybe clustered in the mapview by defining the `cluster.distance` as integer [pixel]. The `cluster.label` field will be displayed in the popup to get a location from multiple possible in a cluster.
-
-``` json 
-"format": "wkt",
-"cluster": {
-  "distance": 30, //pixel
-  "label": "field" 
-}
+``` json
+"type": "vector",
+"cluster":{
+  "resolution":0.2,
+  "distance": 10,
+  "label": "field",
+  "hexgrid": true
+}, 
+"fade": true
 ```
 
-### GeoJSON
-GeoJSON datasets are more verbose with all properties for each feature keyed in the `feature.properties{}` object. The GeoJSON format supports all geometry types and projections.
-
-GeoJSON data is requested without a viewport from the XYZ Query API. Changing the viewport will not require for additional data to be loaded, but layer data must be requested again if the current layer filter are changed.
-
-#### .properties{}
-The `layer.properties` object defines which feature properties are assigned by the XYZ layer query. The field defined as key is assigned as the key-value to the feature properties in the Query API response. A query template will be used instead of the field name if the key matches a [query] template in the `workspace.templates{}`.
-
-#### .cluster{}
-Features maybe clustered in the mapview by defining the `cluster.distance` as integer [pixel]. The `cluster.label` field will be displayed in the popup to get a location from multiple possible in a cluster.
-
-``` json 
-"format": "geojson",
-"properties": {
-  "field": "as"
-}
-"cluster": {
-  "distance": 30, //pixel
-  "label": "field"
-},
-    
-```
-
-### Cluster
-The [point] cluster format allows to query the viewport in larger dataset with point geometries in a cartographic projection [not lat/lng].
-
-Data must be requested from the XYZ API whenever the viewport or current layer filter are modified. Features will be clustered in the database query by grid aggregation. The individual features are not identifiable within the cluster feature. The cluster feature has a count property which is the number of aggregated features. In order to get a location from a cluster feature it is necessary to query the ids and the referenced `cluster.label` for the n [count] nearest features to the cluster feature's x/y origin.
-
-The `cluster.resolution` for the grid aggregation is a fraction of the average tile length at a given zoom level [z param].
-
-A hex grid aggregation will be applied if the `cluster.hexgrid` flag is set.
-
-The mapview render will fade the layer while requesting new data if the `cluster.fade` flag is set.
-
-The `cluster.label` field will be displayed in the popup to get a location from multiple possible in a cluster.
-
-``` json 
-"format": "cluster",
-"cluster": {
-  "resolution": 0.1,
-  "label": "field", 
-  "hexgrid": true,
-  "fade": true
-}
-```
+Parameters: 
+`layer.cluster` - Object containing: <br>
+1. `resolution` (optional) - Required for cluster format layers. This is a fraction of the average tile length at a given zoom level [z param].<br>
+2. `distance` (optional) - Required for WKT format layers.<br>
+NOTE - `resolution` and `distance` are mutually exclusive, you CANNOT use them together. <br>
+3. `label` (optional) - The label field to use when clicking on a cluster, defaults to the `layer.qID`. <br>
+* `layer.hexgrid` - A flag that if set to `true`, A hex grid aggregation will be applied.<br>
+* `layer.fade` - A flag that if set to `true`, will fade the layer while requesting new data.
 
 ### MapLibre
 The maplibre library will be dynamically loaded if not found as global. An `.accessToken` must be provided to access private datasets and styles hosted by mapbox.
@@ -1192,17 +1153,23 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 ```
 
 #### Date
-`type: date`  Adds a date `infoj` entry. <br>Database field must be of type bigint.
+`type: date`  Adds a date `infoj` entry. <br>Database field must be of type bigint. <br>By default this will show as dd/mm/yyyy, hh:mm:ss.<br> To return just the date in format dd/mm/yyyy add the `locale` and `options` object.
 ```json 
 {
       "field": "date",
       "title": "Date",
-      "type": "date"
+      "type": "date",
+      "locale": "en-UK",
+      "options": {
+        "year": "numeric",
+        "month": "2-digit",
+        "day": "2-digit"
+      }
 }
 ```
 
 #### Date Time
-`type: datetime` Adds a datetime `infoj` entry. <br>Database field must be of type bigint.
+`type: datetime` Adds a datetime `infoj` entry. <br>Database field must be of type bigint.<br>By default this will show as dd/mm/yyyy, hh:mm:ss.<br>You can control this with the `locale` and `options` object.
 ``` json 
 {
       "field": "date",

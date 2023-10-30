@@ -170,6 +170,23 @@ The File API allows access to the process file system. The root for file locator
 
 ### [acl](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/acl.js)
 
+### [add](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/add.js)
+
+**Prerequisite:** 
+For the endpoint to function correctly, the password field in the ACL must be set to nullable.
+
+**Endpoint URL:**
+```
+/api/user/add?email=test@test.co.za
+```
+
+**Example Response:**
+```json
+{
+    "message": "test@test.co.za added to ACL."
+}
+```
+
 ### [admin](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/admin.js)
 
 ### [auth](https://github.com/GEOLYTIX/xyz/blob/main/mod/user/auth.js)
