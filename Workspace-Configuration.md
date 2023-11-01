@@ -1552,7 +1552,29 @@ If configured a placeholder will be set on the edit input element where availabl
   "options": ["A", "B"]
 }
 ```
-
+#### Options 
+Three options here: 
+1. Provide defined options 
+ ``` json 
+"edit": {
+  "options": ["A", "B"]
+}
+```
+2. Provide empty options array 
+<br>This will then use the `distinct_values` template to get all values from the field on the table as provide them. 
+ ``` json 
+"edit": {
+  "options": []
+}
+```
+3. Provide query
+<br>This will then run the provided query to get the values for the options.<br>This query must in the `workspace.templates` object. 
+ ``` json 
+"edit": {
+  "query": "edit_options",
+  "options": []
+}
+```
 #### Modifying Geometry
 If you wish to edit geometry, then we must specify this in the `edit` object.
 
