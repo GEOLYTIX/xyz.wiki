@@ -147,6 +147,9 @@ Whether the SQL search term should be prefixed with a wildcard [%].
 ### .limit
 Limits the maximum number of results per search/dataset. Defaults to 10.
 
+### .no_result
+The result string to be shown for a gazetteer/dataset query which doesn't return any results. No result entry will be shown for `no_result:null`.
+
 ### .maxZoom
 Limits the zoom level when setting the mapview viewport for a location from a gazetteer search. 
 
@@ -1406,6 +1409,8 @@ The type `type:geometry` field value must be geojson. The geometry will be added
 
 A draw config block can be defined in the entry root or within the edit block. Drawing will always be available if defined on the root or can be toggled with editing if defined in the edit block.
 
+The entry will be skipped with the `hideNoEdit` flag set and editing disabled.
+
 ``` json 
 {
   "label": "Label",
@@ -1420,6 +1425,7 @@ A draw config block can be defined in the entry root or within the edit block. D
     "fillOpacity": 0.2
   },
   "dependents": ["pin"],
+  "hideNoEdit": true,
   "edit": {
     "modifyBtnOnly": {
       "label": "Move Site"
