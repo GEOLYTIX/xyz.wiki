@@ -256,12 +256,12 @@ A [layer] template whose key is matching a key in the `.layers{}` object will be
 A JSON layer is a configuration object which can be added to a mapview. The MAPP library will decorate the JSON layer when it is added to the mapview to create a functional layer object which can be accessed through the mapview.layers list object.
 
 ## .template
-When requested from the Workspace API a matching `layer.template` from the workspace templates will be assigned to the JSON layer.
-
-Any template matching the layer key will be assigned to the layer JSON.
+The layer object will be merged into a template which matches the layer key. Alternatively a template can be referenced by the template property.
 
 ## .templates[]
-Multiple templates can be assigned to the JSON layer. The Workspace API will merge any templates from the workspace templates referenced in the `layer.templates[]` array.
+Multiple templates can be assigned to the JSON layer. The Workspace API will merge these templates in order into the layer object.
+
+**Please note the reversed order: The layer is merged into a template. But templates are merged into the layer.**
 
 ## .name
 If not set the JSON layer key will be assigned as the layer's name. The name is assigned to the header of a layer view.
