@@ -840,7 +840,7 @@ Multiple `theme{}` configurations can be provided as `layer.style.themes{}`. Wit
 
 ## style{}
 
-### .skip 
+### .skip{}
 It is possible to skip themes by using the `skip:true` flag. This is useful when you wish to remove a theme from a template. <br>The example below would skip the `Fascia` theme.
 ``` json 
   "style": {
