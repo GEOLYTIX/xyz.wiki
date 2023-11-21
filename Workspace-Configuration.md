@@ -840,6 +840,17 @@ Multiple `theme{}` configurations can be provided as `layer.style.themes{}`. Wit
 
 ## style{}
 
+### .skip 
+It is possible to skip themes by using the `skip:true` flag. This is useful when you wish to remove a theme from a template. <br>The example below would skip the `Fascia` theme.
+``` json 
+  "style": {
+    "themes": {
+      "Fascia": {
+        "skip": true
+      }
+}
+```
+
 ### .icon[]
 The icon can be defined as an array where the first item in the array will be rendered first and subsequent items will be rendered on top. Default legend icons are rendered 24 by 24px. A legendScale must be applied to scale down the icons to fit into the default sized canvas.
 
