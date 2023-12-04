@@ -527,6 +527,18 @@ Default params for the circle configuration panel can be overwritten.
 Creates a single point geometry on the current locator position.
 There are no additional configuration keys for the rectangle geometry draw interaction.
 
+### snap
+If defined within the drawing type, the `snap:true` flag will configure the drawing interaction snapping to geometries from the draw layer. A layer key for another layer added to the same mapview can be provided instead.
+```js
+"draw": {
+  "polygon": {
+    "snap": {
+      "layer": "layer_key"
+    }
+  }
+}
+```
+
 ### .[custom]{} layer.draw plugin
 A custom draw method can be created by assigning the method to `mapp.ui.elements.drawing{}`.
 
