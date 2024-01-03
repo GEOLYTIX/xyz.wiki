@@ -322,10 +322,28 @@ The `layer.filter{}` object will be created if undefined when a layer is decorat
 
 The XYZ sqlFilter.js module will turn JSON filter into SQL [Postgres] filter expression.
 
+### .default
+The layer.filter.default will always be applied in addition to any role or current filter. The default filter is looked up directly from the layer JSON and can not be modified by a client request. The default filter can be defined as string or object.
+
+```json
+// default filter as string
+"default": "(NOT retailer = ANY (ARRAY['Booths','Co-op']))"
+
+// default filter as object
+"default": {
+  "retailer": {
+    "ni": [
+      "Booths",
+      "Co-op"
+    ]
+  }
+}
+```
+
 ### gte (greater than or equal) filter
 A gte filter will pass records where the filter field has a numeric value which is equal or greater than filter value. In a `gt` filter the value must be greater than.
 
-``` json 
+```json 
 "field": {
   "gte": 10000
 }
@@ -337,7 +355,7 @@ WHERE "field" >= 1000
 ### lte (lesser than or equal) filter
 A lte filter will pass records where the filter field has a numeric value which is equal or lesser than filter value. In a `lt` filter the value must be lesser than.
 
-``` json 
+```json 
 "field": {
   "lte": 10000
 }
