@@ -325,7 +325,7 @@ The XYZ sqlFilter.js module will turn JSON filter into SQL [Postgres] filter exp
 ### .default
 The layer.filter.default will always be applied in addition to any role or current filter. The default filter is looked up directly from the layer JSON and can not be modified by a client request. The default filter can be defined as string or object.
 
-```json
+```js
 // default filter as string
 "default": "(NOT retailer = ANY (ARRAY['Booths','Co-op']))"
 
