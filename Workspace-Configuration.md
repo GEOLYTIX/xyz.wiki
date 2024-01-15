@@ -1826,15 +1826,41 @@ Adds a toolbar button which will clear all current headerFilter.
 ```
 
 #### .download_csv{}
-The `.download_csv` JSON will configure the export to a csv file from the dataview `.data`.
+##### Tabulator Download
+* The `.download_csv` can be set to a value of `true` which will just download the data using the built in Tabulator formatter on any Tabulator `dataview`. 
+``` json 
+  "dataviews": {
+          "table": {
+            "display": true,
+            "target": "tabview",
+            "query": "query_dv",
+            "toolbar": {
+              "download_csv": true
+            },
+            "table": {
+             "autoColumns":true,
+             "columns":[]
+             }
+```
+##### MAPP.Utils.csvDownload
+* You can also specify a custom object for the download the data which will specify: the fields, the titles and the formats of these fields.
+###### Optional Params
+* `string: true` - Add this to a field to escape any value (this is required to prevent the download incorrectly breaking lines at commas if they exist in a field value). 
+* Header - To specify that the title of each field is used as the header column, pass a value of `true`,  by default this is `false`.
+* Separator - To specify the separator, by default this is a comma. 
+* Type - To specify the download type, by default this is UTF-8 CSV. 
+* Join - To specify the join, by default this is '\r\n'. 
+* Title - To specify the title, by default this is `file`. 
 
 ``` json 
 "download_csv": {
   "title": "DOWNLOAD_TITLE",
+  "header": true, 
   "fields": [
     {
       "field": "field_1",
-      "title": "Field 1"
+      "title": "Field 1",
+      "string": true
     },
     {
       "field": "field_2",
