@@ -773,7 +773,7 @@ A label with the `setLabel` key value will be set as the `style.label{}` from th
 A label with the `setHover` key value will be set as the `style.hover{}` from the `style.hovers{}` object.
 
 #### .type: "categorized"
-A categorized theme can be used to assign a style object from a `cat{}` where the cat key matches a feature's [field] property value. The cat `.label` can be set for display in the theme legend. Keys must be decoded in order to be matched with field values that contain special characters. e.g. "Red%20%26%20Blue" instead of "Red & Blue".
+A categorized theme can be used to assign a style object from a `cat{}` where the cat key matches a feature's [field] property value. The cat `.label` can be set for display in the theme legend.
 
 ``` json
 "type": "categorized",
@@ -799,7 +799,34 @@ A categorized theme can be used to assign a style object from a `cat{}` where th
   }
 }
 ```
-
+##### .distribution.count
+A `distribution: count` key-value pair added to a categorized thematic will use the [simple-statistics](https://github.com/simple-statistics/simple-statistics) library to only show options in the legend that are present in the viewport.
+<br>The configuration developer will just provide the style for each break required in the data, and then the jenks breaks are generated using the data within the viewport. 
+``` json 
+"type": "categorized",
+"field": "colour",
+"distribution": "count",
+"cat": {
+  "red": {
+    "label": "Red"
+    "style": {
+      "fillColor": "#f00"
+    }
+  },
+  "green": {
+    "label": "Green"
+    "style": {
+      "fillColor": "#0f0"
+    }
+  },
+  "blue": {
+    "label": "Blue"
+    "style": {
+      "fillColor": "#00f"
+    }
+  }
+}
+```
 #### .type: "graduated"
 A graduated theme can be used to assign a style object from a `cat_array[]` entry where feature's [field] property value is below the entry `.value`.
 * The `legend` object allows the legend to be styled differently. <br>`layout:flex` will turn the legend into a flexbox instead of grid.<br>`alignContents` will allow the contents to be aligned.<br>`horizontal: true` will turn the legend from vertical to horizontal.<br>`nowrap: true` will force all legend entries onto one line, rather than wrapping.
@@ -843,7 +870,59 @@ A graduated theme can be used to assign a style object from a `cat_array[]` entr
   }
 ]
 ```
-
+##### .distribution.jenks
+A `distribution: jenks` key-value pair added to a graduated thematic will use the [simple-statistics](https://github.com/simple-statistics/simple-statistics) library to generate the breaks using a jenks classification. 
+<br>The configuration developer will just provide the style for each break required in the data, and then the jenks breaks are generated using the data within the viewport. 
+``` json 
+   "jenks": {
+              "label": "Thematic",
+              "type": "graduated",
+              "distribution": "jenks",
+              "field": "field_name",
+              "cat_arr": [
+                {
+                  "style": {
+                    "fillColor": "#f7fcfd"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#e5f5f9"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#ccece6"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#99d8c9"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#66c2a4"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#41ae76"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#238b45"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#005824"
+                  }
+                }
+              ]
+            }
+```
 #### .type: "distributed"
 A distributed theme will assign style objects from the `.cat_array[]` array in a manner the reduces the likelihood of the same style being applied to neighbouring features. The theme method will distribute each style equally among the layer features. A field can be assigned to distribute cat values. The same field value will be assigned the same cat style. This is optional by default the feature property `id` will be used to distribute cat styles.
 
