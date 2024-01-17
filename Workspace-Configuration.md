@@ -800,8 +800,11 @@ A categorized theme can be used to assign a style object from a `cat{}` where th
 }
 ```
 ##### .distribution.count
-A `distribution: count` key-value pair added to a categorized thematic will use the [simple-statistics](https://github.com/simple-statistics/simple-statistics) library to only show options in the legend that are present in the viewport.
+A `distribution: count` key-value pair added to a categorized thematic will use the [simple-statistics](https://github.com/simple-statistics/simple-statistics) library to only show options in the legend that are present in the viewport. This will show the number of that option in the thematic too: 
+<br>Red [10]
+<br>Green [8]
 <br>The configuration developer will just provide the style for each break required in the data, and then the jenks breaks are generated using the data within the viewport. 
+<br><b>NOTE - to use this on an `mvt` format layer, you will need to pass `layer.wkt_properties:true`.</b>
 ``` json 
 "type": "categorized",
 "field": "colour",
