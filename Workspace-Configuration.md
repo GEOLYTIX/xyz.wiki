@@ -805,6 +805,7 @@ A `distribution: count` key-value pair added to a categorized thematic will use 
 <br>Green [8]
 <br>The configuration developer will just provide the style for each break required in the data, and then the jenks breaks are generated using the data within the viewport. 
 <br><b>NOTE - to use this on an `mvt` format layer, you will need to pass `layer.wkt_properties:true`.</b>
+<br><b>NOTE - to use this on an `wkt` or `geojson` format layer, you will need to pass `layer.params.viewport:true`.</b><br>If you do not pass this, you will get the counts for the whole dataset and it will not update as you zoom in and zoom out.
 ``` json 
 "type": "categorized",
 "field": "colour",
