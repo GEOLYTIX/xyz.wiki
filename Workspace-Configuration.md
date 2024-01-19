@@ -112,6 +112,13 @@ The `.minZoom` integer value will limit the mapview's minimum zoom level. The re
 ## .maxZoom
 The `.maxZoom` integer value will limit the mapview's maximum zoom level. The relevant mapview zoom control will be disabled if the MinZoom level is matched by the current viewport.
 
+## .scaleBar
+The `.scaleBar` property in the mapview configuration allows you to specify the unit for the scale bar, enhancing the localization of the scale representation on the map.
+
+#### Configuration Options
+
+- **`scaleBar`** (string, optional): Specifies the unit for the scale bar. Acceptable values are 'metric' or 'imperial'. If not specified, the default value is 'metric'.
+
 ## .gazetteer{}
 A gazetteer can be configured for a locale to provide a query tool for locations referenced by a location property matching a search term. The mapp.ui library provides an input interface to display the gazetteer query response in a dropdown for selection.
 
