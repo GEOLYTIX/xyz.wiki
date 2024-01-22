@@ -884,8 +884,8 @@ A graduated theme can be used to assign a style object from a `cat_array[]` entr
 ##### .distribution.jenks
 A `distribution: jenks` key-value pair added to a graduated thematic will use the [simple-statistics](https://github.com/simple-statistics/simple-statistics) library to generate the breaks using a jenks classification. 
 <br>The configuration developer will just provide the style for each break required in the data, and then the jenks breaks are generated using the data within the viewport. 
-NOTE - to use this on an mvt format layer, you will need to pass layer.wkt_properties:true.
-NOTE - to use this on an wkt or geojson format layer, you will need to pass layer.params.viewport:true.
+<br><b>NOTE - to use this on an mvt format layer, you will need to pass layer.wkt_properties:true.
+<br>NOTE - to use this on an wkt or geojson format layer, you will need to pass layer.params.viewport:true.</b>
 ``` json 
    "jenks": {
               "label": "Thematic",
