@@ -112,8 +112,8 @@ The `.minZoom` integer value will limit the mapview's minimum zoom level. The re
 ## .maxZoom
 The `.maxZoom` integer value will limit the mapview's maximum zoom level. The relevant mapview zoom control will be disabled if the MinZoom level is matched by the current viewport.
 
-## .scaleBar
-The `.scaleBar` property in the mapview configuration allows you to specify the unit for the scale bar, enhancing the localization of the scale representation on the map.
+## [.ScaleLine](https://openlayers.org/en/latest/examples/scale-line.html)
+The `.ScaleLine` property in the mapview configuration allows you to specify the unit for the scale bar, enhancing the localization of the scale representation on the map.
 
 #### Configuration Options
 
