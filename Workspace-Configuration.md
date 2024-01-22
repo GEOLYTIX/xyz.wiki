@@ -117,7 +117,7 @@ The `.ScaleLine` property in the mapview configuration allows you to specify the
 
 #### Configuration Options
 
-- **`scaleBar`** (string, optional): Specifies the unit for the scale bar. Acceptable values are 'metric' or 'imperial'. If not specified, the default value is 'metric'.
+- **`ScaleLine`** (string, optional): Specifies the unit for the scale bar. Acceptable values are 'metric' or 'imperial'. If not specified, the default value is 'metric'.
 
 ## .gazetteer{}
 A gazetteer can be configured for a locale to provide a query tool for locations referenced by a location property matching a search term. The mapp.ui library provides an input interface to display the gazetteer query response in a dropdown for selection.
