@@ -112,6 +112,13 @@ The `.minZoom` integer value will limit the mapview's minimum zoom level. The re
 ## .maxZoom
 The `.maxZoom` integer value will limit the mapview's maximum zoom level. The relevant mapview zoom control will be disabled if the MinZoom level is matched by the current viewport.
 
+## [.ScaleLine](https://openlayers.org/en/latest/examples/scale-line.html)
+The `.ScaleLine` property in the mapview configuration allows you to specify the unit for the scale bar, enhancing the localization of the scale representation on the map.
+
+#### Configuration Options
+
+- **`ScaleLine`** (string, optional): Specifies the unit for the scale bar. Acceptable values are 'metric' or 'imperial'. If not specified, the default value is 'metric'.
+
 ## .gazetteer{}
 A gazetteer can be configured for a locale to provide a query tool for locations referenced by a location property matching a search term. The mapp.ui library provides an input interface to display the gazetteer query response in a dropdown for selection.
 
@@ -325,7 +332,7 @@ The XYZ sqlFilter.js module will turn JSON filter into SQL [Postgres] filter exp
 ### .default
 The layer.filter.default will always be applied in addition to any role or current filter. The default filter is looked up directly from the layer JSON and can not be modified by a client request. The default filter can be defined as string or object.
 
-```json
+```js
 // default filter as string
 "default": "(NOT retailer = ANY (ARRAY['Booths','Co-op']))"
 
@@ -773,7 +780,7 @@ A label with the `setLabel` key value will be set as the `style.label{}` from th
 A label with the `setHover` key value will be set as the `style.hover{}` from the `style.hovers{}` object.
 
 #### .type: "categorized"
-A categorized theme can be used to assign a style object from a `cat{}` where the cat key matches a feature's [field] property value. The cat `.label` can be set for display in the theme legend. Keys must be decoded in order to be matched with field values that contain special characters. e.g. "Red%20%26%20Blue" instead of "Red & Blue".
+A categorized theme can be used to assign a style object from a `cat{}` where the cat key matches a feature's [field] property value. The cat `.label` can be set for display in the theme legend.
 
 ``` json
 "type": "categorized",
@@ -799,7 +806,38 @@ A categorized theme can be used to assign a style object from a `cat{}` where th
   }
 }
 ```
-
+##### .distribution.count
+A `distribution: count` key-value pair added to a categorized thematic will use the [simple-statistics](https://github.com/simple-statistics/simple-statistics) library to only show options in the legend that are present in the viewport. This will show the number of that option in the thematic too: 
+<br>Red [10]
+<br>Green [8]
+<br>The configuration developer will just provide the style for each category in the data, and then the count is generated using the data within the viewport. 
+<br><b>NOTE - to use this on an `mvt` format layer, you will need to pass `layer.wkt_properties:true`.</b>
+<br><b>NOTE - to use this on an `wkt` or `geojson` format layer, you will need to pass `layer.params.viewport:true`.</b><br>If you do not pass this, you will get the counts for the whole dataset and it will not update as you zoom in and zoom out.
+``` json 
+"type": "categorized",
+"field": "colour",
+"distribution": "count",
+"cat": {
+  "red": {
+    "label": "Red"
+    "style": {
+      "fillColor": "#f00"
+    }
+  },
+  "green": {
+    "label": "Green"
+    "style": {
+      "fillColor": "#0f0"
+    }
+  },
+  "blue": {
+    "label": "Blue"
+    "style": {
+      "fillColor": "#00f"
+    }
+  }
+}
+```
 #### .type: "graduated"
 A graduated theme can be used to assign a style object from a `cat_array[]` entry where feature's [field] property value is below the entry `.value`.
 * The `legend` object allows the legend to be styled differently. <br>`layout:flex` will turn the legend into a flexbox instead of grid.<br>`alignContents` will allow the contents to be aligned.<br>`horizontal: true` will turn the legend from vertical to horizontal.<br>`nowrap: true` will force all legend entries onto one line, rather than wrapping.
@@ -843,7 +881,61 @@ A graduated theme can be used to assign a style object from a `cat_array[]` entr
   }
 ]
 ```
-
+##### .distribution.jenks
+A `distribution: jenks` key-value pair added to a graduated thematic will use the [simple-statistics](https://github.com/simple-statistics/simple-statistics) library to generate the breaks using a jenks classification. 
+<br>The configuration developer will just provide the style for each break required in the data, and then the jenks breaks are generated using the data within the viewport. 
+<br><b>NOTE - to use this on an mvt format layer, you will need to pass layer.wkt_properties:true.
+<br>NOTE - to use this on an wkt or geojson format layer, you will need to pass layer.params.viewport:true.</b>
+``` json 
+   "jenks": {
+              "label": "Thematic",
+              "type": "graduated",
+              "distribution": "jenks",
+              "field": "field_name",
+              "cat_arr": [
+                {
+                  "style": {
+                    "fillColor": "#f7fcfd"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#e5f5f9"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#ccece6"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#99d8c9"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#66c2a4"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#41ae76"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#238b45"
+                  }
+                },
+                {
+                  "style": {
+                    "fillColor": "#005824"
+                  }
+                }
+              ]
+            }
+```
 #### .type: "distributed"
 A distributed theme will assign style objects from the `.cat_array[]` array in a manner the reduces the likelihood of the same style being applied to neighbouring features. The theme method will distribute each style equally among the layer features. A field can be assigned to distribute cat values. The same field value will be assigned the same cat style. This is optional by default the feature property `id` will be used to distribute cat styles.
 
@@ -1837,15 +1929,41 @@ Adds a toolbar button which will clear all current headerFilter.
 ```
 
 #### .download_csv{}
-The `.download_csv` JSON will configure the export to a csv file from the dataview `.data`.
+##### Tabulator Download
+* The `.download_csv` can be set to a value of `true` which will just download the data using the built in Tabulator formatter on any Tabulator `dataview`. 
+``` json 
+  "dataviews": {
+          "table": {
+            "display": true,
+            "target": "tabview",
+            "query": "query_dv",
+            "toolbar": {
+              "download_csv": true
+            },
+            "table": {
+             "autoColumns":true,
+             "columns":[]
+             }
+```
+##### MAPP.Utils.csvDownload
+* You can also specify a custom object for the download the data which will specify: the fields, the titles and the formats of these fields.
+###### Optional Params
+* `string: true` - Add this to a field to escape any value (this is required to prevent the download incorrectly breaking lines at commas if they exist in a field value). 
+* Header - To specify that the title of each field is used as the header column, pass a value of `true`,  by default this is `false`.
+* Separator - To specify the separator, by default this is a comma. 
+* Type - To specify the download type, by default this is UTF-8 CSV. 
+* Join - To specify the join, by default this is '\r\n'. 
+* Title - To specify the title, by default this is `file`. 
 
 ``` json 
 "download_csv": {
   "title": "DOWNLOAD_TITLE",
+  "header": true, 
   "fields": [
     {
       "field": "field_1",
-      "title": "Field 1"
+      "title": "Field 1",
+      "string": true
     },
     {
       "field": "field_2",

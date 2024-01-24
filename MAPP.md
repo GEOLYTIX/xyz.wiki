@@ -110,6 +110,8 @@ A single layer, or an array of layers provided as argument to the _mapview.addLa
 ## [fitView(extent:{}, opt_options:{})](https://github.com/GEOLYTIX/xyz/blob/main/lib/mapview/fitView.mjs)
 Fits view[port] of the _mapview.Map_ control to the provided extent. The options argument is passed on to the OL [view.fit()](https://openlayers.org/en/latest/apidoc/module-ol_View-View.html#fit) method as opt_options. The options argument allows to override defaults for the duration of the transition animation and viewport padding.
 
+> If provided with an invalid extent an Alert and warning will be displayed.
+
 ## [geoJSON(params:{})](https://github.com/GEOLYTIX/xyz/blob/main/lib/mapview/geoJSON.mjs)
 The _mapview.geoJSON_ method reads a single geoJSON geometry provided as _params.geometry_. The geometry will be transformed to the _mapview.srid_ projection if an SRID/EPSG code is provided as _params.dataProjection_. The zIndex for the layer can provided as param. A new OL vector source and layer will be created. The layer will be added to the _mapview.Map_ and returned. The style for the vector layer must be provided as _params.Style_.
 
