@@ -1182,8 +1182,9 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 ```type: numeric``` This will keep the number as it exists on the database.
 * `formatterParams` can be provided with will provide formatting for the `toLocaleString` of the value. 
 * Typically this will just want to be `maximumFractiondigits` which is the number of decimal places. 
-* Further options can be found [Here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString), by default the locale is set to `en-GB`. 
-``` json 
+* Further options can be found [Here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString), by default the locale is set to `en-GB`
+
+``` js 
 {
   "field": "field_name",
   "type": "numeric",
@@ -1193,7 +1194,17 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
       },
       "locale": "en-GB"
   }
-} 
+}
+```
+
+`rounnd:int` can be used as a shorthand for `formatterParams.options.maximumFractionDigits`
+
+```js
+{
+  "field": "field_name",
+  "type": "numeric",
+  "round": 1
+}
 ```
 
 #### Date
