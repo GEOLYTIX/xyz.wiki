@@ -416,6 +416,10 @@ Locations are functional mapp objects. Locations are not selected but need to ha
 
 A location object with a layer and id value must be provided to the mapp.location.get() method. A request will be sent to the [location/get API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#get). The response from the request will populate the entry values in the location.infoj[] array.
 
+## getInfoj
+
+A location object with a layer and id value must be provided to the mapp.location.getInfoj() method. A request will be sent to the [location/get API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#get). The response will be a populated infoj array of entries from the layer. The layer value can be provided as key or layer JSON. The layer JSON will be queried from the backend if provided as key.
+
 ### infoj[]
 
 The location.infoj[] array holds entry objects for the location as configured in the JSON layer.infoj[] in the workspace.
