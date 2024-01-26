@@ -52,6 +52,7 @@ mapp.Mapview({
  host: '/mapp', // REQUIRED; Can be relative
  target: 'Map', // REQUIRED; Can be string or instanceOf HTMLElement
  hooks: true,
+ loadPlugins: true,
  locale: {
   extent: {
    north: 62, //lat
@@ -82,7 +83,7 @@ mapp.Mapview({
 ```
 
 Setting `hooks: true` will update the URL parameter when the viewport changes. 
-
+<br>Note - setting `loadPlugins: true` requires the `mapview` to be `async`. Plugins from the locale are loaded and executed.
 ## Map
 The _mapview.Map_ control is an [OL Map interface](https://openlayers.org/en/latest/apidoc/module-ol_Map-Map.html) assigned by the Mapview decorator.
 
