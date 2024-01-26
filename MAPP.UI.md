@@ -231,9 +231,9 @@ The listview method decorates a target element to display location view drawers.
 
 A proxy object will be created for mapview.locations{}. The proxy setter will assign a style to the location record from the colour defined in the locations list array.
 
-## [infoj()](https://github.com/GEOLYTIX/xyz/blob/main/lib/ui/locations/infoj.mjs)
+## [infoj(location, infoj)](https://github.com/GEOLYTIX/xyz/blob/main/lib/ui/locations/infoj.mjs)
 
-The infoj method will iterate through a location's infoj[] entries and render the elements returned from an entry type method into the Location View grid.
+The infoj method will iterate through a location's infoj[] entries and render the elements returned from an entry type method into the Location View grid. The infoj argument can be provided as an array of field values to filter which entries from the location.infoj array should be processed.
 
 ## [entries{}](https://github.com/GEOLYTIX/xyz/blob/main/lib/ui/locations/entries/_entries.mjs)
 
