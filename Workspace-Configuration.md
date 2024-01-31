@@ -1632,24 +1632,40 @@ The entry will be skipped with the `hideNoEdit` flag set and editing disabled.
 #### Vector Layer
 `type: vector_layer` allows you to create an infoj object from a query (this is the equivalent of `mvt_clone` but for point data).
 <br>This infoj object will then create a tickbox and when checked will draw the points to the mapview.
+<br>You can apply thematic styling to this layer and use labels as you can with other layer formats.
 * `zIndex` (optional) - This allows control of the order of drawing. 
 * `display` (optional) - When set to `true` the points will load automatically when you click on a location.
 * `label` - This is the label associated with the checkbox in the `infoj`.
-* `query` - This is a query to select only the relevant geometries, e.g. `SELECT ST_AsText(geom_p_4326) FROM table WHERE site_id=%{id}`.
+* `query` - This is a query to select only the relevant geometries.
+<br>This requires a particular format as it cannot be a `src` but must be a `template`
+<br>NOTE - You need to return the geometry in the correct format for that layer type. e.g. `wkt` requires `ST_AsText(geom)`.
+``` json
+"query_vector": {
+     "template": "SELECT ST_AsText(geom_p_4326), thematic_field, thematic_label FROM table WHERE site_id=%{id}"
+}
+```
 * `queryparams` - This is the parameters for the query.
-* `style` - The style for the points, can use a default point only.
+<br>You MUST pass `reduce:true` to the queryparameters. 
+* `style` - The style for the points.
+<br>Note, to use `label` and `theme/themes` you must pass `params.fields` array containing the `fields` used.
 
 ``` json 
 {
-    "label": "Nearest to Catchments",
+    "label": "Label",
     "type": "vector_layer",
     "format": "wkt",
     "srid": "4326",
     "display": true,
-    "query": "uk_site_catchment",
+    "query": "query_vector",
     "queryparams": {
         "id": true,
         "reduce": true
+    },
+    "params": {
+      "fields": [
+        "thematic_field",
+        "thematic_label"
+      ]
     },
     "style": {
         "default": {
@@ -1657,28 +1673,37 @@ The entry will be skipped with the `hideNoEdit` flag set and editing disabled.
                 "type": "dot",
                 "fillColor": "#f2fc"
             }
-        }
-    }
+        },
+       "label": { 
+       "field": "thematic_label",
+       "title": "Label"
+       },
+       "theme": {
+        "title": "Thematic",
+        "type": "graduated",
+        "field": "thematic_field",
+        "cat_arr": [
+          {
+            "value": 0,
+            "label": "0 to 500",
+            "style": {
+              "fillColor": "#f7fcf5",
+              "fillOpacity": 0.5
+            }
+          },
+          {
+            "value": 500,
+            "label": "500 to 750",
+            "style": {
+              "fillColor": "#e5f5e0",
+              "fillOpacity": 0.5
+            }
+         }
+       ]
+      }
+   }
 }
 ```
-
-#### Update Entry
-`type: update_entry` allows you to set the email address of the client who last edited a subset of fields of a location on the database.
-
-``` json
-{
-  "type": "update_entry",
-  "params": {
-      "update_field": "last_change_user",
-      "include_if_updated": ["site_name","comments"]
-  }
-}
-```
-
-You must provide: 
-* ```params``` which contains the ```update_field``` that you wish to store the email address into. 
-* ```params``` which contains the ```include_if_updated``` which is a list of all the fields that IF updated, cause the ```last_change_user``` field to update. <br>Any other fields that are updated, will NOT cause the ```update_field``` to change. 
-
 ### .edit{}
 Editing is possible on locations, so the user could for instance alter a field name, add a comment or move a geometry and this would be stored to the database.
 
