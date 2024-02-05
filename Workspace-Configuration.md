@@ -489,8 +489,8 @@ The SRID/EPSG projection code for the layer geometry field.
 ## .[custom]{} layer plugin
 Any layer keys are checked against the `mapp.plugins{}` and `mapp.layer{}` methods when a layer is decorated. The decorated layer object which must have a mapview property is provided as only argument to the plugin/layer method.
 
-## .deleteLocations
-The `deleteLocations: true` flag indicates whether a location can be deleted from the layer's dataset.
+## .deleteLocation
+The `deleteLocation: true` flag indicates whether a location can be deleted from the layer's dataset.
 
 ## .draw{}
 Entries in the `.draw{}` configuration define which types of geometry are created by the mapview draw interaction.
@@ -1091,8 +1091,9 @@ Suffix allows you to add a suffix to the end of the field value in the infoj. Th
 ### .group
 You can put infoj objects into a group to help break up the information. You must provide a group name to do this, which will be displayed above the first infoj object with that group associated to it.
 
-#### .expanded
-The group drawer will be expanded if any of the entries which are added to a location view group have the `.expanded: true` flag set.
+#### .groupClassList
+The group drawer will be expanded if any of the entries which are added to a location view group have the `.groupClassList: "expanded"` flag set.
+(Note: `.expanded: true` is deprecated)
 
 ### .objectMergeFromEntry
 The `.objectMergeFromEntry` value can be used to look up an entry with matching type. The lookup entry will be merged into the entry.
