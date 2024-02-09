@@ -581,7 +581,8 @@ MVT feature geometry must be `SRID:3857`.
 "format": "mvt",
 "mvt_cache": "table_name",
 ```
-#### Vector (WKT, Geojson, Cluster)
+
+### Vector (WKT, Geojson, Cluster)
 The Vector format should be used for `wkt`, `geojson` and `cluster` formats. 
 As of v4.7.2 the methods have been combined into `vector.mjs` for ease of maintainability. 
 
@@ -806,6 +807,7 @@ A categorized theme can be used to assign a style object from a `cat{}` where th
   }
 }
 ```
+
 ##### .distribution.count
 A `distribution: count` key-value pair added to a categorized thematic will use the [simple-statistics](https://github.com/simple-statistics/simple-statistics) library to only show options in the legend that are present in the viewport. This will show the number of that option in the thematic too: 
 <br>Red [10]
@@ -838,6 +840,7 @@ A `distribution: count` key-value pair added to a categorized thematic will use 
   }
 }
 ```
+
 #### .type: "graduated"
 A graduated theme can be used to assign a style object from a `cat_array[]` entry where feature's [field] property value is below the entry `.value`.
 * The `legend` object allows the legend to be styled differently. <br>`layout:flex` will turn the legend into a flexbox instead of grid.<br>`alignContents` will allow the contents to be aligned.<br>`horizontal: true` will turn the legend from vertical to horizontal.<br>`nowrap: true` will force all legend entries onto one line, rather than wrapping.
@@ -881,6 +884,7 @@ A graduated theme can be used to assign a style object from a `cat_array[]` entr
   }
 ]
 ```
+
 ##### .distribution.jenks
 A `distribution: jenks` key-value pair added to a graduated thematic will use the [simple-statistics](https://github.com/simple-statistics/simple-statistics) library to generate the breaks using a jenks classification. 
 <br>The configuration developer will just provide the style for each break required in the data, and then the jenks breaks are generated using the data within the viewport. 
@@ -936,6 +940,7 @@ A `distribution: jenks` key-value pair added to a graduated thematic will use th
               ]
             }
 ```
+
 #### .type: "distributed"
 A distributed theme will assign style objects from the `.cat_array[]` array in a manner the reduces the likelihood of the same style being applied to neighbouring features. The theme method will distribute each style equally among the layer features. A field can be assigned to distribute cat values. The same field value will be assigned the same cat style. This is optional by default the feature property `id` will be used to distribute cat styles.
 
@@ -958,11 +963,7 @@ A distributed theme will assign style objects from the `.cat_array[]` array in a
 ### .themes{}
 Multiple `theme{}` configurations can be provided as `layer.style.themes{}`. With `layer.style.theme` defined as a string value a theme with matching key will be assigned as default when the layer is decorated. Otherwise the first entry will be assigned as the default theme. The theme can be changed with a dropdown input in the layer style panel.
 
-# Style
-
-## style{}
-
-### .skip{}
+#### .skip{}
 It is possible to skip themes by using the `skip:true` flag. This is useful when you wish to remove a theme from a template. <br>The example below would skip the `Fascia` theme.
 ``` json 
   "style": {
@@ -972,6 +973,10 @@ It is possible to skip themes by using the `skip:true` flag. This is useful when
       }
 }
 ```
+
+# Style
+
+## style{}
 
 ### .icon[]
 The icon can be defined as an array where the first item in the array will be rendered first and subsequent items will be rendered on top. Default legend icons are rendered 24 by 24px. A legendScale must be applied to scale down the icons to fit into the default sized canvas.
@@ -1006,9 +1011,6 @@ The icon can be defined as an array where the first item in the array will be re
 
 `type: "template"`
 
-### .icon[]
-The icon style may be providered as an array with the first entry being rendered first and subsequent icon entries being rendered on top.
-
 # Location
 A location is associated with the features that make up a layer. It is possible to get a location from the XYZ Location API by sending a request providing the `locale`, `layer`, and a location's unique ID.
 
@@ -1038,28 +1040,24 @@ SELECT ROUND(numeric_value2,2) FROM table_2 LEFT JOIN table_1 ON t1.id = t2.id W
 ### .query
 The query template to use for a query which will populate the `entry.value`
 
-### .queryparams{}
+#### .queryparams{}
 The queryparams are used to create the url params for a request to the Query API. The `layer.queryparams{}`, and `locale.queryparams{}` will be assigned to the `entry.queryparams{}`.
 
 The following queryparams flags are reserved.
 ```json
 "queryparams": {
-  // Will resolve to layer key.
-  "layer": true,
-  // Will resolve to the current layer table.
-  "table": true,
-  // Will resolve to the layer current filter.
-  "filter": true,
-  // Will resolve to locale key.
-  "locale": true,
-  // Will resolve to current mapview zoom level.
-  "z": true,
-  // Will resolve to [west,south,east,north] bounds.
-  "viewport": true
+  "locale": true, // locale key.
+  "layer": true, // layer key.
+  "table": true, // layer table.
+  "filter": true, // layer current filter.
+  "z": true, // mapview current z.
+  "viewport": true, // mapview [west,south,east,north] bounds.
+  "center": true, // mapview lat/lng center.
+  "email": true, // user email.
 }
 ```
 
-### .run / .queryCheck
+#### .run / .queryCheck
 A query will be run by the infoj process and the response will be assigned as `entry.value` before the `entry.type` method is called.
 
 ### .value
@@ -1405,6 +1403,7 @@ The icon style can be set as inline style provided as `icon_style` string value.
   "css_title": "font-weight:400"
 }
 ```
+
 #### text
 `type:text` is the default entry type which will be assigned if not implicit. The edit config supports a placeholder for the input element and to define the maxlength for the input.
 
@@ -1426,6 +1425,7 @@ The icon style can be set as inline style provided as `icon_style` string value.
   "maxlength": 7
 }
 ```
+
 #### image
 The `type:image` entry will show a thumbnail of an image from a cloudinary url stored as the entry.field value. If editable it is possible to delete the image or upload an image if the value is null.
 
