@@ -199,6 +199,13 @@ Plugins are javascript modules which are loaded and executed from src strings in
 "plugins": ["path/script.js"]
 ```
 
+### .syncPlugins[]
+An array of plugin method keys can be defined to be executed synchronously prior to any other plugins being executed asynchronously. By default the array of plugin methods defines the order of the buttons for the default view as zoomBtn, admin, and login.
+
+```js
+syncPlugins: ['zoomBtn', 'admin', 'login']
+```
+
 ## .[custom]{} mapview plugin
 The MAPP default view script checks any locale keys against the `mapp.plugins{}` after a locale is used to initialise the mapview, but *before* layers are added to the mapview. The [custom] locale key-value is provided as first argument to the plugin method, and the mapview itself is provided as second argument.
 
