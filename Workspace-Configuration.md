@@ -1076,8 +1076,8 @@ The value to be rendered into the title element which is appended to the entry.n
 ### .css_title
 The `entry.css_title` value will be applied as inline style to the title element inside the entry.node.
 
-### .val_title
-The `entry.val_title` value will be applied as inline style to the val element inside the entry.node.
+### .css_val
+The `entry.css_val` value will be applied as inline style to the value element inside the entry.node.
 
 ### .tooltip
 The value to show as a tooltip when hovering over the title.<br>This will also append an SVG of a question mark to the end of the title so the user is aware that it has a tooltip. 
