@@ -475,7 +475,7 @@ The field name which stores the feature geometries in the layer table.
 ## .geoms{}
 Instead of the `layer.geom` a `layer.geoms{}` configuration object can be assigned to the JSON layer. The keys in the geoms object representing an integer zoom level. The key-value being is the feature geometry field name for the keyed zoom level. The smallest or largest zoom level key-value will be assigned as geometry field in requests which are outside the specified zoom level range.
 
-```json
+```js
 {
   8: "geom_50m",
   9: "geom_10m",
@@ -1278,7 +1278,7 @@ e.g. If your language is English, English formatting will be applied (thousand s
 <br>If no language is specified in the user table, no formatting will be applied. 
 * You can override via the configuration in two ways- 
 <br>1. Setting the `entry.formatterParams.locale` to null will use no formatting.
-<br>2. Seting the `entry.formatterParams.locale` to a specified locale will use the formatting of that locale. 
+<br>2. Setting the `entry.formatterParams.locale` to a specified locale will use the formatting of that locale. 
 
 ``` js
 {
@@ -1296,7 +1296,7 @@ e.g. If your language is English, English formatting will be applied (thousand s
 <br>If no language is specified in the user table, no formatting will be applied. 
 * You can override via the configuration in two ways- 
 <br>1. Setting the `entry.formatterParams.locale` to null will use no formatting.
-<br>2. Seting the `entry.formatterParams.locale` to a specified locale will use the formatting of that locale. 
+<br>2. Setting the `entry.formatterParams.locale` to a specified locale will use the formatting of that locale. 
 
 ``` js 
 {
