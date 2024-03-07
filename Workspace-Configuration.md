@@ -459,7 +459,7 @@ The table name for the layer data at rest.
 ## .tables{}
 Instead of the `layer.table` a `layer.tables{}` configuration object can be assigned to the JSON layer. The keys in the tables object representing an integer zoom level. The key-value is the table name for the keyed zoom level. A `null` value as the smallest or largest zoom key-value will make the layer unavailable at or beyond that zoom level. Without a null value the last defined table name in the tables object will be used.
 
-```json
+```js
 {
   7: null,
   8: "schema.table_1",
@@ -636,7 +636,7 @@ The order of layer panel in the layer view can be controlled with the `.panelOrd
 
 The default order is:
 
-```json
+```js
 .panelOrder: [
   'draw-drawer',
   'dataviews-drawer',
@@ -1051,7 +1051,7 @@ The query template to use for a query which will populate the `entry.value`
 The queryparams are used to create the url params for a request to the Query API. The `layer.queryparams{}`, and `locale.queryparams{}` will be assigned to the `entry.queryparams{}`.
 
 The following queryparams flags are reserved.
-```json
+```js
 "queryparams": {
   "locale": true, // locale key.
   "layer": true, // layer key.
@@ -1136,7 +1136,10 @@ The entry will not be processed by the infoj method if the entry.value is undefi
 If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - apply the max and min settings and make sure to apply an index to that field on the table on the database.
 
 #### Numeric
-Creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values. For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+Creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values. 
+* For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. 
+* Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+* Uses the numeric formatting of the `infoj` entry that the filter is applied to. 
 ``` json
 "filter": {
         "type": "numeric",
@@ -1146,7 +1149,10 @@ Creates a slider bar and manual input box to filter numeric values that are grea
 ```
 
 #### Integer
-Creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values. Only works if the field to be filtered on is of ```type: integer```, For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+Creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values. 
+* For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. 
+* Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+* Uses the numeric formatting of the `infoj` entry that the filter is applied to. 
 ``` json 
 "filter": {
         "type": "integer",
@@ -1267,20 +1273,30 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 ```
 
 #### Integer
-```type: integer``` This will remove decimal places and add a comma as a thousand separator (1000 becomes 1,000).
+* By default, this will use the users language for the formatting of `numeric` fields. <br>
+e.g. If your language is English, English formatting will be applied (thousand separator of comma and decimal using full stop). 
+<br>If no language is specified in the user table, no formatting will be applied. 
+* You can override via the configuration in two ways- 
+<br>1. Setting the `entry.formatterParams.locale` to null will use no formatting.
+<br>2. Seting the `entry.formatterParams.locale` to a specified locale will use the formatting of that locale. 
 
-``` json 
+``` js
 {
   "field": "field_name",
-  "type": "integer"
+  "type": "integer",
+  "formatterParams": { 
+     "locale": null // or 'de' for Germany
+  }
 } 
 ```
 
 #### Numeric
-```type: numeric``` This will keep the number as it exists on the database.
-* `formatterParams` can be provided with will provide formatting for the `toLocaleString` of the value. 
-* Typically this will just want to be `maximumFractiondigits` which is the number of decimal places. 
-* Further options can be found [Here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString), by default the locale is set to `en-GB`
+* By default, this will use the users language for the formatting of `numeric` fields. <br>
+e.g. If your language is English, English formatting will be applied (thousand separator of comma and decimal using full stop). 
+<br>If no language is specified in the user table, no formatting will be applied. 
+* You can override via the configuration in two ways- 
+<br>1. Setting the `entry.formatterParams.locale` to null will use no formatting.
+<br>2. Seting the `entry.formatterParams.locale` to a specified locale will use the formatting of that locale. 
 
 ``` js 
 {
