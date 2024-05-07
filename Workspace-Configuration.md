@@ -543,16 +543,17 @@ Creates a single rectangular polygon by defining two opposing corner points.
 Creates a single circular polygon by defining the centre and a point on the circle edge.
 
 ### .circle
-Creates a single circular polygon from a centre point and parameters that describe the extent of the circle.
-Default params for the circle configuration panel can be overwritten.
-
-```json
+* Creates a single circular polygon from a centre point and parameters that describe the extent of the circle.
+* Default params for the circle configuration panel can be overwritten.
+* Providing `hidePanel:true` will hide the radius and units panel from the user, instead allowing them only to draw a circle using the defined defaults, or specified configuration. 
+e.g. 
+``` json 
 "circle": {
-  "units": "meter",
-  "radius": 100,
-  "radiusMin": 1,
-  "radiusMax": 1000
-}
+          "hidePanel": true,
+          "label": "1km Catchment",
+          "radius": 1000,
+          "units": "meter"
+        }
 ```
 
 ### .locator
