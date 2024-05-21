@@ -459,7 +459,7 @@ The table name for the layer data at rest.
 ## .tables{}
 Instead of the `layer.table` a `layer.tables{}` configuration object can be assigned to the JSON layer. The keys in the tables object representing an integer zoom level. The key-value is the table name for the keyed zoom level. A `null` value as the smallest or largest zoom key-value will make the layer unavailable at or beyond that zoom level. Without a null value the last defined table name in the tables object will be used.
 
-```json
+```js
 {
   7: null,
   8: "schema.table_1",
@@ -475,7 +475,7 @@ The field name which stores the feature geometries in the layer table.
 ## .geoms{}
 Instead of the `layer.geom` a `layer.geoms{}` configuration object can be assigned to the JSON layer. The keys in the geoms object representing an integer zoom level. The key-value being is the feature geometry field name for the keyed zoom level. The smallest or largest zoom level key-value will be assigned as geometry field in requests which are outside the specified zoom level range.
 
-```json
+```js
 {
   8: "geom_50m",
   9: "geom_10m",
@@ -543,16 +543,17 @@ Creates a single rectangular polygon by defining two opposing corner points.
 Creates a single circular polygon by defining the centre and a point on the circle edge.
 
 ### .circle
-Creates a single circular polygon from a centre point and parameters that describe the extent of the circle.
-Default params for the circle configuration panel can be overwritten.
-
-```json
+* Creates a single circular polygon from a centre point and parameters that describe the extent of the circle.
+* Default params for the circle configuration panel can be overwritten.
+* Providing `hidePanel:true` will hide the radius and units panel from the user, instead allowing them only to draw a circle using the defined defaults, or specified configuration. 
+e.g. 
+``` json 
 "circle": {
-  "units": "meter",
-  "radius": 100,
-  "radiusMin": 1,
-  "radiusMax": 1000
-}
+          "hidePanel": true,
+          "label": "1km Catchment",
+          "radius": 1000,
+          "units": "meter"
+        }
 ```
 
 ### .locator
@@ -636,7 +637,7 @@ The order of layer panel in the layer view can be controlled with the `.panelOrd
 
 The default order is:
 
-```json
+```js
 .panelOrder: [
   'draw-drawer',
   'dataviews-drawer',
@@ -1032,6 +1033,32 @@ The infoj_skip array allows you to define a list of keys, fields, or queries to 
 ]
 ```
 
+## .infoj_order[]
+The infoj_order array can be defined as a list of lookup keys and entry objects.
+
+```json
+"infoj_order": [
+  {
+    "type": "dataview",
+    "dataview": "tabulator",
+    "target": "tabview",
+    "query": "query_template",
+    "table": {
+      "layout": "fitColumns",
+      "columns": [],
+      "autoColumns": true
+    }
+  },
+  "entry_key",
+  "char_field",
+  "textarea"
+]
+```
+
+Key strings will be used to lookup entries in the location layer infoj array for matching key, field, or query key values. This allows for the sorting and filtering of infoj entries.
+
+Entry objects in the infoj_order will be spliced and decorated with the location object in place.
+
 ## .infoj[entry]
 The infoj is the term used to describe the information we provide in the left-hand panel of the map window when you click on a geometry. This is an array of objects that make up what the user wishes to see. 
 
@@ -1092,7 +1119,7 @@ The query template to use for a query which will populate the `entry.value`
 The queryparams are used to create the url params for a request to the Query API. The `layer.queryparams{}`, and `locale.queryparams{}` will be assigned to the `entry.queryparams{}`.
 
 The following queryparams flags are reserved.
-```json
+```js
 "queryparams": {
   "locale": true, // locale key.
   "layer": true, // layer key.
@@ -1177,7 +1204,10 @@ The entry will not be processed by the infoj method if the entry.value is undefi
 If a filter is taking a long time to load on the MAPP instance and it is a numeric or integer field - apply the max and min settings and make sure to apply an index to that field on the table on the database.
 
 #### Numeric
-Creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values. For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+Creates a slider bar and manual input box to filter numeric values that are greater than and less than the provided values. 
+* For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. 
+* Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+* Uses the numeric formatting of the `infoj` entry that the filter is applied to. 
 ``` json
 "filter": {
         "type": "numeric",
@@ -1187,7 +1217,10 @@ Creates a slider bar and manual input box to filter numeric values that are grea
 ```
 
 #### Integer
-Creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values. Only works if the field to be filtered on is of ```type: integer```, For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+Creates a slider bar and manual input box to filter integer values that are greater than and less than the provided values. 
+* For numeric filters specifying the min and max makes the filter query faster as it saves two calculations on the data. 
+* Although min and max are not a requirement for ```field``` definitions there are mandatory for ```fieldfx``` definitions.  
+* Uses the numeric formatting of the `infoj` entry that the filter is applied to. 
 ``` json 
 "filter": {
         "type": "integer",
@@ -1328,21 +1361,21 @@ The `type:textarea` will provid a multiline textarea input for editing. The edit
 #### integer
 The `type: integer` entry will parse the value as an integer.
 
-``` json 
+```json
 {
   "field": "field_name",
   "type": "integer"
 }
 ```
 
-#### Numeric
+#### numeric
 The `type: numeric` will parse the value as a float. A `formatterParams` object can be provided to configure a `toLocaleString` conversion of the value for display.
 
 Typically this will just want to be `maximumFractiondigits` which is the number of decimal places. 
 
 Further options can be found [Here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString), by default the locale is set to `en-GB`
 
-``` js 
+```json
 {
   "field": "field_name",
   "type": "numeric",
@@ -1357,7 +1390,7 @@ Further options can be found [Here](https://developer.mozilla.org/en-US/docs/Web
 
 `rounnd:int` can be used as a shorthand for `formatterParams.options.maximumFractionDigits`
 
-```js
+```json
 {
   "field": "field_name",
   "type": "numeric",
@@ -1409,6 +1442,7 @@ By default this will show as dd/mm/yyyy, hh:mm:ss.<br>You can control this with 
 `type: time` Adds a time`infoj` entry.
 
 Database field must be of type numeric or varchar.
+
 ```json 
 {
   "title": "Time",
