@@ -1044,6 +1044,47 @@ Fieldfx allows you to alter the value displayed in the infoj. This is particular
 SELECT ROUND(numeric_value2,2) FROM table_2 LEFT JOIN table_1 ON t1.id = t2.id WHERE id=$1
 ```
 
+It is possible to query a json field key through the fieldfx using the json arrow notatrion. The following fieldfx will return the 'age' value from the json_field column.
+
+```json
+"fieldfx": "json_field -> 'age'",
+```
+
+### .jsonb_field / .jsonb_key
+Using a combination of jsonb_field and jsonb_key allows to update individual key values in a json type column.
+
+The following example uses the json arrow notation to extract the age value from the json_field. The `field` value must be unique in order to assign the value from the get location request to the correct entry.
+
+```json
+{
+  "field": "json_field_age",
+  "fieldfx": "json_field -> 'age'",
+  "jsonb_field": "json_field",
+  "jsonb_key": "age",
+  "edit": true
+}
+```
+
+### .json_field / .json_key
+The combination of of json_field and json_key may be used to create editable entries for a single json key/value.
+
+A type:json entry must be added to the infoj array. The `json_field` value will be used as lookup to identify the entry with the matching field value.
+
+The location.update method will update the key/value in the json entry before updating the object in the location data at rest.
+
+```json
+{
+  "field": "json_field",
+  "type": "json",
+  "skipEntry: true
+},
+{
+  "json_field": "json_field",
+  "json_key": "age",
+  "edit": true
+}
+```
+
 ### .query
 The query template to use for a query which will populate the `entry.value`
 
@@ -1242,45 +1283,64 @@ If you wish to use the field from this within a filter you will need to provide 
 ### .type:"[custom]"{} location entry plugin
 A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These entry methods behave the same as any entry method and will receive the entry itself as only argument. The location, layer, and mapview can all be inferred from the entry object.
 
-#### Key
-```type: key```  This will add the layer name as a label to the location in the top right of the infoj when you click on the geometry. 
+#### key
+The `type: key` entry will be displayed by the layer name in the location view.
 
- ```json 
+```json 
 {
   "type": "key"
 } 
 ```
 
-#### Pin
-```type: pin``` This will create a labelled and coloured pin (A,B,C etc) when you click on a geometry. 
-<br>Within an infoj object of ```type: pin``` you must provide a fieldfx of the X and Y coordinates of the geometry. 
-<br> For Point (cluster) Geometries 
-<br>``` fieldfx: ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]```
-<br> For Polygon (mvt) Geometries   <br>```ARRAY[ST_X(ST_PointOnSurface(geom_4326)),ST_Y(ST_PointOnSurface(geom_4326))]```
+#### pin
+The `type: pin` entry will create a labelled and coloured pin for the location. The value must resolve to a coordinate array matching the entry srid. The layer.srid is assumed as the default.
 
- ```json   
+```json
 {
   "type": "pin",
   "field": "pin",
   "fieldfx": "ARRAY[ST_X(geom_p_4326), ST_Y(geom_p_4326)]"
-} 
+}
 ```
 
-#### Integer
-```type: integer``` This will remove decimal places and add a comma as a thousand separator (1000 becomes 1,000).
+#### text
+The `type:text` is the default entry type which will be assigned if not implicit. The edit config supports a placeholder for the input element and to define the maxlength for the input.
+
+```json
+"type": "text",
+"edit": {
+  "placeholder": "Input placeholder text",
+  "maxlength": 7
+}
+```
+
+#### textarea
+The `type:textarea` will provid a multiline textarea input for editing. The edit config supports a placeholder for the input element and to define the maxlength for the input.
+
+```json
+"type": "textarea",
+"edit": {
+  "placeholder": "Input placeholder text",
+  "maxlength": 7
+}
+```
+
+#### integer
+The `type: integer` entry will parse the value as an integer.
 
 ``` json 
 {
   "field": "field_name",
   "type": "integer"
-} 
+}
 ```
 
 #### Numeric
-```type: numeric``` This will keep the number as it exists on the database.
-* `formatterParams` can be provided with will provide formatting for the `toLocaleString` of the value. 
-* Typically this will just want to be `maximumFractiondigits` which is the number of decimal places. 
-* Further options can be found [Here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString), by default the locale is set to `en-GB`
+The `type: numeric` will parse the value as a float. A `formatterParams` object can be provided to configure a `toLocaleString` conversion of the value for display.
+
+Typically this will just want to be `maximumFractiondigits` which is the number of decimal places. 
+
+Further options can be found [Here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString), by default the locale is set to `en-GB`
 
 ``` js 
 {
@@ -1305,77 +1365,60 @@ A plugin may add a custom entry method to `mapp.ui.locations.entries{}`. These e
 }
 ```
 
-#### Date
-`type: date`  Adds a date `infoj` entry. <br>Database field must be of type bigint. <br>By default this will show as dd/mm/yyyy, hh:mm:ss.<br> To return just the date in format dd/mm/yyyy add the `locale` and `options` object.
+#### date
+`type: date`  Adds a date `infoj` entry.
+
+Database field must be of type bigint.
+
+By default this will show as dd/mm/yyyy, hh:mm:ss.<br> To return just the date in format dd/mm/yyyy add the `locale` and `options` object.
+
 ```json 
 {
-      "field": "date",
-      "title": "Date",
-      "type": "date",
-      "locale": "en-UK",
-      "options": {
-        "year": "numeric",
-        "month": "2-digit",
-        "day": "2-digit"
-      }
-}
-```
-
-#### Date Time
-`type: datetime` Adds a datetime `infoj` entry. <br>Database field must be of type bigint.<br>By default this will show as dd/mm/yyyy, hh:mm:ss.<br>You can control this with the `locale` and `options` object.
-``` json 
-{
-      "field": "date",
-      "title": "Date",
-      "type": "datetime",
-      "locale": "en-UK",
-      "options": {
-        "year": "numeric",
-        "month": "2-digit",
-        "day": "2-digit"
-      }
-}
-```
-
-#### Time
-`type: time` Adds a time`infoj` entry. <br>Database field must be of type numeric or varchar.
-``` json 
-{
-     "title": "Time",
-     "field": "time_field",
-     "type": "time"
-}
-```
-
-#### Streetview
-```type: streetview``` This will add a Google Streetview object to the infoj for that location.
-
-``` json 
-{
-  "type": "streetview"
-} 
-```
-
-#### Report
-`type:"report"` will create a node containing an icon and anchor tag (link). The default icon class is `mask-icon wysiwyg`. The default label for the link is "Report". The default url path will refer to the XYZ View API. The URL parameter are constructed from the params object. The location ID, layer and locale key are assigned as default for `type:"report"` link entries.
-The icon style can be set as inline style provided as `icon_style` string value.
-
-``` json 
-{
-  "type": "report",
-  "icon_class": "mask-icon wysiwyg",
-  "label": "Report",
-  "report": {
-    "template": "city_report"
-  },
-  "params": {
-    "param": "value"
+  "field": "date",
+  "type": "date",
+  "locale": "en-UK",
+  "options": {
+    "year": "numeric",
+    "month": "2-digit",
+    "day": "2-digit"
   }
-} 
+}
 ```
 
-#### Link
-`type:link` will create a node containing an icon and anchor tag (link). The default icon class is `mask-icon open-in-new`. The default label for the link is "Link". An URL path must be defined as `entry.url`. The URL parameter are constructed from the params object.
+#### datetime
+`type: datetime` Adds a datetime `infoj` entry.
+
+Database field must be of type bigint.
+
+By default this will show as dd/mm/yyyy, hh:mm:ss.<br>You can control this with the `locale` and `options` object.
+
+```json 
+{
+  "field": "date",
+  "type": "datetime",
+  "locale": "en-UK",
+  "options": {
+    "year": "numeric",
+    "month": "2-digit",
+    "day": "2-digit"
+  }
+}
+```
+
+#### time
+`type: time` Adds a time`infoj` entry.
+
+Database field must be of type numeric or varchar.
+```json 
+{
+  "title": "Time",
+  "field": "time_field",
+  "type": "time"
+}
+```
+
+#### link
+The `type:link` entry will create a node containing an icon and anchor tag (link). The default icon class is `mask-icon open-in-new`. The default label for the link is "Link". An URL path must be defined as `entry.url`. The URL parameter are constructed from the params object.
 The icon style can be set as inline style provided as `icon_style` string value.
 
 ``` json 
@@ -1390,10 +1433,13 @@ The icon style can be set as inline style provided as `icon_style` string value.
 } 
 ```
 
-#### HTML
-```type: html``` This will allow you to output HTML directly into the infoj field. <br>This is useful as we can use this to control colouring, and text-formatting of information in the infoj for that field.
+#### report [legacy]
+The `type:report` entry is a legacy configuration that will resolve without warning to a `type:link`.
 
-``` json 
+#### html
+`type: html` This will allow you to output HTML directly into the infoj field. <br>This is useful as we can use this to control colouring, and text-formatting of information in the infoj for that field.
+
+```json 
 {
   "field": "field_name",
   "type": "html",
@@ -1401,10 +1447,10 @@ The icon style can be set as inline style provided as `icon_style` string value.
 }
 ```
 
-#### Title
-```type: title``` This will allow you to just define a title as that infoj entry.<br>There is an optional `css_title` key that can be used to control the styling of the title.
+#### title
+`type: title` This will allow you to just define a title as that infoj entry.<br>There is an optional `css_title` key that can be used to control the styling of the title.
 
-``` json 
+```json 
 {
   "type": "title",
   "title": "This is a title",
@@ -1412,25 +1458,24 @@ The icon style can be set as inline style provided as `icon_style` string value.
 }
 ```
 
-#### text
-`type:text` is the default entry type which will be assigned if not implicit. The edit config supports a placeholder for the input element and to define the maxlength for the input.
+#### json
+The `type:json` entry value is a json object. The SQL field must be type json to support a json entry. The edit interface will attempt to parse a json object before allowing to store a new value in the location data at rest. `.json_field` with `.json_key` entries can be used to update individual key/values in the json field.
 
 ```json
-"type": "text",
-"edit": {
-  "placeholder": "Input placeholder text",
-  "maxlength": 7
+{
+  "field": "json_field",
+  "type": "json",
+  "edit: true
 }
 ```
 
-#### Textarea
-`type:textarea` will provid a multiline textarea input for editing. The edit config supports a placeholder for the input element and to define the maxlength for the input.
+#### pills
+The `type:pills` entry value requires an array value. The array values will be displayed as pills.
 
 ```json
-"type": "textarea",
-"edit": {
-  "placeholder": "Input placeholder text",
-  "maxlength": 7
+{
+  "field": "arr_field",
+  "type": "pills"
 }
 ```
 
@@ -1439,7 +1484,7 @@ The `type:image` entry will show a thumbnail of an image from a cloudinary url s
 
 A `cloudinary_folder` must be provided to determine the location where the images are stored.
 
-``` json 
+```json 
 {
   "field": "field_name",
   "type": "image",
@@ -1454,7 +1499,6 @@ A valid `CLOUDINARY_URL` must be in the process env in order to upload or remove
 The `type:images` entry will be displayed as a gallery of thumbnails in the location view. The thumbnails can be previewed by clicking. An interface to upload or delete images is available with the `entry.edit:true` flag.
 
 A `cloudinary_folder` must be provided to determine the location where the images are stored.
-
 
 ``` json 
 {
@@ -1473,8 +1517,8 @@ images text[] DEFAULT '{}'::text[]
 
 A valid `CLOUDINARY_URL` must be in the process env in order to upload or remove images.
 
-#### Dataview
-```type: dataview``` This will allow you to output a chart or table to the infoj, tabview or a HTML location within a custom view (report).
+#### dataview
+The `type: dataview` allow output to a chart or table to the infoj, tabview or a HTML location within a custom view (report).
 
 ##### Table Infoj Dataview
 
