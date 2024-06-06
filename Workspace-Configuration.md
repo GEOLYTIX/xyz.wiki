@@ -1279,6 +1279,7 @@ Can be defined as `dropdown` or `searchbox` UI filter elements.
   "ni": ["A", 1, "Foo"],
   "searchbox": true
 }
+```
 
 #### Datetime
 Provides a filter using a calendar which includes both the date calendar and date time.
