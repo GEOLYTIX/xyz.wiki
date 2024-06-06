@@ -1251,26 +1251,34 @@ Creates a free text box that will filter the database field value where the valu
       }
 ```
 
-#### In
-Returns all distinct values from the database field, removing the need to hard-code them in the configuration. 
-<br>You can also specify to use a dropdown here rather than checkboxes.
+#### in [array]
+An `in[]` of filter values can be configured. A distinct values query will be used without an array of filter values.
+A `entry.field` is required for layer filter.
+Returns a list of checkboxes by default to toggle the individual in [array] values.
+Can be defined as `dropdown` or `searchbox` UI filter elements.
 
-``` json  
+``` json
+"field": "table_column",
 "filter": {
-        "type": "in",
-        "distinct": true,
-        "dropdown": true
-      }
+  "type": "in",
+  "in": ["A", 1, "Foo"],
+  "dropdown": true
+}
 ```
 
 #### ni [not in]
+An `ni[]` of filter values can be configured. A distinct values query will be used without an array of filter values.
+A `entry.field` is required for layer filter.
+Returns a list of checkboxes by default to toggle the individual in [array] values.
+Can be defined as `dropdown` or `searchbox` UI filter elements.
 
-``` json 
+``` json
+"field": "table_column",
 "filter": {
   "type": "ni",
-  "ni": ["X", "Y", "Z"]
+  "ni": ["A", 1, "Foo"],
+  "searchbox": true
 }
-```
 
 #### Datetime
 Provides a filter using a calendar which includes both the date calendar and date time.
