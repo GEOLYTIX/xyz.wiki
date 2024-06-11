@@ -1476,6 +1476,29 @@ The icon style can be set as inline style provided as `icon_style` string value.
 } 
 ```
 
+#### query_button
+Creates a button element in the location view which run a parameterised query. The `host`, `query`[template] and `queryparams` can be configured in the entry.
+
+An array of dependents [fields] can be defined. The matching entry values will be synched after the query has been resolved.
+
+```json
+{
+  "label": "Snap to Postal Sector",
+  "type": "query_button",
+  "query": "catchment_statistics_snap_to_postal_sector",
+  "queryparams": {
+    "id": true
+  },
+  "alert": "Query has executed!",
+  "reload": true,
+  "dependents": [
+    "geom_3857",
+    "perimeter",
+    "area"
+  ]
+}
+```
+
 #### report [legacy]
 The `type:report` entry is a legacy configuration that will resolve without warning to a `type:link`.
 
