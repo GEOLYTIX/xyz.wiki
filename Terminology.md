@@ -92,11 +92,11 @@ A SQL query with variable placeholders to be substituded by the database. Querie
 ### [Object] Root
 The first level of an object, not in a nested object. The root key is in this object's root. The nested key is an object associated with the root key.
 
-```json
+```js
 {
-    root: {
-        nested: "value"
-    }
+  root: {
+    nested: "value"
+  }
 }
 ```
 
