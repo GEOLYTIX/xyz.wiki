@@ -53,6 +53,14 @@ console.log(console.log(Object.getOwnPropertyNames(location)));
 
 ### JSON Locale
 
+A JSON Locale including JSON Layer can be requested from the [XYZ Workspace API](https://geolytix.github.io/xyz/module-_workspace.html).
+
+### Query Templates.
+
+The locale and layer configuration may be changed locally but the workspace cached in the XYZ API secures data access through templates which can not be altered in the client.
+
+Parameter may be provided to a stored [layer] query template to define which fields should be loaded from a table.
+
 ## Layer
 
 ### OL Layer
