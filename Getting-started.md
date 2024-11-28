@@ -96,4 +96,5 @@ The workspace is a JSON object which can be stored as a file in the public direc
 
 Once launched the mapp default view will request the locale with the OSM layer from the XYZ [local]host on port 3000.
 
-![image](https://github.com/user-attachments/assets/2cfe2fd9-babc-49f3-8b04-40f8af4362b4)
+![image](https://github.com/user-attachments/assets/5d3da5eb-cf76-4eb0-8242-13898b262789)
+
