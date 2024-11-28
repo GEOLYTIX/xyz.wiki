@@ -26,7 +26,15 @@ The mapp and ui library must be build. Esbuild will be installed from npm in the
 npm run _build
 ```
 
-## Hello OSM!
+## Build documentation
+
+The XYZ/Mapp API [documentation](https://github.com/GEOLYTIX/xyz/blob/main/DOCUMENTATION.md) can be build from the JSDoc definitions in the script.
+
+```console
+npm run generate-docs
+```
+
+## No accessible layers in locale!
 
 [Express.js](https://expressjs.com/) will be installed by npm as a development dependency. You can now run a zero config instance by loading the express.js script in your node runtime.
 
@@ -36,6 +44,8 @@ node express.js
 
 The default port is 3000. You can access the mapp interface in your browser on `localhost:3000`.
 
+
+
 You can prefix the node runtime command with environment variables like so.
 
 ```console
@@ -44,58 +54,52 @@ PORT=3001 DIR="/hello" TITLE="Hello OSM!" node express.js
 
 The test instance is now accessible on `localhost:3001/hello`. The `TITLE` environment variable value will provided to the application view.
 
-![image](https://user-images.githubusercontent.com/22201617/213173440-543101cf-3910-46d3-9613-16ad871231a5.png)
-
-The [dotenv](https://www.npmjs.com/package/dotenv) package is installed as a dev dependency. The express.js script will look for an `.env` file and assign the environment variables from this file to the node process.
 
 ## VSCODE
 
-Personally I work almost exclusively with [VSCODE](https://code.visualstudio.com/). You can open the cloned repository folder in VSCODE and create a launch file to customize run and debug. Chose the node.js debugger for your launch.json.
-
-![image](https://user-images.githubusercontent.com/22201617/213176022-a0f72c31-66eb-4217-a439-727530d58435.png)
+You can open the cloned repository folder in [VSCODE](https://code.visualstudio.com/) and create a launch file to customize run and debug. Chose the node.js debugger for your launch.json.
 
 Update program to `"${workspaceFolder}/express.js"` and configure you environment variables before launching a local debug instance.
-
-![image](https://user-images.githubusercontent.com/22201617/213176838-2f9adcff-8a7d-4b49-9b71-5118066ec695.png)
 
 ## Creating a workspace
 
 The workspace is a JSON object which can be stored as a file in the public directory. Create a workspace.json file in the public directory and reference this file in `WORKSPACE` environment variable.
 
 ```
-"WORKSPACE": "file:/public/workspace.json",
+"WORKSPACE": "file:/public/workspace.json"
 ```
 
 We add a UK locale to the workspace with just the masked extent, a starting view, and the OSM tile layer added.
 
 ```JS
 {
-    "locales": {
-        "UK": {
-            "extent": {
-                "north": 65,
-                "east": 9,
-                "south": 45,
-                "west": -17,
-                "mask": true
-            },
-            "view": {
-                "lat": 54.3,
-                "lng": -4,
-                "z": 6
-            },
-            "layers": {
-                "OSM": {
-                    "display": true,
-                    "format": "tiles",
-                    "URI": "https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-                    "attribution": {
-                        "© OpenStreetMap": "http://www.openstreetmap.org/copyright"
-                    }
-                }
-            }
+  "locale": {
+    "view": {
+      "lat": 42.215,
+      "lng": 20.734,
+      "z": 12
+    },
+    "minZoom": 9,
+    "maxZoom": 18,
+    "extent": {
+      "north": 43.4,
+      "east": 22,
+      "south": 41.7,
+      "west": 19.8,
+      "mask": true
+    },
+    "locator": true,
+    "layers": {
+      "OSM": {
+        "display": true,
+        "format": "tiles",
+        "URI": "https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "attribution": {
+          "© OpenStreetMap": "http://www.openstreetmap.org/copyright"
         }
+      }
     }
+  }
 }
 ```
 
