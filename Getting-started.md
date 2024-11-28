@@ -1,5 +1,3 @@
-# On Local
-
 Git and Node.js must be installed on your locale to get started.
 
 ## Clone the repository
@@ -42,53 +40,25 @@ npm run generate-docs
 node express.js
 ```
 
-The default port is 3000. You can access the mapp interface in your browser on `localhost:3000`.
+The default port is 3000. You can access the mapp interface in your browser on `localhost:3000`. However there will not be any locale or layer to display yet.
 
+![image](https://github.com/user-attachments/assets/3911742f-797b-4689-9221-f944704c5712)
 
+The API documentation will be hosted from `/xyz` path.
 
-You can prefix the node runtime command with environment variables like so.
-
-```console
-PORT=3001 DIR="/hello" TITLE="Hello OSM!" node express.js
-```
-
-The test instance is now accessible on `localhost:3001/hello`. The `TITLE` environment variable value will provided to the application view.
-
+![image](https://github.com/user-attachments/assets/93f34910-ccc0-4440-8faf-c81a6f0933f2)
 
 ## VSCODE
 
-You can open the cloned repository folder in [VSCODE](https://code.visualstudio.com/) and create a launch file to customize run and debug. Chose the node.js debugger for your launch.json.
+You can open the cloned repository folder in [VSCODE](https://code.visualstudio.com/).
 
-Update program to `"${workspaceFolder}/express.js"` and configure you environment variables before launching a local debug instance.
+### Creating a workspace
 
-## Creating a workspace
-
-The workspace is a JSON object which can be stored as a file in the public directory. Create a workspace.json file in the public directory and reference this file in `WORKSPACE` environment variable.
-
-```
-"WORKSPACE": "file:/public/workspace.json"
-```
-
-We add a UK locale to the workspace with just the masked extent, a starting view, and the OSM tile layer added.
+Lets create the `workspace.json` file with a locale that has an OSM tile layer.
 
 ```JS
 {
   "locale": {
-    "view": {
-      "lat": 42.215,
-      "lng": 20.734,
-      "z": 12
-    },
-    "minZoom": 9,
-    "maxZoom": 18,
-    "extent": {
-      "north": 43.4,
-      "east": 22,
-      "south": 41.7,
-      "west": 19.8,
-      "mask": true
-    },
-    "locator": true,
     "layers": {
       "OSM": {
         "display": true,
@@ -103,57 +73,27 @@ We add a UK locale to the workspace with just the masked extent, a starting view
 }
 ```
 
-## bit.io
+![image](https://github.com/user-attachments/assets/1ae229ed-d944-4146-bdb4-4e181d699fa9)
 
-We recommend bit.io to get started with Postgis in the cloud. Bit.io currently offers a free tier with 3 databases with 3GB storage. Databases can either be private or public. You are welcome to use [my public test database](https://bit.io/dbauszus/geolytix) to have a look at some of the sample datasets for XYZ/MAPP.
+### Creating a launch.json
 
-You will need to create the Postgis extensin to enable spatial features.
+The VSCode `Run and Debug` panel provides the option to create a new node.js environment.
 
-```SQL
-CREATE EXTENSION POSTGIS;
-```
+Set `express.js` as the program to launch.
 
-In order to connect to the database from the XYZ host you will need to copy the connection string from the connection tab.
+Configure a process environment [`env{}`] for your launch configuration and change the name to 'Hello OSM!'.
 
-Add `?sslmode=require` to the connection string and add the string as a DBS_* connection to the environment variables like so:
+In the process env configure the workspace we created in the public folder, and set a title for the instance.
 
-The password has been replaced with ***
+The workspace is a JSON object which can be stored as a file in the public directory. Create a workspace.json file in the public directory and reference this file in `WORKSPACE` environment variable.
 
 ```
-DBS_BIT: "postgresql://dbauszus:***@db.bit.io:5432/dbauszus/mapp?sslmode=require"
+"TITLE": "Hello OSM!",
+"WORKSPACE": "file:/public/workspace.json"
 ```
 
-## Adding an empty editable dataset
+![image](https://github.com/user-attachments/assets/13d52f89-e144-4e44-a5ca-b8e74614df76)
 
-```sql
-CREATE TABLE IF NOT EXISTS scratch
-(
-   id SERIAL,
-   char_field character varying,
-   textarea text,
-   numeric_field numeric,
-   integer_field integer,
-   json_field json,
-   bool_field boolean,
-   datetime_integer integer,
-   images text[] DEFAULT '{}'::text[],
-   documents text[] DEFAULT '{}'::text[],
-   geom_3857 geometry
-);
+Once launched the mapp default view will request the locale with the OSM layer from the XYZ [local]host on port 3000.
 
-CREATE INDEX IF NOT EXISTS scratch_geom_3857
-   ON scratch USING gist (geom_3857);
-```
-
-## Deploy your instance to Vercel
-
-https://github.com/GEOLYTIX/xyz/wiki/VERCEL
-
-## Providing a login
-
-https://github.com/GEOLYTIX/xyz/wiki/Security#acl
-
-```sql
-update acl_demeter set approved = true where email = 'dennis.bauszus@geolytix.co.uk';
-update acl_demeter set admin = true where email = 'dennis.bauszus@geolytix.co.uk';
-```
+![image](https://github.com/user-attachments/assets/2cfe2fd9-babc-49f3-8b04-40f8af4362b4)
