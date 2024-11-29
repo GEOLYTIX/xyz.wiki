@@ -29,6 +29,10 @@ The [mapp.layer.decorate](https://github.com/GEOLYTIX/xyz/wiki/MAPP#decoratelaye
 
 The layer view does not exist when a layer is decorated. Layer views are created by the mapp.ui library. A layer view plugin should be assigned to mapp.ui.layers.panels. The layer view creation method will call the panels method with the JSON layer as only argument.
 
+## Locale plugin
+
+Locale plugins are executed if property keys of the locale match a plugin in the mapview decorator method. The plugin method will executed with the property object and the mapview object provided as arguments to the plugin method.
+
 ## Location plugins
 
 Location plugins should be assigned to mapp.ui.locations.entries. The entry which has a location and associated layer as argument will be passed with any custom configuration to the entries plugin method.
