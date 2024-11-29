@@ -73,6 +73,11 @@ Comma seperated list of valid email domains for user registration.
 Overwrites the default Regular Expression used to validate password complexity in the user/register endpoint. Defaults to `(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])^.{10,}$` if not specified.
 
 ### TRANSPORT
+
+## Transport emails
+
+New user accounts must be verified. This requires the XYZ Host to sent a link with the verification token to the user email. The same transport connection will be used to notify administrator that a new verified user must be approved.
+
 An smtps connection string which includes the email address seprated with a colon from the password @host. The @ in the email address must be escaped. The transport must be defined to allow the XYZ host sending emails for account verification and approval.
 
 ```json
