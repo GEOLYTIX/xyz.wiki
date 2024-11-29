@@ -1,50 +1,20 @@
 Plugins can be used to extend the functionality of the mapp and mapp.ui libraries.
 
-Plugins are modules which export as default an IIFE (Immediately Invoked Function Expression).
+Plugins are esm modules which can be dynamically loaded with the [mapp.utils.loadPlugins()](https://geolytix.github.io/xyz/mapp/module-_utils_loadPlugins.html) method.
 
-Within the IIFE a plugin can be assigned to the mapp.plugins object extend or replace methods in lookup objects such as [mapp.ui.locations.entries](https://github.com/GEOLYTIX/xyz/wiki/MAPP.UI#entries).
+Plugins in turn may import after esm modules to expand the functionality of either Mapp or Openlayers.
 
-```js
-export default (function(){
-
- // This plugin will be called if the locale has the hide_layers key.
- mapp.plugins.hide_layers = (options, mapview) => {
-  // hide_layers script
- }
-
- // This plugin will be called if a layer with the compare_locations key is decorated.
- mapp.plugins.compare_locations = layer => {
-  // compare_locations script
- }
-
- // A custom panel script will be added to the mapp.ui.layers.panels
- mapp.ui.layers.panels.cluster_panel = layer => {
-  // cluster_panel script
- }
-
-})()
-```
+A selection of useful sample plugins is available in the [GEOLYTIX/mapp](https://github.com/GEOLYTIX/mapp/tree/main/plugins) repository.
 
 # Loading plugins
 
-Plugins are loaded as dynamic imports. The [loadPlugins](https://github.com/GEOLYTIX/xyz/wiki/MAPP#loadplugins) util will attempt to import modules from an array of resource locators.
+An array of plugins can be configured in the locale. Any plugins in this array will be loaded by the mapview decorator method in the default view.
 
 ```js
 "plugins": [
- "${PLUGINS}/js/plugins/cluster_panel.js",
- "${PLUGINS}/js/plugins/measure_distance.js",
- "${PLUGINS}/js/plugins/draw_circle_element.js"
+  "https://geolytix.github.io/mapp/plugins/coordinates.js",
+  "https://geolytix.github.io/mapp/plugins/measure_distance.js"
 ]
-```
-
-The default view script will load all modules from the locale plugins array.
-
-```js
-await mapp.utils.loadPlugins(locale.plugins);
-
-Object.keys(locale).forEach((key) => {
- mapp.plugins[key] && mapp.plugins[key](locale[key], mapview);
-});
 ```
 
 ## Layer plugins
