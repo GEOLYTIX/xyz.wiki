@@ -1689,11 +1689,11 @@ The entry will be skipped with the `hideNoEdit` flag set and editing disabled.
   "dependents": ["pin"],
   "hideNoEdit": true,
   "edit": {
-    "modifyBtnOnly": {
-      "label": "Move Site"
+    "modify_label": "Move Site",
+    "delete_label": "Delete Geometry"
     },
     "draw": {
-      "polygon": true
+      "polygon": true, 
     }
   }
 }
@@ -1885,20 +1885,24 @@ If you wish to edit geometry, then we must specify this in the `edit` object.
   ]
 ```
 
-##### ModifyBtnOnly
-* When you edit a geometry, you open up a panel to click modify geometry and then an extra button. 
-* To avoid this, you can specify `ModifyBtnOnly` as true, which will give the user a single click to modify geometries.
-* The added benefit of this is that you can control the label defined on the button, giving the user a tailored label rather than the default 'Modify Geometry'.
+##### delete_label
+* Providing an `edit.delete_label` will provide a custom label to the 'Delete Geometry' button. 
 
 ``` json
 "edit": {
     "geometry": true,
-    "modifyBtnOnly": {
-        "label": "Move Site"
-    }
+    "delete_label": "Delete Site Geometry"
 }
 ```
+##### modify_label
+* Providing an `edit.modify_label` will provide a custom label to the 'Modify Geometry' button. 
 
+``` json
+"edit": {
+    "geometry": true,
+    "modify_label": "Move Site"
+}
+```
 ### .dependents
 Dependents allow us to set certain fields to be updated when another is edited. 
 <br>For instance, if the user can edit `type: geometry` we may wish to set the `type: pin` as a dependent, so that the pin is always shown in the correct location. 
