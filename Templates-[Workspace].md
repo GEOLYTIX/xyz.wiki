@@ -1,0 +1,75 @@
+The Workspace Templates is an object with object properties. Each workspace.templates{} property identified by a unique key is considered a template. Templates can be accessed by the Workspace API to compose complex locale and layer objects.
+
+A template object in the workspace.templates can have a src property. The src string supports variable substitution. The `${RESOURCES}` parameter in the this example will be substituted with the `SRC_RESOURCES` environmental variable value.
+```json
+  "templates": {
+    "OSM_tile_layer": {
+      "format": "tiles",
+      "URI": "https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+    },
+    "OSM_tile_layer_src": {
+      "src": "${RESOURCES}/templates/osm_layer.json"
+    },
+    "osm_attribution": {
+      "attribution": {
+        "© OpenStreetMap": "http://www.openstreetmap.org/copyright"
+      }
+    },
+    "osm_bw_style": {
+      "style": {
+        "contextFilter": "grayscale(100%)"
+      }
+    }
+  }
+```
+
+A template defined with a src property will be imported and merged into the workspace.templates{} by the getTemplate module.
+```json
+{
+  "note": "This object is imported from the osm_layer.json file.",
+  "name": "This property will be overwritten by the name defined in a layer object."
+  "format": "tiles",
+  "URI": "https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+}
+```
+
+The getTemplate module will assign the cached flag to a template object merged from a JSON src. A cached template will be returned from the workspace.templates the src will not be fetched again.
+
+The getTemplate module will return an error if unable to fetch a src.
+
+## Locale/Layer template
+Locale and layer objects can be composed from templates by the Workspace API. A locale/layer object with a workspace.templates key matching a locale/layer template string property will be merged deep into a clone of the template object before being returned. In this example the `name` property will overwrite the name property in the `OSM_tile_layer` template.
+```json
+"OSM": {
+  "name": "OSM",
+  "template": "OSM_tile_layer",
+  "display": "true"
+}
+```
+
+### Locale/Layer template object
+The template can be defined as an object in the locale/layer object. A template object requires a key property and will be merged into the workspace.templates{} before the locale/layer object is merged deep with the template object.
+```json
+"OSM": {
+  "name": "OpenStreetmap",
+  "template": {
+    "key": "osm_layer"
+    "src": "${RESOURCES}/templates/osm_layer.json"
+  }
+}
+```
+
+## Locale/Layer templates[]
+Multiple workspace.templates{} referenced by their key in the locale/layer object templates[string] property will be merged deep into the locale/layer object. The merged is processed left to right and properties in each template object will overwrite existing locale/layer properties. The `osm_attribution` and `osm_bw_style` templates will be merged into the `OSM` layer object after the object has been merged into the `osm_layer` template fetched from its src.
+```
+"OSM": {
+  "name": "OpenStreetmap",
+  "template": {
+    "key": "osm_layer"
+    "src": "${RESOURCES}/templates/osm_layer.json"
+  },
+  "templates": [osm_attribution, osm_bw_style]
+}
+```
+
+
