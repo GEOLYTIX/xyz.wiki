@@ -47,7 +47,7 @@ Locale and layer objects can be composed from templates by the Workspace API. A 
 }
 ```
 
-### Locale/Layer template object
+### Locale/Layer template{}
 The template can be defined as an object in the locale/layer object. A template object requires a key property and will be merged into the workspace.templates{} before the locale/layer object is merged deep with the template object.
 ```json
 "OSM": {
@@ -57,6 +57,8 @@ The template can be defined as an object in the locale/layer object. A template 
     "src": "${RESOURCES}/templates/osm_layer.json"
   }
 }
+
+The `_type="template"` property will be assigned to the locale/layer template{} object in the workspace.templates{}. Templates defined in the workspace have the `_type="workspace"` property, and default templates assigned to every workspace have the `_type="core"` property.
 ```
 
 ## Locale/Layer templates[]
@@ -72,4 +74,11 @@ Multiple workspace.templates{} referenced by their key in the locale/layer objec
 }
 ```
 
+## locale.layer{} default for locale.layers{}
+The locale.layer{} object is the default object for every layer object defined in the locale.layers{}. Each layer object from the locale.layers{} will be merged into a clone of the locale.layer{} object.
 
+## workspace.locale{} default for workspace.locales{}
+The workspace.locale{} object is the default object for every locale object defined in the workspace.locales{}. Each locale object from the workspace.locales{} will be merged into a clone of the workspace.locale{} object.
+
+## Deep merging of workspace object
+Workspace objects which are merged deeply with the XYZ merge utility module. String properties will overwrite the property in the object. Array items will be added to an existing array property only if the arrays are different.
