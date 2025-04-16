@@ -57,9 +57,9 @@ The template can be defined as an object in the locale/layer object. A template 
     "src": "${RESOURCES}/templates/osm_layer.json"
   }
 }
+```
 
 The `_type="template"` property will be assigned to the locale/layer template{} object in the workspace.templates{}. Templates defined in the workspace have the `_type="workspace"` property, and default templates assigned to every workspace have the `_type="core"` property.
-```
 
 ## Locale/Layer templates[]
 Multiple workspace.templates{} referenced by their key in the locale/layer object templates[string] property will be merged deep into the locale/layer object. The merged is processed left to right and properties in each template object will overwrite existing locale/layer properties. The `osm_attribution` and `osm_bw_style` templates will be merged into the `OSM` layer object after the object has been merged into the `osm_layer` template fetched from its src.
@@ -75,7 +75,16 @@ Multiple workspace.templates{} referenced by their key in the locale/layer objec
 ```
 
 ## locale.layer{} default for locale.layers{}
-The locale.layer{} object is the default object for every layer object defined in the locale.layers{}. Each layer object from the locale.layers{} will be merged into a clone of the locale.layer{} object.
+The locale.layer{} object is the default object for every layer object defined in the locale.layers{}. Each layer object from the locale.layers{} will be merged into a clone of the locale.layer{} object. The `repo` attribution property entry will be added to the attribution of each layer referenced in the locale.
+```json
+  "locale": {
+    "layer": {
+      "attribution": {
+        "repo": "https://github.com/GEOLYTIX/xyz"
+      }
+    }
+  }
+```
 
 ## workspace.locale{} default for workspace.locales{}
 The workspace.locale{} object is the default object for every locale object defined in the workspace.locales{}. Each locale object from the workspace.locales{} will be merged into a clone of the workspace.locale{} object.
