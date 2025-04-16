@@ -77,7 +77,7 @@ Multiple workspace.templates{} referenced by their key in the locale/layer objec
     "key": "osm_layer"
     "src": "${RESOURCES}/templates/osm_layer.json"
   },
-  "templates": [osm_attribution, osm_bw_style]
+  "templates": ["osm_attribution", "osm_bw_style"]
 }
 ```
 
