@@ -16,7 +16,7 @@ The config json defines [security] headers, rewrites for [XYZ endpoints](https:/
   },
   "functions": {
     "api/api.js": {
-      "includeFiles": "public/**"
+      "includeFiles": "{public,resources}/**"
     }
   },
   "trailingSlash": false,
