@@ -82,6 +82,10 @@ You can find the port on which your application runs in the ports tab. Here you 
 
 <img width="1396" height="387" alt="image" src="https://github.com/user-attachments/assets/b9109ea7-973f-4934-825e-d75953ebff60" />
 
+Opening the codespace port you should see the default Mapp view with an OSM layer displayed.
+
+<img width="1170" height="852" alt="image" src="https://github.com/user-attachments/assets/1ac715f9-395c-4016-9a4d-d02ee335252c" />
+
 ***
 
 [Let's deploy your application to Vercel](https://github.com/GEOLYTIX/xyz/wiki/VERCEL)
