@@ -1,5 +1,9 @@
 Git and Node.js must be installed on your locale to get started.
 
+This guide assumes that you have an IDE like Visual Studio Code installed on your local machine.
+
+Please visit the [Get Started with Codespaces](https://github.com/GEOLYTIX/xyz/wiki/Getting-Started-with-Codespaces) wiki page to do the same exercise in the browser.
+
 ## Clone the repository
 
 You will only require the main branch unless you want to dig into the XYZ development legacy.
