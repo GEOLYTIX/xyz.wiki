@@ -84,7 +84,7 @@ You can find the port on which your application runs in the ports tab. Here you 
 
 Opening the codespace port you should see the default Mapp view with an OSM layer displayed.
 
-<img width="1170" height="852" alt="image" src="https://github.com/user-attachments/assets/1ac715f9-395c-4016-9a4d-d02ee335252c" />
+<img width="1003" height="835" alt="image" src="https://github.com/user-attachments/assets/4588d220-9655-47b3-be1e-17ba4ccae253" />
 
 ***
 
