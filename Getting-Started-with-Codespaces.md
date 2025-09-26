@@ -89,3 +89,7 @@ Opening the codespace port you should see the default Mapp view with an OSM laye
 ***
 
 [Let's deploy your application to Vercel](https://github.com/GEOLYTIX/xyz/wiki/VERCEL)
+
+***
+
+[Add a Neon Postgis layer to the workspace](https://github.com/GEOLYTIX/xyz/wiki/Neon-Serverless-Postgres)
