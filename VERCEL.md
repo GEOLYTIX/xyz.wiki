@@ -1,6 +1,8 @@
-Vercel (formerly Zeit) is a cloud platform as a service company.
+Vercel (formerly Zeit) is a cloud application application company offering a fully feature CDN, edge network, and domain registry provider.
 
-The XYZ host can be deployed as a [serverless function](https://vercel.com/docs/concepts/functions/serverless-functions) with the [Vercel CLI](https://vercel.com/docs/cli) from the local repository root.
+The XYZ host can be deployed as a [serverless function](https://vercel.com/docs/concepts/functions/serverless-functions) with the [Vercel CLI](https://vercel.com/docs/cli) from the repository root on local or codespaces.
+
+The Vercel CLI can be installed with `pnpm install vercel`.
 
 A [project config](https://vercel.com/docs/project-configuration) `vercel.json` is required in the root.
 
@@ -111,11 +113,13 @@ The config json defines [security] headers, rewrites for [XYZ endpoints](https:/
 
 The sample vercel.json provides some common CSP directives used to access common services and resources for GEOLYTIX hosted production deployments to Vercel. The browser development console will prompt an exception if a CSP policy is missing.
 
-## Public resources
+## Resources
 
 All folders and files in the /public folder are made available to api [serverless] function through the `includeFiles` config.
 
 A rewrite can be added to access these files through the host.
+
+Files in the resources directory are available to the XYZ host but not publicly accessible.
 
 ## Rewrites
 
@@ -139,3 +143,7 @@ A rewrite for the SAML endpoint must be added if [SAML is made available for the
 ## .vercel
 
 A successful deployment to Vercel will create a `.vercel` project folder in the root directory. Subsequent production deployments `vercel --force --prod` will automatically overwrite the existing deployment. The `.vercel` folder must be deleted in order to create a new or update a different deployment hosted through the Vercel platform.
+
+## .env and .vercelignore
+
+The env directive must be removed from the vercelignore file if the process environment variables are provided in an [dot]env file.
