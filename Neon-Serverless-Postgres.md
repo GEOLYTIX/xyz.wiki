@@ -38,3 +38,51 @@ XYZ can connect to the database by adding the database connection string from th
 The variable should be named DBS_* whereas * represents the value of the dbs property. A layer with the `dbs: "NEON"` property will require the DBS_NEON environment variable to connect to the table defined in the layer properties.
 
 <img width="725" height="556" alt="image" src="https://github.com/user-attachments/assets/2c0d2bb6-fe13-45ef-aaba-46d86b938a2a" />
+
+## Add layer to the workspace
+
+We can now add a layer for the newly created table to the workspace.
+
+The layer.json can be added as a template or directly into the locale.layers{} object.
+
+A user will be able to create new locations by drawing a polygon geometry in the mapview. A user will be able to edit the name field value on a selected location.
+
+```json
+"locations": {
+  "format": "geojson",
+  "dbs": "NEON",
+  "table": "locations",
+  "srid": "4326",
+  "geom": "geom",
+  "qID": "id",
+  "draw": {
+    "polygon": true
+  },
+  "infoj": [
+    {
+      "type": "geometry",
+      "display": true,
+      "field": "geom_3857",
+      "fieldfx": "ST_asGeoJSON(geom_3857)",
+      "edit": true
+    },
+    {
+      "type": "pin",
+      "label": "ST_PointOnSurface",
+      "field": "pin",
+      "fieldfx": "ARRAY[ST_X(ST_PointOnSurface(geom_3857)),ST_Y(ST_PointOnSurface(geom_3857))]"
+    },
+    {
+      "title": "ID",
+      "field": "id",
+      "inline": true
+    },
+    {
+      "title": "Name",
+      "field": "name",
+      "inline": true,
+      "edit": true
+    }
+  ]
+}
+```
