@@ -6,6 +6,8 @@ It is possible to signup with either Github or Google SSO.
 
 The PostGIS extension must be created on a new Postgres DB by runing this command in the Neon dashboard SQL Editor: `create extension postgis;`
 
+## Create a table with spatial index
+
 We can now run SQL to create a new table for spatial data with an GIST index.
 
 The new table should have a seriel id field which allows us to add new location geometries through the Mapp API.
@@ -29,7 +31,7 @@ More fields can be added later to the table with following SQL statement.
 ALTER TABLE locations ADD COLUMN images text[] DEFAULT '{}'::text[];
 ```
 
-## Connect Database
+## Connect to the database
 
 XYZ can connect to the database by adding the database connection string from the Neon dashboard Connect dialog as an environment variable.
 
