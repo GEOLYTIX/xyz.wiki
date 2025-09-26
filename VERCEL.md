@@ -107,13 +107,13 @@ The config json defines [security] headers, rewrites for [XYZ endpoints](https:/
 
 ## Headers
 
-### Content Security Policy
+### Content Security Policy [CSP]
 
 [The HTTP Content-Security-Policy response header allows web site administrators to control resources the user agent is allowed to load for a given page.](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy)
 
 The sample vercel.json provides some common CSP directives used to access common services and resources for GEOLYTIX hosted production deployments to Vercel. The browser development console will prompt an exception if a CSP policy is missing.
 
-## Resources
+## includeFiles
 
 All folders and files in the /public folder are made available to api [serverless] function through the `includeFiles` config.
 
@@ -140,10 +140,30 @@ A rewrite for the SAML endpoint must be added if [SAML is made available for the
 },
 ```
 
-## .vercel
+## Deploy
+
+Calling the Vercel CLI utility with `pnpm vercel` will require the user to login to Vercel.
+
+<img width="926" height="187" alt="image" src="https://github.com/user-attachments/assets/65464c52-ee25-4595-b4cd-f88dd741faf0" />
+
+You can sign up to Vercel for a free Hobby account using Google or Github SSO. Once logged in to the Vercel dashboard you can follow the link to authenticate the Vercel CLI.
+
+<img width="624" height="498" alt="image" src="https://github.com/user-attachments/assets/332394bb-b7e0-4dd7-abd0-83e04da27e76" />
+
+You can use the defaults for project settings. XYZ does not require a specific framework.
+
+After the resources have been uploaded to Vercel and the deployment has been built you will be presented with a deployment URL to visit the Mapp application.
+
+This deployment URL will change with each new deployment.
+
+You will see the permanent project domain in the Overview tab of your Vercel project.
+
+<img width="1243" height="599" alt="image" src="https://github.com/user-attachments/assets/07d1ec3c-6697-4c6b-b05c-e17553b3a1f0" />
+
+### .vercel
 
 A successful deployment to Vercel will create a `.vercel` project folder in the root directory. Subsequent production deployments `vercel --force --prod` will automatically overwrite the existing deployment. The `.vercel` folder must be deleted in order to create a new or update a different deployment hosted through the Vercel platform.
 
-## .env and .vercelignore
+### .env and .vercelignore
 
 The env directive must be removed from the vercelignore file if the process environment variables are provided in an [dot]env file.
