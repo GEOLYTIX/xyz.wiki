@@ -108,6 +108,17 @@ pnpm _build
 * Next, let's add an additional layer to the workspace using the link below.
 * [Add a Neon Postgis layer to the workspace](https://github.com/GEOLYTIX/xyz/wiki/Neon-Serverless-Postgres)
 
-### 9. Optional - deploying to Vercel
+### 9. Configuration Time!
+* You've got everything set up, now its time to start playing with all the configuration options! 
+* All this information can be found in the Workspace Configuration Wiki - specifically the [Layer Section](https://github.com/GEOLYTIX/xyz/wiki/Workspace-Configuration#layer-2)
+
+Lots of things to choose from here but a couple of ideas to get you started:
+* Give the layer a clear name. 
+* Set edit mode to be off by default and toggleable on. 
+* Set the layer to display by default.
+* Give the layer a new field called `type` and give the user only two editable options 'New' or 'Existing'. 
+* Add a theme on this `type` field. 
+
+### 10. Optional - deploying to Vercel
 * We can also optionally deploy the application to Vercel, note on how to do this are written below.
 * [Let's deploy your application to Vercel](https://github.com/GEOLYTIX/xyz/wiki/VERCEL)
