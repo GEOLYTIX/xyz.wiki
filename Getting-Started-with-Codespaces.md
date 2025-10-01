@@ -1,48 +1,64 @@
-This guide allows users to get started using XYZ/MAPP right here in the browser. You will need a GitHub account only for this starter excercise.
+This guide allows users to get started using XYZ/MAPP right here in the browser. 
 
-While you are able to create a codespace on the public XYZ repository we highlighy recommend to create a fork of the repository.
+### Prerequisites 
+* A GitHub account (required to fork the repository and create a Codespace).
+* No local setup is needed — everything runs directly in your browser using GitHub Codespaces.
 
-The Fork menu is suitable located right between the Watch 👁️ and Star ⭐. Please give us a quick boost while you are at it. 😉🙏
+### 1. Create a new fork
+
+While you are able to create a codespace on the public XYZ repository we highly recommend to create a fork of the repository.
+
+The Fork menu is suitable located right between the Watch 👁️ and Star ⭐. 
+<br>Please give us a quick boost while you are at it. 😉🙏
 
 Alternatively you can create a fork from the GitHub repository URL: https://github.com/GEOLYTIX/xyz/fork
 
 <img width="695" height="178" alt="image" src="https://github.com/user-attachments/assets/d0b6e39d-5549-4990-b6f6-f90032cd7113" />
 
-***
-
-### Create a new fork
-
-You will only need the main branch for this excercise.
+You will only need the main branch for this exercise.
 
 <img width="1002" height="510" alt="image" src="https://github.com/user-attachments/assets/a57a53e1-ffde-4bf6-983e-fb4bc7496d3c" />
 
 ***
 
-### Create codespace on main
+### 2. Create a codespace on main
 
+Press on the Code box in the top right - then press Codespaces and Create codespace on main.  
 <img width="924" height="470" alt="image" src="https://github.com/user-attachments/assets/c4e7594e-2abc-4660-b117-4f881cabe2f2" />
 
 ***
+### 3. Initial codespace setup  
 
-### Initital codespace setup
+When your Codespace opens, a lightweight version of **Visual Studio Code** runs directly in your browser. We’ll now set up the environment for XYZ/MAPP.
 
-A free, lightweight Visual Studio Code will open in a new tab your in the browser. Please consult the GitHub Codespaces documentation for features and pricing.
+Run the following commands in the terminal, one by one:
 
-XYZ requires Node 22+. You can check the current version by typing `node -v` in the terminal command line.
+```bash
+# 1. Check Node.js version (XYZ requires Node.js 22+)
+node -v
 
-If required you can upgrade the node version with the node version manager `nvm install -lts`.
+# If your version is lower than 22, install the latest LTS
+nvm install --lts
 
-We install pmpm globally `npm install pnpm -g`.
+# Double check the version is now 22+ 
+node -v
 
-Then we delete the existing node_modules directory, permanently, and reinstall our dependencies with `pnpm install`.
+# 2. Install pnpm (package manager) globally
+npm install -g pnpm
 
-With the initital setup complete we can build the mapp library by executing the build script with `pnpm _build`. This step only needs to repeated if you tend to modify the mapp library or fetch a release on the main branch.
+# 3. Reinstall dependencies
+rm -rf node_modules
+pnpm install
 
-***
+# 4. Build the MAPP library
+pnpm _build
+```
+### 4. Create a workspace
 
-### Create a workspace
-
-Let's create a `workspace.json` file in the public directory. The [workspace](https://github.com/GEOLYTIX/xyz/wiki/Workspace-Configuration)  is a JSON document which defines templates, locales, and layers with their properties. We start with this JSON object as content for our workspace.
+* Let's create a `workspace.json` file in the public directory. 
+* The [workspace](https://github.com/GEOLYTIX/xyz/wiki/Workspace-Configuration)  is a JSON document which defines templates, locales, and layers with their properties. 
+* We start with this JSON object as content for our workspace.
+* Here, we are simply providing an OpenStreetMap basemap as a single layer on a locale that has access to anywhere in the world. 
 ```json
 {
   "locale": {
@@ -60,36 +76,38 @@ Let's create a `workspace.json` file in the public directory. The [workspace](ht
 }
 ```
 
-***
-
-### Set the environment
-
-We most tell the process environment the location of the workspace. Create a `.env` file in the root of your repository fork and add the WORKSPACE enviroment variable `WORKSPACE="file:/public/workspace.json"`.
+### 5. Set the environment
+* We must tell the process environment the location of the workspace. 
+* Create a `.env` file in the root of your repository fork and add the WORKSPACE environment variable `WORKSPACE="file:/public/workspace.json"`.
+* WORKSPACE is the key the application reads to locate your workspace configuration.
+* The value "file:/public/workspace.json" points to a local file path inside your repository. 
+* file: tells the application it’s reading from a file locally.
+* /public/workspace.json is the relative path to the JSON file you created in the public folder.
+* This allows the application to load your OpenStreetMap layer (and any other layers you add) from this configuration.
 
 <img width="1234" height="355" alt="image" src="https://github.com/user-attachments/assets/7a33dbb7-5508-428a-8a54-51cd2e0cfbb9" />
 
-***
-
-### Launch
-
-Create a new node launch.json in the Run and Debug [Ctrl+Shift+D] menu. You will need to change the program to `express.js`.
-
+### 6. Create the Launch
+* On the left-hand side of the VSCode window, press the Debug button (or press [Ctrl+Shift+D]). 
+* Then press - create a launch.json file, and select Node.js as the debugger.
+<img width="1281" height="351" alt="image" src="https://github.com/user-attachments/assets/9bb12f5f-d56c-4065-bf63-26e2486920f3" />
+* This will automatically create the launch.json file for you. 
+* You will need to change the program from `"${file}"` to `"express.js"`. 
 <img width="1230" height="466" alt="image" src="https://github.com/user-attachments/assets/1b36a3ea-8e76-4205-853f-74a60aafafb7" />
 
-The express app will now run the XYZ api with your workspace.
-
-You can find the port on which your application runs in the ports tab. Here you can make the port public if you like to open the application on your phone for testing.
-
+* Then start the Run and Debug to run the XYZ api with your workspace. 
+* You can find the port on which your application runs in the ports tab. 
+* Here you can make the port public if you like to open the application on a different browser, share with others or even open on your phone.
 <img width="1396" height="387" alt="image" src="https://github.com/user-attachments/assets/b9109ea7-973f-4934-825e-d75953ebff60" />
 
-Opening the codespace port you should see the default Mapp view with an OSM layer displayed.
-
+### 7. Running the application
+* Opening the codespace port you should see the default Mapp view with an OSM layer displayed.
 <img width="1003" height="835" alt="image" src="https://github.com/user-attachments/assets/4588d220-9655-47b3-be1e-17ba4ccae253" />
 
-***
+### 8. Adding a new layer
+* Next, let's add an additional layer to the workspace using the link below.
+* [Add a Neon Postgis layer to the workspace](https://github.com/GEOLYTIX/xyz/wiki/Neon-Serverless-Postgres)
 
-[Let's deploy your application to Vercel](https://github.com/GEOLYTIX/xyz/wiki/VERCEL)
-
-***
-
-[Add a Neon Postgis layer to the workspace](https://github.com/GEOLYTIX/xyz/wiki/Neon-Serverless-Postgres)
+### 9. Optional - deploying to Vercel
+* We can also optionally deploy the application to Vercel, note on how to do this are written below.
+* [Let's deploy your application to Vercel](https://github.com/GEOLYTIX/xyz/wiki/VERCEL)
