@@ -91,6 +91,7 @@ pnpm _build
 * On the left-hand side of the VSCode window, press the Debug button (or press [Ctrl+Shift+D]). 
 * Then press - create a launch.json file, and select Node.js as the debugger.
 <img width="1281" height="351" alt="image" src="https://github.com/user-attachments/assets/9bb12f5f-d56c-4065-bf63-26e2486920f3" />
+
 * This will automatically create the launch.json file for you. 
 * You will need to change the program from `"${file}"` to `"express.js"`. 
 <img width="1230" height="466" alt="image" src="https://github.com/user-attachments/assets/1b36a3ea-8e76-4205-853f-74a60aafafb7" />
