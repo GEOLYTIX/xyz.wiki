@@ -45,11 +45,11 @@ ALTER TABLE locations ADD COLUMN number_field NUMERIC;
 * You can find the connection details in the Dashboard > Connect to your database 
 <img width="1341" height="657" alt="image" src="https://github.com/user-attachments/assets/24458d17-4095-43ce-85c0-d8059fef17ca" />
 
-* You can copy the connection string into your `.env` file as 
+* You can copy the connection string into your `.env` file as "DBS_NEON"
+* <b>Note that you do not need `psql '` at the start - the connection string should begin with `"postgresql://"`.
 ``` bash
 DBS_NEON = "connection_string"
 ```
-* <b>Note that you do not need `psql '` at the start - the connection string should begin with `"postgresql://"`.
 <img width="432" height="133" alt="image" src="https://github.com/user-attachments/assets/be648bd9-7c0d-49c7-98a7-a69f117b252f" />
 
 
