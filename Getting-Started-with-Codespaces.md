@@ -108,7 +108,7 @@ pnpm _build
 * Next, let's add an additional layer to the workspace using the link below.
 * [Add a Neon Postgis layer to the workspace](https://github.com/GEOLYTIX/xyz/wiki/Neon-Serverless-Postgres)
 
-### 9. Configuration Time!
+### 9. Configuration Time
 * You've got everything set up, now its time to start playing with all the configuration options! 
 * All this information can be found in the Workspace Configuration Wiki - specifically the [Layer Section](https://github.com/GEOLYTIX/xyz/wiki/Workspace-Configuration#layer-2)
 
