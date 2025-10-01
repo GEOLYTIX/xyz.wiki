@@ -119,7 +119,6 @@ Lots of things to choose from here but a couple of ideas to get you started:
 * Give the layer a new field called `type` and give the user only two editable options 'New' or 'Existing'. 
 * Add a theme on this `type` field. 
 * Add filtering to your fields in the `infoj`. 
-* Add a `dataviews` object to your layer that displays by default and shows information about the features on the map.
 * Have a look at some of the plugins available in the `lib/ui/plugins` folder and their documentation and add them to your MAPP.
 
 ### 10. Optional - deploying to Vercel
