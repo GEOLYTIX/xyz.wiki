@@ -5,7 +5,7 @@ Neon provides a generous free service to host spatial data in a PostGIS extended
 * Go to this link [Neon Database Sign Up](https://console.neon.tech/realms/prod-realm/protocol/openid-connect/registrations?client_id=neon-console&redirect_uri=https%3A%2F%2Fconsole.neon.tech%2Fauth%2Fkeycloak%2Fcallback&response_type=code&scope=openid+profile+email&state=5idHqaXe3oyt_vRSl0sJBQ%3D%3D%2C%2C%2C)
 * It is possible to signup using your GitHub account or Google.
 
-#### 2. Create a new project
+### 2. Create a new project
 
 <img width="1352" height="749" alt="image" src="https://github.com/user-attachments/assets/17aff724-56f8-4c7d-b648-a61f03679785" />
 
@@ -15,7 +15,7 @@ Neon provides a generous free service to host spatial data in a PostGIS extended
 * You can install this by using this command in the Neon dashboard SQL Editor `create extension postgis;`
 <img width="1365" height="549" alt="image" src="https://github.com/user-attachments/assets/3b74f2d7-4045-47a3-8744-889fa04b2ad8" />
 
-## 4. Create a new table with spatial index
+### 4. Create a new table with spatial index
 * We can now run SQL to create a new table for spatial data with an GIST index.
 * The new table should have a serial id field which allows us to add new location geometries through the Mapp API.
 * This ensures that every new location added via Mapp will have a unique ID for selection.
@@ -38,7 +38,7 @@ CREATE INDEX locations_geom
 ALTER TABLE locations ADD COLUMN number_field NUMERIC;
 ```
 
-## 5. Connecting XYZ to the database
+### 5. Connecting XYZ to the database
 * XYZ can connect to the database by adding the database connection string as an environment variable.
 * The variable should be named DBS_*. Where * represents the value of the dbs property. 
 * A layer with the `dbs: "NEON"` property will require the DBS_NEON environment variable to connect to the table defined in the layer properties.
@@ -53,7 +53,7 @@ DBS_NEON = "connection_string"
 <img width="432" height="133" alt="image" src="https://github.com/user-attachments/assets/be648bd9-7c0d-49c7-98a7-a69f117b252f" />
 
 
-## 6. Add a new layer to the workspace
+### 6. Add a new layer to the workspace
 * We can now add a layer for the newly created table to the workspace.
 * The layer.json can be added as a template that is loaded from a source or directly into the `locale.layers{}` object.
 * A user will be able to create new locations by drawing a polygon geometry in the mapview. 
@@ -99,7 +99,7 @@ DBS_NEON = "connection_string"
 }
 ```
 
-## 7. Adding new fields and fixing the warning
+### 7. Adding new fields and fixing the warning
 * We added a notes field to the database that is not yet included in the `infoj`[] so cannot be seen by the user. 
 * Let's add this to the `infoj` as another `object` at the bottom. 
 ``` json
