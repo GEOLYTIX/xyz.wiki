@@ -107,11 +107,12 @@ DBS_NEON = "connection_string"
       "title": "Notes",
       "field": "notes",
       "inline": true,
-      "edit": notes
+      "edit": true
     }
 ```
 * You will notice in the console that you see a warning.
 <img width="586" height="18" alt="image" src="https://github.com/user-attachments/assets/d12a6e11-de30-45ac-93be-00f586e1d907" />
+
 * To fix this we need to add a `style.default`. 
 * You can use any default `fillColor` and `strokeColor` you wish!
 ``` json
