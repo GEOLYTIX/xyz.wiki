@@ -1,5 +1,3 @@
-# MAPP.UI
-
 The MAPP.UI library expands the MAPP library to build engaging [**Application Views**](https://github.com/GEOLYTIX/xyz/wiki/Application-Views).
 
 The MAPP.UI library and associated style sheets must be loaded after the MAPP library.
@@ -18,6 +16,6 @@ The JS-DOC pages are hosted as GitHub Pages from the XYZ repository:
 
 https://geolytix.github.io/xyz/mapp
 
-## MAPP.UI Module
+## UI Elements
 
-The [MAPP UI Library module](https://geolytix.github.io/xyz/mapp/module-ui.html) assigns itself to the mapp object.
+UI elements are user interfaces for the MAPP API. UI elements may take the form of a location or layer view with elements to alter filter and style parameter, or to provide values for location entries to be updated in the database.
