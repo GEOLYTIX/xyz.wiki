@@ -1,5 +1,3 @@
-# MAPP
-
 MAPP is a library for web mapping applications build around the Openlayers map component.
 
 The MAPP [Client] API is an interface for the XYZ [Host] API. The built JS module library must be loaded together with it's associated CSS file in the document head of an [**Application View**](https://github.com/GEOLYTIX/xyz/wiki/Application-Views).
