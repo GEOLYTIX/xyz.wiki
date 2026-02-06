@@ -20,10 +20,17 @@ https://geolytix.github.io/xyz/mapp
 
 The MAPP module is written as vanilla javascript and does not support type script classes. Types are defined as globals with JS-DOC.
 
-## MAPP Module
-
+## API
 The [MAPP Library module](https://geolytix.github.io/xyz/mapp/module-mapp.html) assigns the mapp object to self [the global document window]. The module will check whether the OpenLayers library has already been assigned to the window. Otherwise the module append a script tag element for the OL library to the document head.
 
-## Mapview
+### Mapview
+The Openlayers Mapview is the primary user interface oof the Mapp library. JSON configuration from the workspace can be used control the styling of features in the mapview. Mapview interactions abstract Openlayer methods to highlight and request location data from features, or generate new locations by drawing features in the Mapview.
 
-The Openlayers Mapview is the primary user interface oof the Mapp library. JSON configuration from the workspace can be used control the styling of features in the mapview. The MAPP API abstracts methods to add layers to the mapview, toggle the layer display status and control the styling applied to the layer features. Mapview interactions abstract Openlayer methods to highlight and request location data from features, or generate new locations by drawing features in the Mapview.
+### Locale
+The locale is a JSON configuration of the Mapview extent, plugins, and layers to be loaded.
+
+### Layer/Feature
+The MAPP API abstracts methods to add layers to the mapview, toggle the layer display status and control the styling applied to the layer features. A layer is defined as a JSON object in the workspace locale used to decorate the Mapview.
+
+### Location
+The XYZ get location query template returns an array of field values as defined by the JSON layer infoj array defined in the XYZ workspace. The MAPP API creates a functional object for the location with methods to update the location at rest with changed values in the infoj entries array.
