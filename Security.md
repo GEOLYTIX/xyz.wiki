@@ -117,3 +117,31 @@ The SAML email must match a user record in the ACL to provide user roles. A SAML
 ACL lookup for SAML SSO is enabled with the `SAML_ACL` environment variable flag.
 
 SAML SSO is initiated through the **/saml/login** endpint, e.g. [https://geolytix.dev/mapp/saml/login](https://geolytix.dev/mapp/saml/login)
+
+# Denial of Service attacks [DoS]
+Protecting against Denial of Service (DoS) and Distributed Denial of Service (DDoS) attacks requires reducing your attack surface, scaling your infrastructure, and filtering malicious traffic to ensure your systems remain available and responsive. The XYZ service runs as an Express application which uses the [Express Rate Limit](https://www.npmjs.com/package/express-rate-limit) middleware. It is highly recommended to use additional protection layers provided by Cloudflare or Vercel. XYZ deployed to [Vercel will use sophisticated DDoS proection by default](https://vercel.com/docs/vercel-firewall/ddos-mitigation).
+
+# SQL Injection
+SQL injection (SQLi) is a web security vulnerability that allows an attacker to interfere with the queries that an application makes to its database. This can allow an attacker to view data that they are not normally able to retrieve. Queries to a SQL database will never come directly from the MAPP client but must pass through the XYZ service. Queries must be stored as templates with defined parameters. XYZ uses [node-postgres to support parameterized queries](https://node-postgres.com/features/queries), passing your query text unaltered as well as your parameters to the PostgreSQL server where the parameters are safely substituted into the query with battle-tested parameter substitution code within the server itself. The XYZ service itself checks parameters against whitelisted characters. Parameters associated with the MAPP layers must be configured for safe use in the workspace layer configuration. Query templates themselves can be protected by role based access for user requests.
+
+# Cross Site Scripting [XSS]
+Cross-site scripting (XSS) is a web security issue that sees cyber criminals execute malicious scripts on legitimate or trusted websites. In an XSS attack, an attacker uses web-pages or web applications to send malicious code and compromise users' interactions with a vulnerable application. Any parameter substitution with user controlled data will be checked to only include white listed character by the parameter validation middleware, and the view module which serves markup to the client.
+
+# Credential Stuffing
+Credential stuffing is a cyberattack where criminals use stolen usernames and passwords—typically obtained from previous data breaches—to automatically and systematically gain unauthorized access to user accounts on other online services. Passwords for XYZ users are only stored encrypted in the Access Control List [ACL]. Lost passwords can not be recovered. A beach of the ACL would only provide encrypted passwords.
+
+# Broken Authentication and Session Management
+Broken Authentication and Session Management refers to vulnerabilities where login systems and user tokens are improperly implemented, allowing attackers to hijack accounts, steal credentials, or impersonate users. User sessions can be enabled in the XYZ service process configuration. It is recommended to use a short TTL (Time to Live) for user cookies. The user cookie will be refreshed in an active Mapp session. Logging in with valid credentials will terminate any previous session for the same user.
+
+# Insecure Direct Object References [IDOR]
+Insecure Direct Object Reference  is an access control vulnerability that occurs when a web app exposes internal identifiers (e.g., database keys or file paths) to users. Attackers exploit this by manipulating the identifier in a request to access or modify unauthorized data belonging to other users.
+File paths [eg. for templates] stored in the JSON workspace are never exposed to client requests. Templates are fetched by the XYZ service and compiled into a workspace object with template references for the client. Templates themselves are not accessible to the user. Datasource identifiers are not exposed, nor accepted in user requests. Access control checks are performed for every client request which references a template.
+
+# Cross Site Request Forgery [CSRF / XSRF]
+Cross-Site Request Forgery is an attack that tricks a user into executing unwanted, state-changing actions on a web application in which they are currently authenticated. It exploits the browser's implicit trust in the user's active session.
+XYZ/MAPP user cookies use the strict SameSite cookie attribute to prevent cookies from being sent in cross-site requests.
+XYZ/MAPP user cookies have a Same-Origin Policy to prevent malicious third-party sites from sending requests with custom headers.
+Re-authentication is required for highly sensitive actions like changing a password.
+
+# Supply Chain Attack
+All XYZ/Mapp dependencies are actively monitored by the maintainers for vulnerabilities. It is highly recommended to use [pnpm for Supply Chain Security](https://pnpm.io/supply-chain-security).
