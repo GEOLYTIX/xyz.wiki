@@ -148,3 +148,6 @@ All XYZ/Mapp dependencies are actively monitored by the maintainers for vulnerab
 
 # Security Misconfiguration
 XYZ process environments use moderate defaults for any security configuration [eg. COOKIE_TTL=36000].
+
+# Code Vulnerabilities
+Any PR and release must pass a [SonarQube Cloud](https://docs.sonarsource.com/sonarqube-cloud/standards/managing-rules/security-related-rules) scan to identify issues including injection vulnerabilities, insecure configurations, and logic errors.
