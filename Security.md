@@ -147,4 +147,4 @@ Re-authentication is required for highly sensitive actions like changing a passw
 All XYZ/Mapp dependencies are actively monitored by the maintainers for vulnerabilities. It is highly recommended to use [pnpm for Supply Chain Security](https://pnpm.io/supply-chain-security).
 
 # Security Misconfiguration
-We use moderate defaults for any security configuration [eg. COOKIE_TTL=36000].
+XYZ process environments use moderate defaults for any security configuration [eg. COOKIE_TTL=36000].
