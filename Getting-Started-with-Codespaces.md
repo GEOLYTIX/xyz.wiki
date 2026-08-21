@@ -50,8 +50,10 @@ npm install -g pnpm
 rm -rf node_modules
 pnpm install
 
-# 4. Build the MAPP library
-pnpm _build
+# 4. Build the MAPP library [optional]
+# The mapp and ui bundles are committed to the repository as of v5.
+# A build is only required after changing the apps/mapp sources.
+pnpm build
 ```
 ### 4. Create a workspace
 
@@ -82,8 +84,13 @@ pnpm _build
 * WORKSPACE is the key the application reads to locate your workspace configuration.
 * The value "file:/public/workspace.json" points to a local file path inside your repository. 
 * file: tells the application it’s reading from a file locally.
-* /public/workspace.json is the relative path to the JSON file you created in the public folder.
+* /public/workspace.json is the path to the JSON file you created in the public folder, relative to the [XYZ_CWD](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#xyz_cwd) which defaults to the monorepo root.
 * This allows the application to load your OpenStreetMap layer (and any other layers you add) from this configuration.
+
+> [!IMPORTANT]
+> As of v5 the `dotenv` module is no longer imported. An `.env` file is only read when the process is launched through [Varlock](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#varlock), eg. with the `pnpm dev` script or the node terminal launch configuration in the next step. A plain node program launch ignores the `.env` file and requires the variables to be provided in the launch `env{}` block.
+>
+> Under `varlock run` any variable which is not declared in the `.env.schema` is unavailable to the process. Copy the vanilla schema with `cp varlock/vanilla.env.schema .env.schema` and declare every additional variable [eg. a `DBS_*` connection] in it.
 
 <img width="1234" height="355" alt="image" src="https://github.com/user-attachments/assets/7a33dbb7-5508-428a-8a54-51cd2e0cfbb9" />
 
@@ -93,8 +100,20 @@ pnpm _build
 <img width="1281" height="351" alt="image" src="https://github.com/user-attachments/assets/9bb12f5f-d56c-4065-bf63-26e2486920f3" />
 
 * This will automatically create the launch.json file for you. 
-* You will need to change the program from `"${file}"` to `"express.js"`. 
+* You will need to change the program from `"${file}"` to `"apps/xyz/server.js"`. The root `express.js` script has been replaced by the server script of the xyz app in the monorepo.
 <img width="1230" height="466" alt="image" src="https://github.com/user-attachments/assets/1b36a3ea-8e76-4205-853f-74a60aafafb7" />
+
+* A program launch does not read the `.env` file. Add a node terminal configuration to launch the dev script through Varlock instead.
+
+```json
+{
+  "type": "node-terminal",
+  "request": "launch",
+  "name": "Launch via Varlock [.env recognized]",
+  "command": "pnpm --filter @geolytix/xyz-app dev",
+  "cwd": "${workspaceFolder}"
+}
+```
 
 * Then start the Run and Debug to run the XYZ api with your workspace. 
 * You can find the port on which your application runs in the ports tab. 
@@ -120,7 +139,7 @@ Lots of things to choose from here but a couple of ideas to get you started:
 * Give the layer a new field called `type` and give the user only two editable options 'New' or 'Existing'. 
 * Add a theme on this `type` field. 
 * Add filtering to your fields in the `infoj`. 
-* Have a look at some of the plugins available in the `lib/ui/plugins` folder and their documentation and add them to your MAPP.
+* Have a look at some of the plugins available in the `apps/mapp/lib/plugins` folder and their documentation and add them to your MAPP.
 
 ### 10. Optional - deploying to Vercel
 * We can also optionally deploy the application to Vercel, note on how to do this are written below.

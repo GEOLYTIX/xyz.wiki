@@ -97,3 +97,12 @@ if (check)
 // DON'T
 if (!no_check)
 ```
+
+## Biome
+
+[Biome](https://biomejs.dev) is the formatter and linter of the repository as of v5. The rules are configured in the root `biome.json` with an app specific override in `apps/mapp/biome.json`. Run the checks before opening a pull request.
+
+```console
+pnpm exec biome check
+pnpm exec biome check --write
+```

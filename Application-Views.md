@@ -1,6 +1,6 @@
 MAPP application views are web pages consisting of markup, script, the Openlayers, and MAPP libraries. Application view may be designed as reports or dashboards.
 
-Application views may be stored as templates allowing access through the [View API](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#viewtemplate).
+Application views may be stored as templates allowing access through the [View API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#view).
 
 ## Markup
 The XYZ API uses minimalist markup templating. Parameter in double braces will be substituted if matched or removed before the HTML response is sent.
@@ -11,11 +11,29 @@ The XYZ API uses minimalist markup templating. Parameter in double braces will b
 ```
 
 ### Head
-[data-* attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/data-*) can be assigned to the document `<head>`. The data-user attribute value can be accessed from script like so: `document.head.dataset.user`
+[data-* attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/data-*) can be assigned to the document `<head>`. The data-dir attribute value can be accessed from script like so: `document.head.dataset.dir`
 
-The `{{title}}` parameter will be substituted with the value from the title environment variable used to initialise the XYZ node process.
+The view module substitutes a `{{param}}` variable with the matching **string** property of the request params. A param which is not matched, or whose value is not a string or contains characters which are not whitelisted, is removed from the markup.
 
-The `{{dir}}` parameter will be substituted with the value from the dir environment variable which defines the URL root path for the XYZ API.
+The following params are assigned by the view module.
+
+| Param | Value |
+| --- | --- |
+| `{{title}}` | The TITLE environment variable. |
+| `{{dir}}` | The DIR environment variable which defines the URL root path for the XYZ API. |
+| `{{authPath}}` | The AUTH_PATH environment variable of a [custom authentication provider](https://github.com/GEOLYTIX/xyz/wiki/Custom-Authentication). The login and logout links are rendered from the value. |
+| `{{login}}` | 'true' if the process has a PUBLIC or PRIVATE ACL connection. |
+| `{{language}}` | The request language, or the language of the requesting user. Defaults to 'en'. |
+| `{{msg}}` | An optional message from a language template. |
+
+> [!NOTE]
+> The requesting user is **not** available as `{{user}}` param. The params.user is an object and only string params are substituted. The v5 default view head is `<head data-auth-path="{{authPath}}" data-dir="{{dir}}" data-login="{{login}}">`.
+
+Any other request parameter which passes the whitelist check can be substituted, eg. a `{{locale}}` provided as URL param.
+
+The router serves the `public` directory as static assets from both `${DIR}/public` and `${DIR}`. The view templates in the repository reference the `/public` path and it is recommended to do the same in a custom view.
+
+The view template itself is stored as a [view template](https://github.com/GEOLYTIX/xyz/wiki/Workspace-Configuration#view-template) in the workspace. A `file:` reference is resolved from the [XYZ_CWD](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#xyz_cwd), eg. `file:/public/views/_default.html`.
 
 The Openlayers library is not bundled with, and must be referenced prior to loading the MAPP library and script.
 
@@ -26,26 +44,29 @@ Additional styles can defined in a style block in the document head. Because [DR
 ```html
 <head
   data-dir="{{dir}}" 
-  data-user="{{user}}" 
+  data-auth-path="{{authPath}}" 
   data-login="{{login}}" 
   data-locale="{{locale}}">
 
   <title>{{title}}</title>
 
-  <link rel="icon" type="image/x-icon" href="{{dir}}/icons/favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="{{dir}}/public/icons/favicon.ico" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
-  <script src="https://cdn.jsdelivr.net/gh/openlayers/openlayers.github.io@master/en/v6.12.0/build/ol.js" defer></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/ol@v10.8.0/dist/ol.js"
+    integrity="sha384-MW7s77hf0z6FJ3pLxOJ3STIrnMERs4FRQEDpqDrHpJX1mG0qr5Zd9glUb5XC4dA0"
+    crossorigin="anonymous"
+  ></script>
 
   <!-- Load XYZ / MAPP stylesheet and library. -->
-  <link rel="stylesheet" href="{{dir}}/css/mapp.css" />
-  <link rel="stylesheet" href="{{dir}}/css/ui.css" />
+  <link rel="stylesheet" href="{{dir}}/public/css/mapp.css" />
+  <link rel="stylesheet" href="{{dir}}/public/css/ui.css" />
 
-  <script type="module" src="{{dir}}/js/lib/mapp.js" defer></script>
-  <script type="module" src="{{dir}}/js/lib/ui.js" defer></script>
+  <script type="module" src="{{dir}}/public/js/lib/mapp.js" defer></script>
+  <script type="module" src="{{dir}}/public/js/lib/ui.js" defer></script>
 
-  <script src="{{dir}}/views/_default.js" defer></script>
   <style>
 
     html {
@@ -57,7 +78,7 @@ Additional styles can defined in a style block in the document head. Because [DR
 ```
 
 ### Body
-Most elements can and will be generated with [µhtml](https://github.com/WebReflection/uhtml) methods which are bundled as MAPP.utils. The `.map-container` element is the target for a [Mapview](https://github.com/GEOLYTIX/xyz/wiki/MAPP#mapviewmapview) with an Openlayers Map. We believe in giving proper attribution to all data and code and put an `.attribution-links` div inside the mapview to display attribution for code libraries used, and data sources displayed.
+Most elements can and will be generated with [µhtml](https://github.com/WebReflection/uhtml) methods which are bundled as MAPP.utils. The `.map-container` element is the target for a [Mapview](https://geolytix.github.io/xyz/mapp/module-_mapview.html) with an Openlayers Map. We believe in giving proper attribution to all data and code and put an `.attribution-links` div inside the mapview to display attribution for code libraries used, and data sources displayed.
 
 ```html
 <body>
@@ -80,14 +101,14 @@ Any URL parameter are stored as key/values in the _mapp.hooks.current_ object on
 ### Locale
 A locale must be loaded prior to initiating the mapview object.
 
-A list of locales can be requested from the [Workspace API /locales](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#locales).
+A list of locales can be requested from the [Workspace API /locales](https://github.com/GEOLYTIX/xyz/wiki/XYZ#workspace-api).
 e.g. [https://geolytix.dev/latest/api/workspace/locales](https://geolytix.dev/latest/api/workspace/locales)
 
-The locale JSON can be requested from the [Workspace API /locale](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#locale).
+The locale JSON can be requested from the [Workspace API /locale](https://github.com/GEOLYTIX/xyz/wiki/XYZ#workspace-api).
 e.g. [https://geolytix.dev/latest/api/workspace/locale?locale=UK](https://geolytix.dev/latest/api/workspace/locale?locale=UK)
 
 ### Mapview
-The [mapp.Mapview](https://github.com/GEOLYTIX/xyz/wiki/MAPP#mapviewmapview) decorator will create an Openlayers Map object in the defined target element.
+The [mapp.Mapview](https://geolytix.github.io/xyz/mapp/module-_mapview.html) decorator will create an Openlayers Map object in the defined target element.
 
 ```js
 const mapview = mapp.Mapview({
@@ -118,14 +139,14 @@ mapview.fitView(vectorSource.getExtent())
 ```
 
 ### Layers
-The locale JSON contains an array of layer keys. The layer JSON for an individual layer can be requested from the [Workspace API /layer](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#layer)
+The locale JSON contains an array of layer keys. The layer JSON for an individual layer can be requested from the [Workspace API /layer](https://github.com/GEOLYTIX/xyz/wiki/XYZ#workspace-api)
 e.g. [https://geolytix.dev/latest/api/workspace/layer?locale=UK&layer=scratch](https://geolytix.dev/latest/api/workspace/layer?locale=UK&layer=scratch)
 
-The [xhr](https://github.com/GEOLYTIX/xyz/wiki/MAPP#xhr) util maybe used to request the layer JSON from the Workspace API.
+The [xhr](https://geolytix.github.io/xyz/mapp/module-_utils_xhr.html) util maybe used to request the layer JSON from the Workspace API.
 
-The [promiseAll](https://github.com/GEOLYTIX/xyz/wiki/MAPP#promiseall) util maybe used to resolve an array of xhr requests for layer JSON.
+The [promiseAll](https://geolytix.github.io/xyz/mapp/module-_utils_promiseAll.html) util maybe used to resolve an array of xhr requests for layer JSON.
 
-A single (or an array of) JSON layer maybe passed to the [mapview.addLayer()](https://github.com/GEOLYTIX/xyz/wiki/MAPP#addlayerlayers) method which will decorate the layer objects and assign the layer to the [mapview.layers](https://github.com/GEOLYTIX/xyz/wiki/MAPP#layers) object.
+A single (or an array of) JSON layer maybe passed to the [mapview.addLayer()](https://geolytix.github.io/xyz/mapp/module-_mapview.html) method which will decorate the layer objects and assign the layer to the [mapview.layers](https://geolytix.github.io/xyz/mapp/module-_mapview.html) object.
 
 ```js
 const layers = await mapp
@@ -191,7 +212,7 @@ This section will outline how we go about creating custom views (reports) using 
 <!DOCTYPE html>
 <html lang="{{language}}">
 
-<head data-dir="{{dir}}" data-user="{{user}}" data-login="{{login}}" data-locale="{{locale}}">
+<head data-dir="{{dir}}" data-auth-path="{{authPath}}" data-login="{{login}}" data-locale="{{locale}}">
   <title>Site Assessment Report</title>
 
   <link rel="icon" type="image/x-icon" href="{{dir}}/public/icons/favicon.ico" />
@@ -200,11 +221,15 @@ This section will outline how we go about creating custom views (reports) using 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- The OL library is required for any map and should not be imported dynamically. -->
-  <script src="https://cdn.jsdelivr.net/npm/ol@v7.3.0/dist/ol.js" defer></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/ol@v10.8.0/dist/ol.js"
+    integrity="sha384-MW7s77hf0z6FJ3pLxOJ3STIrnMERs4FRQEDpqDrHpJX1mG0qr5Zd9glUb5XC4dA0"
+    crossorigin="anonymous"
+  ></script>
 
   <!-- The MAPP library is required for the map control. -->
-  <link rel="stylesheet" href="{{dir}}/public/css/MAPP.css" />
-  <script type="module" src="{{dir}}/public/js/lib/MAPP.js" defer></script>
+  <link rel="stylesheet" href="{{dir}}/public/css/mapp.css" />
+  <script type="module" src="{{dir}}/public/js/lib/mapp.js" defer></script>
 
   <!-- This report will use charts;
     Dynamic import will be skipped if the chart library is already assigned to the window. -->

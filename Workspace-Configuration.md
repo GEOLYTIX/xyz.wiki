@@ -17,13 +17,20 @@ Templates are only available to the XYZ API and are used to assemble a JSON loca
 The `.template` key-value is a string representation of a SQL [query] or html [view] template. If not implicit in the template definition a template string can be loaded from an external source.
 
 ### .src
-The workspace is assembled and cached upon initialisation of an XYZ process. The template `src` is a reference for XYZ API to load the template from an external source. The source formats are supported:
+The workspace is assembled and cached upon initialisation of an XYZ process. The template `src` is a reference for XYZ API to load the template from an external source. The provider is determined from the src prefix. The following providers are supported:
 * `https:` The template is loaded from a public URL.
-* `file:` The template is loaded from the local file system. The root being the application root, only files from the `/public/*` directory can be loaded as templates when deployed. On the localhost it is possible to prefix the file path with a double dot to step out of the XYZ repository and load templates from other folders like so: `file:../resources_repository/templates/etc`
-* `cloudflront:` The template will be loaded from the Cloudfront CDN. A [KEY_CLOUDFRONT environment variable](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#key_cloudfront) is required to provide signed access to secured Cloudfront ressources.
+* `file:` The template is loaded from the local file system. **As of v5 the path is resolved from the [XYZ_CWD](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#xyz_cwd) which defaults to the monorepo root**, eg. `file:/public/views/_default.html`. The `../../` prefixes required by the v4 module relative resolution must be removed. A deployment must ship any referenced file; the `public` and `resources` directories are shipped by the default [Vercel](https://github.com/GEOLYTIX/xyz/wiki/VERCEL#includefiles) config.
+* `cloudfront:` The template will be loaded from the Cloudfront CDN. A [KEY_CLOUDFRONT environment variable](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#key_cloudfront) is required to provide signed access to secured Cloudfront ressources.
+* `KEY:` A [SIGN_* environment variable](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#sign_) registers an XYZ signer provider for the wildcard prefix, eg. `ASSETS:templates/osm_layer.json` for a `SIGN_ASSETS` host.
+
+The mongodb provider has been removed in v5.
+
+Templates which are requested with a signature through the file provider are restricted to the [FILE_RESOURCES](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#file_resources) directory.
 
 #### SRC_*
 The Workspace API which assembles and caches the workspace will interpolate src strings prior to loading templates. A variable defined within a interpolation expression (`${variable}`) will be substituted with the corresponding [SRC_* environment variable](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#src_).
+
+The file provider substitutes a placeholder in a `file:` path with a single set of braces, eg. `file:{RESOURCES}/templates/osm_layer.json` for the `SRC_RESOURCES` value.
 
 ## Query [template]
 A query template is referenced in parameterised request to prevent SQL injection. The XYZ API will never directly accept SQL as a paramater. A SQL query template must be referenced in a query request with parameters for the query template string interpolation being validated by the XYZ API or substituted in the database.
@@ -50,13 +57,13 @@ A template flagged as a module (`.module = true`) must be loaded from an externa
 A template render method cannot be assigned as a string value in the JSON workspace. The Workspace API will the `Module.exports` as the template .render() method when compiling a module from its source.
 
 ## View [template]
-Application views are html templates available to the [View API](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API#viewtemplate)
+Application views are html templates available to the [View API](https://github.com/GEOLYTIX/xyz/wiki/XYZ#view)
 
 e.g. https://geolytix.dev/latest/view/embedded
 
 ```js
 "embedded": {
- "src": "file:public/views/embedded.html"
+ "src": "file:/public/views/embedded.html"
 }
 ```
 
@@ -1588,7 +1595,7 @@ The `type: dataview` allow output to a chart or table to the infoj, tabview or a
 
 ##### Table Infoj Dataview
 
-A Table Dataview returns a table. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.<br> Further Dataview Functionality may be present in the [Dataview Section](https://github.com/GEOLYTIX/xyz/wiki/Configuration#layer-dataview).
+A Table Dataview returns a table. This uses the [Tabulator Package](http://tabulator.info/docs/5.4/format) to do so, please refer to the documentation for table formatting options.<br> Further Dataview Functionality may be present in the [Dataview Section](https://github.com/GEOLYTIX/xyz/wiki/Workspace-Configuration#dataviews).
 
 ``` json 
      {
@@ -1632,7 +1639,7 @@ Here we can provide:
 
 ##### Chart Infoj Dataview
 
-A Chart Dataview returns a chart. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.<br> Further Dataview Functionality may be present in the [Dataview Section](https://github.com/GEOLYTIX/xyz/wiki/Configuration#layer-dataview).
+A Chart Dataview returns a chart. This uses the [ChartJS Package](https://www.chartjs.org/docs/latest/) to do so, please refer to the documentation for chart formatting options.<br> Further Dataview Functionality may be present in the [Dataview Section](https://github.com/GEOLYTIX/xyz/wiki/Workspace-Configuration#dataviews).
 
 ``` json
  {

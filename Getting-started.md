@@ -1,4 +1,4 @@
-Git and Node.js must be installed on your locale to get started.
+Git and Node.js [22+] must be installed on your locale to get started.
 
 This guide assumes that you have an IDE like Visual Studio Code installed on your local machine.
 
@@ -14,18 +14,36 @@ git clone https://github.com/GEOLYTIX/xyz --branch main --single-branch xyz-main
 
 ## Install node modules
 
-Step into the repository root and run the npm install command to install all node module dependencies.
+As of v5 the repository is a [pnpm](https://pnpm.io) workspace [monorepo] driven by [Turborepo](https://turborepo.com). The [pnpm 10+] package manager must be installed to resolve the workspace dependencies.
 
 ```console
-npm install
+npm install -g pnpm
 ```
+
+Step into the repository root and run the install command to install all node module dependencies for every app in the workspace.
+
+```console
+pnpm install
+```
+
+The [Monorepo](https://github.com/GEOLYTIX/xyz/wiki/Monorepo) wiki page provides an overview of the applications which make up the workspace.
 
 ## Build the library
 
-The mapp and ui library must be build. Esbuild will be installed from npm in the previous step. The build script is defined as _build in the package.json and can be executed with npm.
+The built `mapp` and `ui` library bundles are committed to the repository as of v5. A fresh clone is deployable as-is and **does not require a build step**.
+
+The bundles must be rebuilt and committed after any change to the `apps/mapp` sources. The [Vite](https://vite.dev) build is defined as the `build` task in the turbo.json and can be executed for the whole workspace with pnpm.
 
 ```console
-npm run _build
+pnpm build
+```
+
+The Vite build clears the `/public/js/lib` directory on every run and emits `mapp.js`, `ui.js`, their source maps, and a shared content hashed chunk. Any asset pipeline must ship the whole directory.
+
+Unminified bundles for browser debugging can be built for the mapp app only.
+
+```console
+NODE_ENV=DEVELOPMENT pnpm build --filter=@geolytix/mapp
 ```
 
 ## Build documentation
@@ -33,22 +51,28 @@ npm run _build
 The XYZ/Mapp API [documentation](https://github.com/GEOLYTIX/xyz/blob/main/DOCUMENTATION.md) can be build from the JSDoc definitions in the script.
 
 ```console
-npm run generate-docs
+pnpm generate-docs
 ```
 
 ## No accessible layers in locale!
 
-[Express.js](https://expressjs.com/) will be installed by npm as a development dependency. You can now run a zero config instance by loading the express.js script in your node runtime.
+The Express server app is the `apps/xyz/server.js` script. You can run a zero config instance by loading the script in your node runtime.
 
 ```console
-node express.js
+node apps/xyz/server.js
+```
+
+**The `dotenv` module is no longer imported as of v5. A plain `node apps/xyz/server.js` will not read an `.env` file.** The environment must either be provided by the launch configuration [see below], the platform, or the process must be launched through [Varlock](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#varlock) with the `pnpm dev` script.
+
+```console
+pnpm dev
 ```
 
 The default port is 3000. You can access the mapp interface in your browser on `localhost:3000`. However there will not be any locale or layer to display yet.
 
 ![image](https://github.com/user-attachments/assets/3911742f-797b-4689-9221-f944704c5712)
 
-The API documentation will be hosted from `/xyz` path.
+The API documentation is served from the `/docs` path once the pages have been generated into the local `/docs` directory with the `pnpm generate-docs` script.
 
 ![image](https://github.com/user-attachments/assets/93f34910-ccc0-4440-8faf-c81a6f0933f2)
 
@@ -83,7 +107,7 @@ Lets create the `workspace.json` file with a locale that has an OSM tile layer.
 
 The VSCode `Run and Debug` panel provides the option to create a new node.js environment.
 
-Set `express.js` as the program to launch.
+Set `apps/xyz/server.js` as the program to launch.
 
 Configure a process environment [`env{}`] for your launch configuration and change the name to 'Hello OSM!'.
 
@@ -91,12 +115,35 @@ In the process env configure the workspace we created in the public folder, and 
 
 The workspace is a JSON object which can be stored as a file in the public directory. Create a workspace.json file in the public directory and reference this file in `WORKSPACE` environment variable.
 
-```
-"TITLE": "Hello OSM!",
-"WORKSPACE": "file:/public/workspace.json"
+```json
+{
+  "type": "node",
+  "request": "launch",
+  "name": "Hello OSM!",
+  "skipFiles": ["<node_internals>/**"],
+  "program": "apps/xyz/server.js",
+  "env": {
+    "TITLE": "Hello OSM!",
+    "WORKSPACE": "file:/public/workspace.json"
+  }
+}
 ```
 
+`file:` references are resolved from the [XYZ_CWD](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#xyz_cwd) which defaults to the monorepo root.
+
 ![image](https://github.com/user-attachments/assets/13d52f89-e144-4e44-a5ca-b8e74614df76)
+
+A launch configuration which recognises an `.env` file in the repository root must run the dev script through the node terminal.
+
+```json
+{
+  "type": "node-terminal",
+  "request": "launch",
+  "name": "Launch via Varlock [.env recognized]",
+  "command": "pnpm --filter @geolytix/xyz-app dev",
+  "cwd": "${workspaceFolder}"
+}
+```
 
 Once launched the mapp default view will request the locale with the OSM layer from the XYZ [local]host on port 3000.
 

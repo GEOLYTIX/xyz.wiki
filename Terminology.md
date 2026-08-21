@@ -65,6 +65,9 @@ The front end library which allows secure access to, and enables the visualisati
 ### Mapview
 The map element in an application view. A locale is required to initialise a mapview.
 
+### Monorepo
+The single repository which holds the seperate mapp, xyz, auth, and saml applications as a pnpm workspace.
+
 ### MVT
 Mapbox Vector Tiles. A protobuf format for vector geometries split into tiles.
 

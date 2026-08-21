@@ -1,148 +1,171 @@
-Vercel (formerly Zeit) is a cloud application application company offering a fully feature CDN, edge network, and domain registry provider.
+Vercel (formerly Zeit) is a cloud application company offering a fully featured CDN, edge network, and domain registry provider.
 
-The XYZ host can be deployed as a [serverless function](https://vercel.com/docs/concepts/functions/serverless-functions) with the [Vercel CLI](https://vercel.com/docs/cli) from the repository root on local or codespaces.
+The XYZ host can be deployed as a [serverless function](https://vercel.com/docs/functions) with the [Vercel CLI](https://vercel.com/docs/cli) from the repository root on local or codespaces.
 
-The Vercel CLI can be installed with `pnpm install vercel`.
+The `DEPLOYMENT.md` document in the repository root is the reference for the full deployment workflow.
 
-A [project config](https://vercel.com/docs/project-configuration) `vercel.json` is required in the root.
+The Vercel CLI is **not** a repository dependency and must be installed globally.
 
-The config json defines [security] headers, rewrites for [XYZ endpoints](https://github.com/GEOLYTIX/xyz/wiki/XYZ---API), and [process environment variables](https://github.com/GEOLYTIX/xyz/wiki/XYZ#environment-process). 
+```bash
+pnpm add -g vercel
+```
+
+A project can be linked with `vercel link` which writes the gitignored `.vercel/project.json`.
+
+## Project config
+
+A [project config](https://vercel.com/docs/project-configuration) `vercel.json` is required in the repository root. As of v5 the config builds the single monorepo entry point `apps/xyz/server.js` and routes every request to it. **The v4 `api/api.js` entry point and the rewrites for the individual XYZ endpoints are gone.**
 
 ```json
 {
   "version": 2,
-  "build": {
-    "env": {
-      "NODE_ENV": "production"
-    }
-  },
-  "functions": {
-    "api/api.js": {
-      "includeFiles": "{public,resources}/**"
-    }
-  },
   "trailingSlash": false,
-  "headers": [
+  "builds": [
     {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache"
-        },
-        {
-          "key": "Access-Control-Allow-Headers",
-          "value": "Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; object-src 'self'; connect-src 'self' geolytix.github.io *.maptiler.com *.mapbox.com www.google-analytics.com api.github.com cdn.jsdelivr.net; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' www.google.com www.gstatic.com; form-action 'self'; style-src 'self' 'unsafe-inline' geolytix.github.io unpkg.com cdn.jsdelivr.net fonts.googleapis.com; font-src 'self' geolytix.github.io unpkg.com cdn.jsdelivr.net fonts.gstatic.com; script-src 'self' 'unsafe-inline' unpkg.com api.mapbox.com www.google.com www.gstatic.com cdn.jsdelivr.net www.google-analytics.com www.googletagmanager.com blob:; img-src 'self' geolytix.github.io *.tile.openstreetmap.org api.mapbox.com res.cloudinary.com *.global.ssl.fastly.net raw.githubusercontent.com cdn.jsdelivr.net data:; media-src 'self' res.cloudinary.com;"
-        }
-      ]
+      "src": "apps/xyz/server.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [".varlock.blob", "public/**", "resources/**"]
+      }
     }
   ],
-  "rewrites": [
+  "routes": [
     {
-      "source": "/public/(.*)",
-      "destination": "/$1"
-    },
-    {
-      "source": "/api/query/:_template?",
-      "destination": "/api/api.js"
-    },
-    {
-      "source": "/api/module/:module?",
-      "destination": "/api/api.js"
-    },
-    {
-      "source": "/api/location/:method?",
-      "destination": "/api/api.js"
-    },
-    {
-      "source": "/api/user/:method?/:key?",
-      "destination": "/api/api.js"
-    },
-    {
-      "source": "/api/workspace/:key?",
-      "destination": "/api/api.js"
-    },
-    {
-      "source": "/api/layer/:format?/:z?/:x?/:y?",
-      "destination": "/api/api.js"
-    },
-    {
-      "source": "/api/provider/:provider?",
-      "destination": "/api/api.js"
-    },
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/api.js"
-    },
-    {
-      "source": "/view/:_template?",
-      "destination": "/api/api.js"
-    },
-    {
-      "source": "/",
-      "destination": "/api/api.js"
+      "src": "/(.*)",
+      "dest": "apps/xyz/server.js"
     }
-  ],
-  "env": {
-    "TITLE":"XYZ | MAPP"
-  }
+  ]
 }
 ```
 
-## Headers
+* **No build command runs on Vercel.** The mapp and ui bundles in `public/js/lib` are committed to the repository and shipped as-is.
+* The server script skips `app.listen()` when `process.env.VERCEL` is set and exports the Express app for `@vercel/node` instead.
+* `@vercel/node` traces the imports from the entry point. Any file which is read from disk at runtime rather than imported must be listed in `includeFiles`. Anything matched by the `.vercelignore` [`.env*`, `*.md`, `apps/mapp`, `apps/xyz/tests`] is excluded.
 
-### Content Security Policy [CSP]
+### Rebuilding the library
 
-[The HTTP Content-Security-Policy response header allows web site administrators to control resources the user agent is allowed to load for a given page.](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy)
+Vercel ships whatever is committed in `public/js/lib`. The bundles must be rebuilt and committed after a change to the `apps/mapp` sources.
 
-The sample vercel.json provides some common CSP directives used to access common services and resources for GEOLYTIX hosted production deployments to Vercel. The browser development console will prompt an exception if a CSP policy is missing.
+```bash
+pnpm build --filter=@geolytix/mapp
+```
 
-## includeFiles
+The Vite build clears `public/js/lib` on every run and emits `mapp.js`, `ui.js`, their source maps, and a shared content hashed chunk. **The whole directory must be shipped.**
 
-All folders and files in the /public folder are made available to api [serverless] function through the `includeFiles` config.
+`node utils/version.js` stamps the bundle with the current commit SHA before building which helps to identify the framework version a deployment runs. Do not deploy the unminified `NODE_ENV=DEVELOPMENT` bundle.
 
-A rewrite can be added to access these files through the host.
+### includeFiles
 
-Files in the resources directory are available to the XYZ host but not publicly accessible.
+All folders and files in the `/public` directory are made available to the serverless function through the `includeFiles` config. Files in the `resources` directory are available to the XYZ host but are not publicly accessible.
 
-## Rewrites
+Files read at runtime resolve from [XYZ_CWD](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#xyz_cwd).
 
-Source paths for XYZ endpoints can be amended with a directory string in order to access the XYZ api on a path from the application domain assigned by vercel.
+| Variable | File read |
+| --- | --- |
+| `SECRET_KEY` | the path provided as value |
+| `SIGN_<KEY>` | `<KEY>.pem` |
+| `KEY_CLOUDFRONT` | matching `*.pem` |
+| `FILE_RESOURCES` [default `resources`] | resource files |
+| `WORKSPACE=file:...` | the workspace JSON |
+
+The `*.pem` key files are gitignored and must be added to the `includeFiles` to upload from the working copy.
+
+### Headers
+
+Security and cache headers can be added to the project config. The browser development console will prompt an exception if a [Content-Security-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy) directive is missing for a resource. The CSP directives below are used for GEOLYTIX hosted production deployments.
+
+```json
+"headers": [
+  {
+    "source": "/(.*)",
+    "headers": [
+      {
+        "key": "Cache-Control",
+        "value": "no-cache"
+      },
+      {
+        "key": "Access-Control-Allow-Headers",
+        "value": "Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With"
+      },
+      {
+        "key": "X-Frame-Options",
+        "value": "DENY"
+      },
+      {
+        "key": "X-Content-Type-Options",
+        "value": "nosniff"
+      },
+      {
+        "key": "X-XSS-Protection",
+        "value": "1; mode=block"
+      },
+      {
+        "key": "Content-Security-Policy",
+        "value": "default-src 'self'; base-uri 'self'; object-src 'self'; connect-src 'self' geolytix.github.io *.maptiler.com *.mapbox.com www.google-analytics.com api.github.com cdn.jsdelivr.net; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' www.google.com www.gstatic.com; form-action 'self'; style-src 'self' 'unsafe-inline' geolytix.github.io unpkg.com cdn.jsdelivr.net fonts.googleapis.com; font-src 'self' geolytix.github.io unpkg.com cdn.jsdelivr.net fonts.gstatic.com; script-src 'self' 'unsafe-inline' unpkg.com api.mapbox.com www.google.com www.gstatic.com cdn.jsdelivr.net www.google-analytics.com www.googletagmanager.com blob:; img-src 'self' geolytix.github.io *.tile.openstreetmap.org api.mapbox.com res.cloudinary.com *.global.ssl.fastly.net raw.githubusercontent.com cdn.jsdelivr.net data:; media-src 'self' res.cloudinary.com;"
+      }
+    ]
+  }
+]
+```
 
 ### DIR
 
-The `DIR` environment variable must be set with the URL path used to prefix source rewrites.
+The `DIR` environment variable prefixes every route mounted by the XYZ router. The catch-all route in the project config requires no change; the smoke test URLs must be prefixed with the DIR value.
 
-### SAML
+## Configuration
 
-A rewrite for the SAML endpoint must be added if [SAML is made available for the instance](https://github.com/GEOLYTIX/xyz/wiki/Security#saml-sso).
+[Varlock](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#varlock) is optional on Vercel. The `processEnv` module accepts the configuration in three ways.
+
+### vercel.json env object
+
+The env object from the launch.json can be appended to the vercel.json to deploy an instance with the same environment variables.
 
 ```json
-{
-  "source": "/saml/(.*)",
-  "destination": "/api/api.js"
-},
+"env": {
+  "WORKSPACE": "file:/public/workspace.json"
+}
 ```
+
+### Vercel project environment variables
+
+Set the variables in the Vercel project settings and deploy. Nothing is frozen and Git integration deploys work normally. Schema validation, `gsm()` references, and log/response redaction are given up as none of that runs without a blob.
+
+```bash
+vercel env add WORKSPACE production
+pnpm push-env --env=production
+```
+
+Vercel resolves environment variables at build time. A deployment must be redeployed after changing one.
+
+### Frozen Varlock blob
+
+The environment is resolved and validated into an encrypted `.varlock.blob` before deploying. The blob ships through `includeFiles` and the app hydrates from it at cold start, so a serverless invocation makes no Secret Manager calls.
+
+```bash
+pnpm deploy:vercel --env=production
+```
+
+The `utils/deploy-vercel.js` script generates a key, freezes the blob with it, stores the `_VARLOCK_ENV_KEY` in the target Vercel environment, and then deploys. The order matters as the key must exist before the build starts. Vercel CLI flags are passed through. `--varlock-env=<name>` is required if the Varlock environment [`APP_ENV`] differs from the Vercel target.
+
+To keep the existing key the blob can be frozen and deployed separately.
+
+```bash
+pnpm freeze-env --env=production
+vercel --prod
+```
+
+The `freeze-env` script validates the whole graph first so a missing variable or a failed `gsm()` lookup fails before the deployment.
+
+> [!IMPORTANT]
+> An encrypted blob without a `_VARLOCK_ENV_KEY` throws at startup. That is a misconfiguration rather than an opt out. The `.varlock.blob` is gitignored so a Git integration deploy can never carry one; freeze from a machine or a CI job instead.
+
+### Pre-cached workspace
+
+The `pnpm workspace:cache` script resolves the workspace and inlines every `src` response into a single self-contained JSON document so a deployment does not fetch remote templates on a cold start. Point the `WORKSPACE` variable at the generated file and make sure it ships. Module templates keep their `src` and are still read at runtime as their render functions can not be serialised.
 
 ## Deploy
 
-Calling the Vercel CLI utility with `pnpm vercel` will require the user to login to Vercel.
+Calling the Vercel CLI utility will require the user to login to Vercel.
 
 <img width="926" height="187" alt="image" src="https://github.com/user-attachments/assets/65464c52-ee25-4595-b4cd-f88dd741faf0" />
 
@@ -160,10 +183,26 @@ You will see the permanent project domain in the Overview tab of your Vercel pro
 
 <img width="1243" height="599" alt="image" src="https://github.com/user-attachments/assets/07d1ec3c-6697-4c6b-b05c-e17553b3a1f0" />
 
+The routes `/`, `/api/workspace/locale`, and `/public/js/lib/mapp.js` can be requested to smoke test a deployment.
+
+```bash
+vercel ls
+vercel inspect <deployment-url>
+vercel logs <deployment-url> --follow
+vercel rollback
+vercel promote <deployment-url>
+```
+
+### The auth and SAML apps
+
+The `apps/auth` and `apps/saml` applications import the XYZ app and mount additional routes. Each has its own `vercel.json` with paths relative to the repository root and must therefore be deployed from the root with the local config flag.
+
+```bash
+vercel --prod --local-config=apps/saml/vercel.json
+```
+
+Each app must be deployed to its **own Vercel project** as all of the configs claim the `/(.*)` route. The SAML config also ships the certificate files which are gitignored and must be present locally at deploy time.
+
 ### .vercel
 
 A successful deployment to Vercel will create a `.vercel` project folder in the root directory. Subsequent production deployments `vercel --force --prod` will automatically overwrite the existing deployment. The `.vercel` folder must be deleted in order to create a new or update a different deployment hosted through the Vercel platform.
-
-### .env and .vercelignore
-
-The env directive must be removed from the vercelignore file if the process environment variables are provided in an [dot]env file.

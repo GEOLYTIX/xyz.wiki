@@ -7,7 +7,7 @@ The `/api/user/register` endpoint provides a default view with a registration fo
 The registration endpoint stores the requesting client address. A new registration request from the same address can only be attempted after 30 seconds.
 
 ### Verification
-A valid email address is required in order to verify a user account. Upon registration an email with a verification token is sent to the regsitered user email. Following the link to `/api/user/verify/{token}` will look up the token in the ACL and flag the user record as verified.
+A valid email address is required in order to verify a user account. Upon registration an email with a verification token is sent to the regsitered user email. Following the link to `/api/user/verify?key={token}` will look up the token in the ACL and flag the user record as verified. The token is provided as `key` request param; the v4 `/api/user/verify/{token}` path is no longer routed.
 
 Failed logins will be reset when an account is verified.
 
@@ -22,11 +22,18 @@ Password resets are done through the registration endpoint. Registering an exist
 No administrator or DBA has access to any encrypted passwords. Passwords can only ever be registered or reset by the user and can not be retrieved.
 
 ## Login
-The login route will retrieve a user record from the ACL and check the encrypted password from the request body against the stored password. A user cookie will be set on the response header. The cookie contains a JWT with the user email and roles. The max-age of the token can be configured the process environment. Logout will destroy the token.
+The login route will retrieve a user record from the ACL and check the encrypted password from the request body against the stored password. A user cookie will be set on the response header. The cookie contains a JWT with the user email and roles. The max-age of the token is configured as `COOKIE_TTL` in the process environment. Logging out on the `/api/user/logout` route will destroy the token.
 Refreshing the cookie will update the user details stored in the token.
 
+The ACL lookup, the cookie signing, and the redirect are handled by the `mod/user/redirect.js` module for every authentication provider; the built-in login, SAML, and any [custom authentication provider](https://github.com/GEOLYTIX/xyz/wiki/Custom-Authentication).
+
+### Cookie attributes
+Cookie attributes are set once in the process environment as [COOKIE_PROPS](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#cookie_props) and interpolated into every cookie set by the xyz, auth, and saml apps.
+
+The default is `Secure; HttpOnly; SameSite=Strict; Path=${DIR || '/'}`. A deployment which serves plain HTTP must set the variable explicitly to drop the `Secure` attribute. All revocation paths set `NAME=null; Max-Age=0` with the same attributes so the browser accepts the removal.
+
 ## Failed Logins
-Only a mismatch of stored and provided password is considered a failed login. A failed login counter in the ACL will increase if this occurs. The user is notified via email when a failed login attempt is made. The email contains information in regards to the client address from where the attempt originates. A user account is **locked** after three failed login attempts. This will require the user to reset the password in order to receive a verification token to complete the password reset and reset the failed logins counter.
+Only a mismatch of stored and provided password is considered a failed login. A failed login counter in the ACL will increase if this occurs. The user is notified via email when a failed login attempt is made. The email contains information in regards to the client address from where the attempt originates. A user account is **locked** once the counter exceeds the `FAILED_ATTEMPTS` value which defaults to three. This will require the user to reset the password in order to receive a verification token to complete the password reset and reset the failed logins counter.
 
 ## Blocked accounts
 Administrator may block a user account. A blocked user may not login, reset [or register] with the same email address.
@@ -60,14 +67,27 @@ CREATE TABLE acl_schema.acl_table (
 );
 ```
 
-# Roles
-Roles determine access to the workspace ressources such as templates and locales.
+# Roles and scopes
+Roles determine access to workspace ressources such as templates, locales, and layers. The roles array stored in the ACL user record is signed into the user token and checked against the templateScope of every object composed by the Workspace API.
+
+The scope logic is exported from the `mod/workspace/scopes.js` module as `checkScope`, `getScopes`, `scopesArray`, and `scopesTree` so an authorization layer does not have to reimplement the semantics. The [Roles [Workspace]](https://github.com/GEOLYTIX/xyz/wiki/Roles-%5BWorkspace%5D) wiki page details how a templateScope is composed and matched.
+
+The set of scopes defined in a workspace can be requested from the `/api/workspace/scopes` endpoint. **The `/api/workspace/roles` endpoint is deprecated** [since v4.24] and returns the same response. The change is applied in the default admin view but must be applied in any custom admin view.
+
+Access decisions can be delegated to an external policy store with an [authorization provider](https://github.com/GEOLYTIX/xyz/wiki/Workspace-Authorization).
 
 # API Keys
 A user record which has API keys enabled may request a new API key on the `/api/user/key` endpoint. The returned key is stored in the ACL. Only one current key is valid for the user. The API key stores roles but can not be used for administrative access. API keys are validated on every request.
 
+# Provider request signature
+A provider may request a resource from the XYZ host with a signed URL. The signature verification was provided as `keyVerification()` in v4. **As of v5 the verification is the `apps/auth/providerRequestSignature.js` module which is not wired into the default server.** A deployment which relies on signed provider URLs must mount the module in its own middleware chain.
+
+The module verifies the request signature with the private key held in the `xyzEnv.WALLET` for the `key_id` request param. The wallet keys are the `*.pem` files matching the [SIGN_*](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#sign_) variables.
+
+Signed requests to the file provider are restricted to the [FILE_RESOURCES](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#file_resources) directory.
+
 # Sessions
-A session token is stored in the user token if enabled as `NANO_SESSION` in the process environment.
+A session token is stored in the user token if enabled as `USER_SESSION` in the process environment.
 
 # Authentication strategy
 Any request requiring authentication is channeled through the `user/auth` module.
@@ -92,13 +112,13 @@ A user may not reset a password which is stored as NULL in the ACL. This allows 
 # SAML SSO
 Single Sign On (SSO) is possible via [SAML 2.0](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language).
 
-Rewrites to the SAML endpoints must be provided.
+As of v5 SAML is its own application in the monorepo. The `apps/saml/server.js` script imports the XYZ Express app and mounts the SAML routes; it is started with `pnpm dev:saml` and carries its own `vercel.json` for a serverless deployment. SAML is no longer built into the XYZ API module, so a fork must wire the routes explicitly. The `apps/saml/README.md` provides the route definitions to mount the module onto an existing app.
 
-The [SAML2-JS](https://www.npmjs.com/package/saml2-js) library must be installed.
+The [@node-saml/node-saml](https://www.npmjs.com/package/@node-saml/node-saml) library is a hard dependency of `apps/saml` only. The v4 `saml2-js` library is no longer used, and SAML packages are not deployed alongside an XYZ server which does not serve SAML.
 
 The SAML Service Provider (SP) requires a unique entity ID defined as environment variable `SAML_ENTITY_ID`.
 
-The SP provider requires a certificate and matching private key. The _pem_ and matching _crt_ files must be located in the repository root. The file name (without the file extension) must be provided as environment variable `SAML_SP_CRT`.
+The SP provider requires a certificate and matching private key. The _pem_ and matching _crt_ files must be located in the `apps/saml` directory. The file name (without the file extension) must be provided as environment variable `SAML_SP_CRT`.
 
 The SAML Assertion Consumer Service (ACS) endpoint is **/saml/acs**, e.g. [https://geolytix.dev/mapp/saml/acs](https://geolytix.dev/mapp/saml/acs). The ACS address must be defined as environment variable `SAML_ACS`.
 
@@ -106,17 +126,19 @@ These above settings enable the SAML metadata endpoint **/saml/metadata`, e.g. [
 
 The SAML metadata provides necessary information to configure the SAML Identity Provider (IdP).
 
-The IdP must provide a certificate to enable decryption of token. The _crt_ file must be located in the repository root. The file name (without the crt extension) must be provided as environment variable `SAML_IDP_CRT`.
+The IdP must provide a certificate to enable decryption of token. The _crt_ file must be located in the `apps/saml` directory. The file name (without the crt extension) must be provided as environment variable `SAML_IDP_CRT`.
 
 The SSO login url for the IdP must be provided as environment variable `SAML_SSO`.
 
-The SAML login can be logged (not recommended in production) with the `auth_token` and `saml_response` logger keys.
+A SAML login falls back to the `RelayState` value from the POST body or query when the strictly same-site `_redirect` cookie is not delivered with the cross-site IdP POST. This ensures the user lands on their intended page.
 
 The SAML email must match a user record in the ACL to provide user roles. A SAML login will not have administrative rights. A SAML user record does not require a password in the ACL. An administrator can create a user record in the ACL without password through the **/api/user/add endpoint**, e.g. [https://geolytix.dev/mapp/api/user/add?email=dennis.bauszus@geolytix.co.uk](https://geolytix.dev/mapp/api/user/add?email=dennis.bauszus@geolytix.co.uk)
 
-ACL lookup for SAML SSO is enabled with the `SAML_ACL` environment variable flag.
+The ACL lookup is performed by the shared `mod/user/redirect.js` module for every SAML login. The v4 `SAML_ACL` environment variable flag no longer exists.
 
 SAML SSO is initiated through the **/saml/login** endpint, e.g. [https://geolytix.dev/mapp/saml/login](https://geolytix.dev/mapp/saml/login)
+
+The mounted routes are `/saml/login`, `/saml/logout`, `/saml/logout/callback`, `/saml/metadata`, and `/saml/acs`. The routes are mounted under the `DIR` base path if one is configured.
 
 # Denial of Service attacks [DoS]
 Protecting against Denial of Service (DoS) and Distributed Denial of Service (DDoS) attacks requires reducing your attack surface, scaling your infrastructure, and filtering malicious traffic to ensure your systems remain available and responsive. The XYZ service runs as an Express application which uses the [Express Rate Limit](https://www.npmjs.com/package/express-rate-limit) middleware. It is highly recommended to use additional protection layers provided by Cloudflare or Vercel. XYZ deployed to [Vercel will use sophisticated DDoS proection by default](https://vercel.com/docs/vercel-firewall/ddos-mitigation).
@@ -139,7 +161,7 @@ File paths [eg. for templates] stored in the JSON workspace are never exposed to
 
 # Cross Site Request Forgery [CSRF / XSRF]
 Cross-Site Request Forgery is an attack that tricks a user into executing unwanted, state-changing actions on a web application in which they are currently authenticated. It exploits the browser's implicit trust in the user's active session.
-XYZ/MAPP user cookies use the strict SameSite cookie attribute to prevent cookies from being sent in cross-site requests.
+XYZ/MAPP user cookies use the strict SameSite cookie attribute to prevent cookies from being sent in cross-site requests. The attribute is part of the [COOKIE_PROPS](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#cookie_props) default which applies to every cookie set by the XYZ, auth, and SAML apps.
 XYZ/MAPP user cookies have a Same-Origin Policy to prevent malicious third-party sites from sending requests with custom headers.
 Re-authentication is required for highly sensitive actions like changing a password.
 

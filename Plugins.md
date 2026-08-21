@@ -6,6 +6,8 @@ Plugins in turn may import after esm modules to expand the functionality of eith
 
 A selection of useful sample plugins is available in the [GEOLYTIX/mapp](https://github.com/GEOLYTIX/mapp/tree/main/plugins) repository.
 
+Plugins which are maintained as part of the framework are bundled into the library from the `apps/mapp/lib/plugins` directory and are available as `mapp.plugins` methods without being loaded dynamically.
+
 # Loading plugins
 
 An array of plugins can be configured in the locale. Any plugins in this array will be loaded by the mapview decorator method in the default view.
@@ -19,7 +21,7 @@ An array of plugins can be configured in the locale. Any plugins in this array w
 
 ## Layer plugins
 
-The [mapp.layer.decorate](https://github.com/GEOLYTIX/xyz/wiki/MAPP#decoratelayer) method will check whether any keys on the layer matches a mapp.plugins method and will call that method with the JSON layer as only argument. Configuration for these plugins should be as an object assigned to the key. For example a plugin which assigns a custom style method to a layer could have a resource locator for a svg as configuration.
+The [mapp.layer.decorate](https://geolytix.github.io/xyz/mapp/module-_layer_decorate.html) method will check whether any keys on the layer matches a mapp.plugins method and will call that method with the JSON layer as only argument. Configuration for these plugins should be as an object assigned to the key. For example a plugin which assigns a custom style method to a layer could have a resource locator for a svg as configuration.
 
 ```js
 "custom_style": {

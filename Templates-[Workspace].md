@@ -101,3 +101,11 @@ The workspace.locale{} object is the default object for every locale object defi
 ## Deep merging of workspace object
 
 Workspace objects which are merged deeply with the XYZ merge utility module. String properties will overwrite the property in the object. Array items will be added to an existing array property only if the arrays are different.
+
+## Composition and access
+
+The `composeObj` method of the workspace module composes an object from its templates. **As of v5 the method takes the requesting user object as its second argument rather than a roles array.** A host which composes workspaces directly must be updated accordingly; the `AuthorizationContext.roles` property became `AuthorizationContext.user`.
+
+The role of each template merged into an object is recorded as the [templateScope](https://github.com/GEOLYTIX/xyz/wiki/Roles-%5BWorkspace%5D) in the `workspace.scopes{}` set. A template for which the scope check is denied is not merged, so restricted template content never reaches the composed object. A denied scope on the object itself returns an error for the composition.
+
+Access decisions can be delegated to an external policy store with an [authorization provider](https://github.com/GEOLYTIX/xyz/wiki/Workspace-Authorization).

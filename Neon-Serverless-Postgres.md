@@ -48,9 +48,19 @@ ALTER TABLE locations ADD COLUMN number_field NUMERIC;
 * You can copy the connection string into your `.env` file as "DBS_NEON"
 * <b>Note that you do not need `psql '` at the start - the connection string should begin with `"postgresql://"`.
 ``` bash
-DBS_NEON = "connection_string"
+DBS_NEON="connection_string"
 ```
 <img width="432" height="133" alt="image" src="https://github.com/user-attachments/assets/be648bd9-7c0d-49c7-98a7-a69f117b252f" />
+
+> [!IMPORTANT]
+> As of v5 an `.env` file is only read when the process is launched through [Varlock](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#varlock), eg. with the `pnpm dev` script. Any variable which is not declared in the `.env.schema` is unavailable to the process, so the connection must be declared in the schema as well.
+>
+> ```
+> # @sensitive=true
+> DBS_NEON=
+> ```
+>
+> A launch configuration which starts `apps/xyz/server.js` as program does not read the `.env` file at all. Provide the connection in the launch `env{}` block instead.
 
 
 ### 6. Add a new layer to the workspace
