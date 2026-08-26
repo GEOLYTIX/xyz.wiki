@@ -28,32 +28,6 @@ pnpm install
 
 The [Monorepo](https://github.com/GEOLYTIX/xyz/wiki/Monorepo) wiki page provides an overview of the applications which make up the workspace.
 
-## Build the library
-
-The built `mapp` and `ui` library bundles are committed to the repository as of v5. A fresh clone is deployable as-is and **does not require a build step**.
-
-The bundles must be rebuilt and committed after any change to the `apps/mapp` sources. The [Vite](https://vite.dev) build is defined as the `build` task in the turbo.json and can be executed for the whole workspace with pnpm.
-
-```console
-pnpm build
-```
-
-The Vite build clears the `/public/js/lib` directory on every run and emits `mapp.js`, `ui.js`, their source maps, and a shared content hashed chunk. Any asset pipeline must ship the whole directory.
-
-Unminified bundles for browser debugging can be built for the mapp app only.
-
-```console
-NODE_ENV=DEVELOPMENT pnpm build --filter=@geolytix/mapp
-```
-
-## Build documentation
-
-The XYZ/Mapp API [documentation](https://github.com/GEOLYTIX/xyz/blob/main/DOCUMENTATION.md) can be build from the JSDoc definitions in the script.
-
-```console
-pnpm generate-docs
-```
-
 ## No accessible layers in locale!
 
 The Express server app is the `apps/xyz/server.js` script. You can run a zero config instance by loading the script in your node runtime.
