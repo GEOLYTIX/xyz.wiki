@@ -119,8 +119,7 @@ The workspace is a JSON object which can be stored as a file in the public direc
 {
   "type": "node",
   "request": "launch",
-  "name": "Hello OSM!",
-  "skipFiles": ["<node_internals>/**"],
+  "name": "Launch with implicit env{}",
   "program": "apps/xyz/server.js",
   "env": {
     "TITLE": "Hello OSM!",
@@ -136,13 +135,27 @@ The workspace is a JSON object which can be stored as a file in the public direc
 A launch configuration which recognises an `.env` file in the repository root must run the dev script through the node terminal.
 
 ```json
-{
-  "type": "node-terminal",
-  "request": "launch",
-  "name": "Launch via Varlock [.env recognized]",
-  "command": "pnpm --filter @geolytix/xyz-app dev",
-  "cwd": "${workspaceFolder}"
-}
+"configurations": [
+  {
+    "type": "node",
+    "request": "launch",
+    "name": "Launch Program",
+    "program": "apps/xyz/server.js",
+    // server.js does not load the root .env itself. The dev script hydrates the
+    // environment through `varlock run`; a direct launch has nothing to hydrate
+    // from, so processEnv falls back to the launch environment. Load the root
+    // .env here to provide WORKSPACE and the other non secret variables.
+    "envFile": "${workspaceFolder}/.env",
+    "cwd": "${workspaceFolder}"
+  },
+  {
+    "type": "node-terminal",
+    "request": "launch",
+    "name": "Launch via Varlock [.env recognized]",
+    "command": "pnpm --filter @geolytix/xyz-app dev",
+    "cwd": "${workspaceFolder}"
+  }
+]
 ```
 
 Once launched the mapp default view will request the locale with the OSM layer from the XYZ [local]host on port 3000.

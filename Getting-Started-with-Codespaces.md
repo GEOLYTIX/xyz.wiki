@@ -87,13 +87,6 @@ pnpm build
 * /public/workspace.json is the path to the JSON file you created in the public folder, relative to the [XYZ_CWD](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#xyz_cwd) which defaults to the monorepo root.
 * This allows the application to load your OpenStreetMap layer (and any other layers you add) from this configuration.
 
-> [!IMPORTANT]
-> As of v5 the `dotenv` module is no longer imported. An `.env` file is only read when the process is launched through [Varlock](https://github.com/GEOLYTIX/xyz/wiki/Process-Environment#varlock), eg. with the `pnpm dev` script or the node terminal launch configuration in the next step. A plain node program launch ignores the `.env` file and requires the variables to be provided in the launch `env{}` block.
->
-> Under `varlock run` any variable which is not declared in the `.env.schema` is unavailable to the process. Copy the vanilla schema with `cp varlock/vanilla.env.schema .env.schema` and declare every additional variable [eg. a `DBS_*` connection] in it.
-
-<img width="1234" height="355" alt="image" src="https://github.com/user-attachments/assets/7a33dbb7-5508-428a-8a54-51cd2e0cfbb9" />
-
 ### 6. Create the Launch
 * On the left-hand side of the VSCode window, press the Debug button (or press [Ctrl+Shift+D]). 
 * Then press - create a launch.json file, and select Node.js as the debugger.
@@ -107,10 +100,11 @@ pnpm build
 
 ```json
 {
-  "type": "node-terminal",
+  "type": "node",
   "request": "launch",
-  "name": "Launch via Varlock [.env recognized]",
-  "command": "pnpm --filter @geolytix/xyz-app dev",
+  "name": "Launch Program",
+  "program": "apps/xyz/server.js",
+  "envFile": "${workspaceFolder}/.env",
   "cwd": "${workspaceFolder}"
 }
 ```

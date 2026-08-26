@@ -7,10 +7,12 @@ The `DEPLOYMENT.md` document in the repository root is the reference for the ful
 The Vercel CLI is **not** a repository dependency and must be installed globally.
 
 ```bash
-pnpm add -g vercel
+npm install --global vercel
 ```
 
 A project can be linked with `vercel link` which writes the gitignored `.vercel/project.json`.
+
+You must be logged in to Vercel via `vercel login`.
 
 ## Project config
 
