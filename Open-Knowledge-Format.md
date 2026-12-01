@@ -1,4 +1,4 @@
-> Generated from [knowledge/about.md](https://github.com/GEOLYTIX/xyz/blob/minor/knowledge/about.md). Read it in the [knowledge portal](https://geolytix.github.io/xyz/about).
+> Generated from [knowledge/about.md](https://github.com/GEOLYTIX/xyz/blob/main/knowledge/about.md). Read it in the [knowledge portal](https://geolytix.github.io/xyz/about).
 
 `knowledge/` is the reference for how XYZ and MAPP work and how they are
 configured. It replaces the hand-written Wiki and the JSDoc API reference
@@ -57,9 +57,9 @@ exactly one concept. A key path starts at the object it belongs to:
 item.
 
 Two JSON Schemas are generated from all keys.
-[workspace.schema.json](https://github.com/GEOLYTIX/xyz/blob/minor/knowledge/workspace/workspace.schema.json) checks a workspace
+[workspace.schema.json](https://github.com/GEOLYTIX/xyz/blob/main/knowledge/workspace/workspace.schema.json) checks a workspace
 for wrong values and reports keys no concept documents.
-[workspace.strict.schema.json](https://github.com/GEOLYTIX/xyz/blob/minor/knowledge/workspace/workspace.strict.schema.json) is the
+[workspace.strict.schema.json](https://github.com/GEOLYTIX/xyz/blob/main/knowledge/workspace/workspace.strict.schema.json) is the
 contract for generated workspaces: it also rejects undocumented keys and
 missing required keys. Both check a workspace before template composition and
 do not prove that it renders or that its roles hold; see
